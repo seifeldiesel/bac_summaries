@@ -3,315 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ملخص مادة الكيمياء التفصيلي - تانية باكالوريا</title>
+  <title>الكيمياء — ملخصات تانية باكالوريا</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background-color: #f1f5f9;
-      color: #1e293b;
-      line-height: 1.9;
-      padding-bottom: 55px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.85; padding-bottom: 60px;
+      background-color: #070b14;
+      background-image: radial-gradient(circle at 14% 16%, rgba(16, 185, 129, 0.22), transparent 44%), radial-gradient(circle at 86% 20%, rgba(37, 99, 235, 0.24), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
+      -webkit-user-select: none; user-select: none;
     }
-
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
-      color: #ffffff;
-      text-align: center;
-      padding: 30px 16px;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
-    }
-
-    header h1 {
-      font-size: 1.7rem;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      font-size: 0.96rem;
-      color: #dbeafe;
-      margin-bottom: 14px;
-    }
-
-    .back-btn {
-      display: inline-block;
-      background-color: #0f172a;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 8px 18px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: bold;
-    }
-
-    .back-btn:hover {
-      background-color: #1e293b;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 0 14px;
-    }
-
-    .section-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
-      padding: 14px 18px;
-      border-radius: 12px;
-      margin: 28px 0 14px;
-      font-size: 1.15rem;
-      font-weight: bold;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
-    }
-
-    .card {
-      background-color: #ffffff;
-      border-radius: 14px;
-      padding: 20px 22px;
-      margin-bottom: 16px;
-      border-right: 5px solid #2563eb;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
-    }
-
-    .card.green  { border-right-color: #16a34a; }
-    .card.purple { border-right-color: #7c3aed; }
-    .card.orange { border-right-color: #ea580c; }
-    .card.teal   { border-right-color: #0d9488; }
-    .card.red    { border-right-color: #dc2626; }
-
-    .card h2 {
-      font-size: 1.16rem;
-      color: #0f172a;
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .card ul {
-      padding-right: 20px;
-    }
-
-    .card li {
-      margin-bottom: 12px;
-      font-size: 0.96rem;
-      color: #334155;
-    }
-
-    .card li strong {
-      color: #0f172a;
-    }
-
-    .formula {
-      display: inline-block;
-      background-color: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 1px 8px;
-      font-weight: bold;
-      color: #1d4ed8;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-
-    .trick {
-      background-color: #fef3c7;
-      border-right: 4px solid #d97706;
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin-top: 8px;
-      font-size: 0.92rem;
-      color: #78350f;
-    }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
+    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
+    .back-btn { text-decoration: none; background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
+    .hero { background: linear-gradient(145deg, rgba(6, 78, 59, 0.42), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(52, 211, 153, 0.32); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
+    .hero p { color: #cbd5e1; font-size: 0.92rem; }
+    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid #10b981; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    .unit-card.b { border-right-color: #3b82f6; }
+    .unit-card.c { border-right-color: #f97316; }
+    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
+    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
+    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
+    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.9rem; }
+    .lesson-block li { margin-bottom: 5px; }
   </style>
 </head>
-<body>
-
-  <header>
-    <h1>⚗️ ملخص مادة الكيمياء التفصيلي</h1>
-    <p>تانية باكالوريا — شرح مركز ومفصل للقوانين والعلاقات والتريكات المهمة في كل درس</p>
-    <a href="../index.html" class="back-btn">⬅ العودة للرئيسية</a>
+<body oncontextmenu="return false;">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-sub">الكيمياء — تانية باكالوريا</div>
+      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
+    </div>
   </header>
-
   <main class="container">
-
-    <!-- الفصل الأول: الجزء 1 -->
-    <div class="section-banner">📌 الفصل الأول (الجزء 1): حالات المادة، اتزان البخار، ومخطط الطور</div>
-
-    <div class="card">
-      <h2>الدرس الأول: تغيّرات الحالة</h2>
-      <ul>
-        <li><strong>تحولات الحالة:</strong> انصهار (صلب ← سائل)، تجمد (سائل ← صلب)، تبخر (سائل ← غاز)، تكاثف (غاز ← سائل)، تسامٍ (صلب ← غاز مباشرة دون المرور بالسائل)، وترسب (غاز ← صلب مباشرة).</li>
-        <li><strong>الحرارة السيليزية والمطلقة:</strong> التحويل من سيليزي إلى كلفن <span class="formula">T(K) = t(°C) + 273</span> (أو 273.15 حسب الكتاب). التغير في الحرارة <span class="formula">ΔT</span> بالكلفن يساوي التغير بالسيليزي.</li>
-        <li><strong>حساب كمية الحرارة:</strong> عند تغير درجة الحرارة دون تغير الحالة نستخدم <span class="formula">q = m · c · ΔT</span> حيث (c) الحرارة النوعية وتختلف من مادة لأخرى وتعتمد على حالة المادة الفيزيائية. أثناء تغير الحالة (انصهار/تبخر) تظل درجة الحرارة ثابتة وتُحسب الحرارة بكامنة الانصهار/التبخر.</li>
-        <div class="trick"><strong>بهاريز الامتحان:</strong> كلما قلت الحرارة النوعية للمادة، ارتفعت حرارتها أسرع وانخفضت أسرع عند فقد الحرارة.</div>
-      </ul>
-    </div>
-
-    <div class="card green">
-      <h2>الدرس الثاني: اتزان السائل والبخار وضغط البخار</h2>
-      <ul>
-        <li><strong>الاتزان الديناميكي:</strong> يحدث في إناء مغلق فقط عندما تتساوى سرعة التبخر مع سرعة التكاثف؛ يبدو النظام ساكناً ظاهرياً لكن العمليتين مستمرتان في اتجاهين متعاكسين.</li>
-        <li><strong>ضغط البخار:</strong> هو الضغط الذي يولده البخار المتزن مع السائل عند درجة حرارة معينة. يزداد بزيادة درجة الحرارة، ويقل بزيادة قوى التجاذب بين جزيئات السائل (لأن التبخر يصعب).</li>
-        <div class="trick"><strong>بهاريز الامتحان:</strong> لو فتحنا الإناء المغلق، يختل الاتزان لأن البخار يتطاير ولا يحدث اتزان سائل-بخار.</div>
-      </ul>
-    </div>
-
-    <div class="card purple">
-      <h2>الدرس الثالث: مخطط الطور</h2>
-      <ul>
-        <li><strong>تعريفه:</strong> رسم بياني يوضح العلاقة بين الضغط ودرجة الحرارة لتحديد الحالة الفيزيائية للمادة وظروف اتزانها.</li>
-        <li><strong>النقطة الثلاثية:</strong> نقطة وحيدة عند ضغط ودرجة حرارة محددين تتعايش عندها الحالات الثلاث (الصلبة والسائلة والغازية) في حالة اتزان.</li>
-        <li><strong>النقطة الحرجة:</strong> أعلى درجة حرارة يمكن عندها وجود المادة في الحالة السائلة مهما زاد الضغط (فوقها لا يوجد سائل بل مائع فوق حرج).</li>
-      </ul>
-    </div>
-
-    <!-- الفصل الأول: الجزء 2 -->
-    <div class="section-banner">🌬️ الفصل الأول (الجزء 2): قوانين الغازات والغاز المثالي والحقيقي</div>
-
-    <div class="card orange">
-      <h2>الدرس الرابع: قوانين الغازات</h2>
-      <ul>
-        <li><strong>قانون بويل:</strong> عند ثبات درجة الحرارة وكمية الغاز، يتناسب حجم الغاز عكسياً مع ضغطه <span class="formula">P₁V₁ = P₂V₂</span>.</li>
-        <li><strong>قانون شارل:</strong> عند ثبات الضغط وكمية الغاز، يتناسب حجم الغاز طردياً مع درجة حرارته المطلقة (بالكلفن) <span class="formula">V₁/T₁ = V₂/T₂</span>.</li>
-        <li><strong>قانون جاي-لوساك:</strong> عند ثبات الحجم وكمية الغاز، يتناسب ضغط الغاز طردياً مع درجة حرارته المطلقة <span class="formula">P₁/T₁ = P₂/T₂</span>.</li>
-        <li><strong>القانون العام للغازات:</strong> يجمع الثلاثة عند ثبات عدد المولات <span class="formula">(P₁V₁)/T₁ = (P₂V₂)/T₂</span>.</li>
-        <div class="trick"><strong>بهاريز الامتحان:</strong> ممنوع تعوض بدرجة الحرارة بالسيليزي في قوانين شارل وجاي-لوساك والغاز المثالي—لازم تتحول لكلفن أولاً.</div>
-      </ul>
-    </div>
-
-    <div class="card teal">
-      <h2>الدرس الخامس: معادلة الغاز المثالي</h2>
-      <ul>
-        <li><strong>الصيغة الأساسية:</strong> <span class="formula">PV = nRT</span> حيث (P) الضغط، (V) الحجم، (n) عدد المولات، (R) ثابت الغازات العام، و(T) الحرارة بالكلفن.</li>
-        <li><strong>تطبيقاتها:</strong> حساب عدد المولات أو الكتلة المولية أو الكثافة من خلال الربط بين <span class="formula">n = m / M</span> وقانون الغاز المثالي.</li>
-      </ul>
-    </div>
-
-    <div class="card red">
-      <h2>الدرس السادس: الضغط الكلي والضغط الجزئي</h2>
-      <ul>
-        <li><strong>قانون دالتون للضغوط الجزئية:</strong> الضغط الكلي لخليط غازات لا تتفاعل كيميائياً يساوي مجموع الضغوط الجزئية لكل غاز <span class="formula">P_total = P₁ + P₂ + P₃ + ...</span>.</li>
-        <li><strong>الضغط الجزئي والكسر المولي:</strong> الضغط الجزئي لغاز يساوي كسره المولي مضروباً في الضغط الكلي <span class="formula">P_i = X_i · P_total</span> حيث <span class="formula">X_i = n_i / n_total</span>.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>الدرس السابع: الغاز المثالي والغاز الحقيقي</h2>
-      <ul>
-        <li><strong>الغاز المثالي:</strong> نموذج نظري يُفترض فيه أن حجم جزيئات الغاز مهمل مقارنة بحجم الوعاء، ولا توجد قوى تجاذب أو تنافر بين جزيئاته.</li>
-        <li><strong>الغاز الحقيقي:</strong> له حجم حقيقي وقوى تجاذب بين الجزيئات؛ يسلك سلوك الغاز المثالي تقريباً عند <strong>الضغط المنخفض والحرارة المرتفعة</strong>، وينحرف بوضوح عند <strong>الضغط العالي والحرارة المنخفضة</strong>.</li>
-      </ul>
-    </div>
-
-    <!-- الفصل الأول: الجزء 3 -->
-    <div class="section-banner">🧪 الفصل الأول (الجزء 3): المحاليل، الخواص الجامعة، والغرويات</div>
-
-    <div class="card green">
-      <h2>الدرس الثامن: خصائص المحاليل</h2>
-      <ul>
-        <li><strong>طرق التعبير عن التركيز:</strong> المولارية <span class="formula">M = n_solute / V_solution(L)</span> (تعتمد على الحجم فتتغير بتغير الحرارة)، والمولالية <span class="formula">m = n_solute / kg_solvent</span> (لا تتأثر بالحرارة لأنها تعتمد على الكتلة)، والكسر المولي والنسبة المئوية.</li>
-        <li><strong>قانون هنري:</strong> ذائبية الغاز في السائل تتناسب طردياً مع ضغط ذلك الغاز فوق السائل عند ثبات الحرارة <span class="formula">S₁/P₁ = S₂/P₂</span> (كلما زاد الضغط زادت الذائبية، وكلما ارتفعت الحرارة قلت ذائبية الغاز).</li>
-      </ul>
-    </div>
-
-    <div class="card purple">
-      <h2>الدرس التاسع: ارتفاع درجة الغليان وانخفاض درجة التجمد</h2>
-      <ul>
-        <li><strong>الخواص الجامعة للمحاليل:</strong> خواص فيزيائية تعتمد على <strong>عدد جسيمات المذاب</strong> (مولات الأيونات أو الجزيئات) في المحلول ولا تعتمد على هويتها الكيميائية.</li>
-        <li><strong>ارتفاع الغليان:</strong> <span class="formula">ΔT_b = K_b · m · i</span> حيث (i) معامل فان هوف (عدد مولات الجسيمات الناتجة لكل مول مذاب).</li>
-        <li><strong>انخفاض التجمد:</strong> <span class="formula">ΔT_f = K_f · m · i</span>.</li>
-        <div class="trick"><strong>بهاريز الامتحان:</strong> محاليل بنفس المولالية: NaCl يعطي تقريباً 2 أيون (i ≈ 2) بينما السكر أو الجلوكوز لا يتأين (i = 1)، فمحلول NaCl يرفع الغليان ويخفض التجمد أكثر من السكر بنفس التركيز المولالي.</div>
-      </ul>
-    </div>
-
-    <div class="card orange">
-      <h2>الدرس العاشر: الضغط الأسموزي</h2>
-      <ul>
-        <li><strong>الأسموزية:</strong> انتقال جزيئات المذيب (مثل الماء) عبر غشاء شبه منفذ من المحلول الأقل تركيزاً في المذاب (الأعلى تركيزاً في المذيب) إلى المحلول الأعلى تركيزاً في المذاب.</li>
-        <li><strong>الضغط الأسموزي:</strong> الضغط اللازم لإيقاف حركة المذيب عبر الغشاء شبه المنفذ؛ يزداد بزيادة تركيز المذاب ودرجة الحرارة.</li>
-      </ul>
-    </div>
-
-    <div class="card teal">
-      <h2>الدرس الحادي عشر: الغرويات</h2>
-      <ul>
-        <li><strong>مفهوم الغرويات:</strong> مخاليط غير متجانسة ظاهرياً؛ حجم دقائق المادة المنتشرة فيها وسط بين المحاليل الحقيقية والمعلقات، فلا تترسب بالوقوف العادي ولا تمر بسهولة من بعض الأغشية وتُظهر تأثير تندال (تشتيت الضوء).</li>
-        <li><strong>محبة وكارهة للماء:</strong> الغرويات المحبة للماء تتفاعل بقوة مع الماء وتكون مستقرة بسهولة، بينما الكارهة للماء لا تنجذب للماء وتحتاج لعوامل تثبيت أو شحنات لتبقى منتشرة.</li>
-      </ul>
-    </div>
-
-    <!-- الفصل الثاني: الجزء 1 -->
-    <div class="section-banner">🔥 الفصل الثاني (الجزء 1): الكيمياء الحرارية والكهربية</div>
-
-    <div class="card red">
-      <h2>الدرس الأول: تغيرات الإنثالبي</h2>
-      <ul>
-        <li><strong>التفاعل الطارد للحرارة:</strong> تنطلق فيه طاقة حرارية للوسط المحيط، فتكون <span class="formula">ΔH &lt; 0</span> (إشارة سالبة)، ومحتوى النواتج الحراري أقل من المتفاعلات.</li>
-        <li><strong>التفاعل الماص للحرارة:</strong> يمتص فيه النظام طاقة حرارية من الوسط المحيط، فتكون <span class="formula">ΔH &gt; 0</span> (إشارة موجبة)، ومحتوى النواتج الحراري أعلى من المتفاعلات.</li>
-        <li><strong>المعادلة الكيميائية الحرارية:</strong> تكتب فيها الحالة الفيزيائية لكل مادة (s, l, g, aq) وتُكتب قيمة <span class="formula">ΔH</span>؛ قلب المعادلة يقلب إشارة <span class="formula">ΔH</span>، وضرب المعادلة في معامل يضرب <span class="formula">ΔH</span> في نفس المعامل.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>الدرس الثاني: قانون هس وطاقات الروابط</h2>
-      <ul>
-        <li><strong>قانون هس:</strong> التغير في الإنثالبي لتفاعل كيميائي ثابت سواء تم في خطوة واحدة أو عدة خطوات؛ لذلك يمكن جمع معادلات حرارية للوصول لمعادلة التفاعل المطلوب.</li>
-        <li><strong>حساب إنثالبي التفاعل:</strong> من حرارة التكوين القياسية <span class="formula">ΔH°_rxn = ΣnΔH°_f(نواتج) - ΣnΔH°_f(متفاعلات)</span>، أو من متوسط طاقات الروابط (الروابط المكسورة في المتفاعلات تمتص طاقة، والروابط المتكونة في النواتج تطلق طاقة).</li>
-      </ul>
-    </div>
-
-    <div class="card green">
-      <h2>الدرس الثالث: الخلية الكهروكيميائية</h2>
-      <ul>
-        <li><strong>الخلايا الجلفانية:</strong> تحول الطاقة الكيميائية إلى طاقة كهربية عبر تفاعل أكسدة واختزال تلقائي؛ <strong>الأنود</strong> يحدث عنده الأكسدة وهو القطب السالب في الخلية الجلفانية، و<strong>الكاثود</strong> يحدث عنده الاختزال وهو القطب الموجب.</li>
-        <li><strong>البطاريات:</strong> تشمل البطاريات الأولية (غير قابلة لإعادة الشحن) والثانوية (قابلة لإعادة الشحن بعكس التفاعل بتيار خارجي).</li>
-        <div class="trick"><strong>بهاريز الامتحان:</strong> احفظ القاعدة الثابتة: "أكسدة عند الأنود" و"اختزال عند الكاثود" في كل الخلايا الكهروكيميائية.</div>
-      </ul>
-    </div>
-
-    <div class="card purple">
-      <h2>الدرس الرابع: التحليل الكهربي وتنقية الفلزات</h2>
-      <ul>
-        <li><strong>التحليل الكهربي:</strong> استخدام مصدر تيار كهربي لإجبار تفاعل أكسدة واختزال غير تلقائي على الحدوث في خلية تحليل كهربي.</li>
-        <li><strong>تنقية الفلزات:</strong> يُجعل الفلز غير النقي هو الأنود ليتأكسد ويذوب، ويُترسب الفلز النقي على الكاثود، مع بقاء الشوائب الأقل نشاطاً أسفل الأنود كطين أنودي.</li>
-      </ul>
-    </div>
-
-    <!-- الفصل الثاني: الجزء 2 -->
-    <div class="section-banner">⚖️ الفصل الثاني (الجزء 2): سرعة التفاعل والاتزان الكيميائي والأيوني</div>
-
-    <div class="card orange">
-      <h2>الدرس الخامس: سرعة (معدل) التفاعل الكيميائي</h2>
-      <ul>
-        <li><strong>معدل التفاعل:</strong> التغير في تركيز مادة متفاعلة أو ناتجة خلال وحدة الزمن <span class="formula">Rate = -Δ[متفاعل]/Δt = +Δ[ناتج]/Δt</span>.</li>
-        <li><strong>العوامل المؤثرة:</strong> زيادة التركيز، رفع درجة الحرارة، زيادة مساحة السطح (سحق المواد الصلبة)، واستخدام عامل حفاز مناسب تزيد من سرعة التفاعل (العامل الحفاز يخفض طاقة التنشيط دون أن يستهلك أو يغير قيمة <span class="formula">ΔH</span>).</li>
-      </ul>
-    </div>
-
-    <div class="card teal">
-      <h2>الدرس السادس: الاتزان الكيميائي</h2>
-      <ul>
-        <li><strong>حالة الاتزان:</strong> تحدث في نظام مغلق ومتزن عندما تتساوى سرعة التفاعل الطردي مع سرعة التفاعل العكسي وتثبت تراكيز المتفاعلات والنواتج (لا يشترط تساوي التراكيز).</li>
-        <li><strong>مبدأ لوشاتلييه:</strong> إذا أُحدث تغير في تركيز أو ضغط أو درجة حرارة على نظام في حالة اتزان، فإن النظام يزاح في الاتجاه الذي يقلل أو يقاوم هذا التغير.</li>
-      </ul>
-    </div>
-
-    <div class="card red">
-      <h2>الدرس السابع: الاتزان الأيوني وحاصل الإذابة</h2>
-      <ul>
-        <li><strong>الاتزان الأيوني:</strong> اتزان بين الجزيئات غير المتأينة والأيونات الناتجة عنها في محاليل الإلكتروليتات الضعيفة (كالأحماض والقواعد الضعيفة وتأين الماء).</li>
-        <li><strong>حاصل الإذابة (<span class="formula">K_sp</span>):</strong> ثابت الاتزان لعملية ذوبان ملح شحيح الذوبان في الماء عند درجة حرارة معينة؛ يعتمد على درجة الحرارة فقط، وكلما صغرت قيمته قلت ذائبية الملح وزادت قابليته للترسيب.</li>
-      </ul>
-    </div>
-
+    <section class="hero">
+      <h1>ملخص الكيمياء — المظهر الداكن</h1>
+      <p>شرح تفصيلي وبسيط للتوزيع الإلكتروني والروابط والتفاعلات الكيميائية والاتزان والحسابات.</p>
+    </section>
+    <section class="unit-card">
+      <h2>الذرة والتوزيع الإلكتروني والروابط</h2>
+      <div class="lesson-block">
+        <h3>تركيب الذرة والروابط الكيميائية</h3>
+        <ul>
+          <li>العدد الذري يحدد عدد البروتونات وفي الذرة المتعادلة يساوي عدد الإلكترونات التي تتوزع في المستويات والمدارات حسب طاقتها.</li>
+          <li>إلكترونات التكافؤ في الغلاف الخارجي بتحدد النشاط الكيميائي ونوع الرابطة (أيونية بتجاذب الأيونات الموجبة والسالبة، أو تساهمية بمشاركة الإلكترونات).</li>
+        </ul>
+      </div>
+    </section>
+    <section class="unit-card b">
+      <h2>التفاعلات الكيميائية والحسابات</h2>
+      <div class="lesson-block">
+        <h3>وزن المعادلات والمولات</h3>
+        <ul>
+          <li>في أي تفاعل كيميائي موزونة لازم عدد ذرات كل عنصر في المتفاعلات يساوي عددها في النواتج (حفظ الكتلة).</li>
+          <li>المول هو وحدة القياس الأساسية لحساب كميات المواد وربط عدد الجسيمات بالكتلة المولية والتركيز.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="unit-card c">
+      <h2>سرعة التفاعل والاتزان الكيميائي</h2>
+      <div class="lesson-block">
+        <h3>العوامل المؤثرة والاتزان</h3>
+        <ul>
+          <li>سرعة التفاعل بتزيد بزيادة التركيز أو درجة الحرارة أو مساحة السطح المعرض للتفاعل أو بوجود عامل حفاز مناسب.</li>
+          <li>في التفاعلات العكسية، الاتزان بيحصل لما سرعة التفاعل الطردي تساوي سرعة التفاعل العكسي مع ثبوت التركيزات.</li>
+        </ul>
+      </div>
+    </section>
   </main>
-
 </body>
 </html>
