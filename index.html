@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ملخصات تانية باكالوريا — شغفك مكمل</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملخصات تانية باكالوريا — المنصة الدراسية</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,414 +15,435 @@
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       color: #f8fafc;
       min-height: 100vh;
-      line-height: 1.75;
-      padding-bottom: 65px;
+      line-height: 1.7;
+      padding-bottom: 60px;
       background-color: #070b14;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.28), transparent 42%),
-        radial-gradient(circle at 85% 22%, rgba(16, 185, 129, 0.20), transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.24), transparent 50%),
+        radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.28), transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.16), transparent 52%),
         linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      position: relative;
-      overflow-x: hidden;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
-    .bg-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(55px);
-      pointer-events: none;
-      z-index: 0;
+    /* شاشة الدخول */
+    .gate-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
     }
 
-    .orb-1 {
-      width: 240px;
-      height: 240px;
-      top: 8%;
-      right: -60px;
-      background: rgba(56, 189, 248, 0.16);
+    .gate-card {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
 
-    .orb-2 {
-      width: 280px;
-      height: 280px;
-      bottom: 10%;
-      left: -80px;
-      background: rgba(168, 85, 247, 0.16);
+    .gate-badge {
+      display: inline-block;
+      background: rgba(234, 88, 12, 0.2);
+      border: 1px solid rgba(251, 146, 60, 0.5);
+      color: #fdba74;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      margin-bottom: 10px;
     }
 
-    .page-wrap {
-      position: relative;
-      z-index: 1;
-    }
-
-    header {
-      background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.85));
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-      text-align: center;
-      padding: 24px 16px 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    header h1 {
-      font-size: 1.55rem;
+    .gate-card h1 {
+      font-size: 1.45rem;
       margin-bottom: 6px;
-    }
-
-    header p {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-    }
-
-    .motivation-banner {
-      display: inline-block;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(37, 99, 235, 0.22));
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #a7f3d0;
-      padding: 7px 15px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: bold;
-    }
-
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 14px;
-    }
-
-    .user-display-bar {
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 14px;
-      padding: 10px 16px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.95rem;
-      font-weight: bold;
-    }
-
-    .user-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .vip-badge {
-      display: none;
-      background: linear-gradient(135deg, #f59e0b, #eab308);
-      color: #090d16;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-
-    .vip-badge.show {
-      display: inline-block;
-    }
-
-    .points-bar {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .name-box {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex: 1 1 260px;
-    }
-
-    .name-box input, .review-textarea {
-      background: #090d16;
       color: #ffffff;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      border-radius: 9px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
+    }
+
+    .gate-card .subtitle {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: bold;
+      color: #e2e8f0;
+      margin-bottom: 5px;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.92rem;
       outline: none;
     }
 
-    .name-box input {
-      min-width: 170px;
+    .field-group input:focus,
+    .field-group select:focus {
+      border-color: #f97316;
     }
 
-    .name-box input:focus, .review-textarea:focus {
-      border-color: #38bdf8;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    .save-name-btn {
-      background: #0284c7;
+    .captcha-box {
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+    }
+
+    .captcha-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      color: #fed7aa;
+      font-weight: bold;
+    }
+
+    .refresh-cap-btn {
+      background: rgba(51, 65, 85, 0.85);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .error-msg {
+      background: rgba(220, 38, 38, 0.18);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .enter-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
       color: #ffffff;
       border: none;
-      padding: 8px 14px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* الصفحة الرئيسية */
+    .app-screen {
+      display: none;
+    }
+
+    .app-screen.active {
+      display: block;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 15, 28, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .student-hud {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .student-name-pill {
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #f8fafc;
+    }
+
+    .vip-pill {
+      background: rgba(234, 179, 8, 0.2);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #fde047;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: bold;
+    }
+
+    .study-timer-pill {
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.25), rgba(21, 128, 61, 0.35));
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      color: #bbf7d0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .logout-btn {
+      background: rgba(51, 65, 85, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 6px 11px;
       border-radius: 9px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 14px 0;
+    }
+
+    /* العبارات التحفيزية */
+    .quotes-banner {
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.42), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .main-quote {
+      font-size: 1.32rem;
+      font-weight: bold;
+      color: #fdba74;
+      margin-bottom: 10px;
+    }
+
+    .quotes-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .quote-chip {
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    /* كارت الحضور الشهري */
+    .attendance-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .attendance-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .attendance-header h2 {
+      font-size: 1.12rem;
+      color: #ffffff;
+    }
+
+    .today-checkin-btn {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 10px;
       font-size: 0.86rem;
       font-weight: bold;
       cursor: pointer;
     }
 
-    .points-badge {
-      font-size: 1.02rem;
+    .month-days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 8px;
+    }
+
+    .day-cell {
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .day-cell:hover {
+      transform: translateY(-1px);
+      border-color: rgba(251, 146, 60, 0.5);
+    }
+
+    .day-cell .day-num {
+      display: block;
       font-weight: bold;
-      color: #fde047;
+      font-size: 0.95rem;
+      color: #f8fafc;
+    }
+
+    .day-cell .day-wk {
+      display: block;
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    .day-cell.attended {
+      background: rgba(22, 163, 74, 0.22);
+      border-color: #4ade80;
+    }
+
+    .day-cell.attended .day-wk {
+      color: #86efac;
+      font-weight: bold;
+    }
+
+    .day-cell.is-today {
+      box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.65);
+    }
+
+    /* المسارات والمواد */
+    .section-heading {
+      font-size: 1.18rem;
+      color: #fdba74;
+      margin-bottom: 12px;
+    }
+
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
     .track-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.92));
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-right: 6px solid #38bdf8;
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-right: 5px solid #f97316;
+      border-radius: 16px;
+      padding: 18px;
     }
 
-    .track-card.health { border-right-color: #14b8a6; }
-    .track-card.engineering { border-right-color: #3b82f6; }
-    .track-card.arts { border-right-color: #a855f7; }
-    .track-card.business { border-right-color: #f97316; }
-
-    .track-card h2 {
-      font-size: 1.22rem;
+    .track-card h3 {
+      font-size: 1.08rem;
       margin-bottom: 6px;
       color: #ffffff;
     }
 
     .track-card p {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      margin-bottom: 14px;
-    }
-
-    .blue-btn {
-      display: inline-block;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      border: none;
-      padding: 10px 22px;
-      border-radius: 11px;
-      font-size: 0.94rem;
-      font-weight: bold;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
-    .subjects-view {
-      display: none;
-    }
-
-    .subjects-view.active {
-      display: block;
-    }
-
-    .back-btn {
-      display: inline-block;
-      background: rgba(30, 41, 59, 0.95);
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      padding: 9px 18px;
-      border-radius: 11px;
-      font-size: 0.9rem;
-      font-weight: bold;
-      cursor: pointer;
-      margin-bottom: 16px;
-    }
-
-    .view-title {
-      font-size: 1.28rem;
-      margin-bottom: 14px;
-      color: #ffffff;
-      padding-bottom: 8px;
-      border-bottom: 2px solid rgba(59, 130, 246, 0.6);
-    }
-
-    .subject-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.84), rgba(15, 23, 42, 0.94));
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .subject-card.passed {
-      border-color: rgba(52, 211, 153, 0.6);
-    }
-
-    .subject-card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 6px;
-      color: #ffffff;
-    }
-
-    .subject-card p {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: #cbd5e1;
       margin-bottom: 12px;
     }
 
-    .card-actions {
+    .subject-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
+      gap: 8px;
     }
 
     .sub-btn {
       display: inline-block;
-      color: #ffffff;
       text-decoration: none;
-      padding: 9px 16px;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      color: #dbeafe;
+      padding: 8px 13px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: bold;
     }
 
-    .btn-blue   { background: #2563eb; }
-    .btn-green  { background: #16a34a; }
-    .btn-red    { background: #dc2626; }
-    .btn-purple { background: #7c3aed; }
-    .btn-orange { background: #ea580c; }
-    .btn-teal   { background: #0d9488; }
-    .btn-sky    { background: #0284c7; }
-
-    .finish-btn {
-      background: rgba(250, 204, 21, 0.16);
-      color: #fde047;
-      border: 1px solid rgba(250, 204, 21, 0.5);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      cursor: pointer;
+    .sub-btn.biz {
+      background: rgba(234, 88, 12, 0.22);
+      border-color: rgba(251, 146, 60, 0.55);
+      color: #ffedd5;
     }
 
-    .finish-btn.passed-btn {
-      background: rgba(16, 185, 129, 0.22);
-      color: #6ee7b7;
-      border-color: rgba(52, 211, 153, 0.6);
+    /* التقييم */
+    .rating-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
     }
 
-    .soon-badge {
-      display: inline-block;
-      background: rgba(148, 163, 184, 0.18);
-      color: #cbd5e1;
-      padding: 6px 14px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      font-weight: bold;
-    }
-
-    /* قسم التقييم: جامد أو وحش */
-    .review-section {
-      margin-top: 26px;
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .review-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+    .rating-card h3 {
+      font-size: 1.06rem;
       margin-bottom: 12px;
     }
 
-    .review-section h2 {
-      font-size: 1.2rem;
-      color: #ffffff;
-    }
-
-    .stats-pill {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #7dd3fc;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: bold;
-    }
-
-    .verdict-choices {
+    .rating-actions {
       display: flex;
+      justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin: 12px 0;
     }
 
-    .verdict-btn {
-      flex: 1 1 180px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.96rem;
-      font-weight: bold;
-      cursor: pointer;
-      border: 2px solid transparent;
-      background: rgba(9, 13, 22, 0.85);
-      color: #e2e8f0;
-    }
-
-    .verdict-btn.good.active {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: #34d399;
-      color: #a7f3d0;
-    }
-
-    .verdict-btn.bad.active {
-      background: rgba(239, 68, 68, 0.22);
-      border-color: #f87171;
-      color: #fecaca;
-    }
-
-    .bad-reason-line {
-      display: none;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fecaca;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.88rem;
-      margin-bottom: 12px;
-    }
-
-    .bad-reason-line.show {
-      display: block;
-    }
-
-    .review-textarea {
-      width: 100%;
-      min-height: 92px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      resize: vertical;
-      margin-bottom: 12px;
-    }
-
-    .submit-review-btn {
-      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-      color: #ffffff;
+    .rate-btn {
       border: none;
       padding: 10px 22px;
       border-radius: 11px;
@@ -431,481 +452,130 @@
       cursor: pointer;
     }
 
-    .review-feedback {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      font-weight: bold;
-      color: #6ee7b7;
-      min-height: 20px;
-    }
-
-    .reviews-list {
-      margin-top: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .review-item {
-      background: rgba(9, 13, 22, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .review-item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .reviewer-name {
-      font-size: 0.92rem;
-      font-weight: bold;
-      color: #ffffff;
-    }
-
-    .verdict-tag-good {
-      color: #6ee7b7;
-      font-weight: bold;
-      font-size: 0.86rem;
-    }
-
-    .verdict-tag-bad {
-      color: #fca5a5;
-      font-weight: bold;
-      font-size: 0.86rem;
-    }
-
-    .review-text-body {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      white-space: pre-wrap;
-    }
-
-    /* نافذة الكويز */
-    .quiz-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.9);
-      z-index: 50;
-      padding: 16px 12px;
-      overflow-y: auto;
-    }
-
-    .quiz-modal.active {
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-    }
-
-    .quiz-box {
-      width: 100%;
-      max-width: 700px;
-      background: #0f172a;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 18px;
-      padding: 20px 16px;
-      margin: 16px auto;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    }
-
-    .quiz-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 10px;
-    }
-
-    .quiz-header h2 {
-      font-size: 1.1rem;
-      color: #ffffff;
-    }
-
-    .close-quiz {
-      background: rgba(148, 163, 184, 0.2);
-      color: #f8fafc;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .q-item {
-      background: rgba(30, 41, 59, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    }
-
-    .q-title {
-      font-size: 0.94rem;
-      font-weight: bold;
-      color: #f8fafc;
-      margin-bottom: 8px;
-    }
-
-    .q-opt {
-      display: block;
-      font-size: 0.87rem;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-      cursor: pointer;
-      line-height: 1.5;
-    }
-
-    .q-opt input {
-      margin-left: 6px;
-    }
-
-    .submit-quiz-btn {
-      width: 100%;
+    .rate-btn.good {
       background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
       color: #ffffff;
-      border: none;
-      padding: 12px;
-      border-radius: 11px;
-      font-size: 1rem;
+    }
+
+    .rate-btn.bad {
+      background: rgba(51, 65, 85, 0.95);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .rating-thanks {
+      margin-top: 12px;
       font-weight: bold;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .retry-quiz-btn {
-      display: none;
-      width: 100%;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      border: none;
-      padding: 11px;
-      border-radius: 11px;
-      font-size: 0.95rem;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-
-    .quiz-result {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-weight: bold;
-      display: none;
-    }
-
-    .quiz-result.pass {
-      display: block;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid #34d399;
-      color: #a7f3d0;
-    }
-
-    .quiz-result.fail {
-      display: block;
-      background: rgba(239, 68, 68, 0.2);
-      border: 1px solid #f87171;
-      color: #fecaca;
+      color: #86efac;
+      min-height: 24px;
     }
   </style>
 </head>
-<body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
+<body oncontextmenu="return false;">
 
-  <div class="page-wrap">
-    <header>
-      <h1>📚 ملخصات تانية باكالوريا</h1>
-      <p>ذاكر مسارك، عدّي الكويزات (7/10 = +25 بوينت)، وشاركنا رأيك في الموقع.</p>
-      <div class="motivation-banner">🎯 ركّز في المذاكرة والامتحانات — كل كويز ناجح بـ +25 بوينت!</div>
+  <!-- شاشة الدخول والتحقق -->
+  <section class="gate-screen" id="gateScreen">
+    <div class="gate-card">
+      <span class="gate-badge">تانية باكالوريا • بوابة الدخول</span>
+      <h1>تسجيل الدخول للمنصة</h1>
+      <p class="subtitle">الدخول متاح لمواليد 2009 و 2010 فقط بعد التحقق.</p>
+
+      <form id="loginForm" onsubmit="handleGateSubmit(event)">
+        <div class="field-group">
+          <label for="studentName">اسم الطالب</label>
+          <input type="text" id="studentName" placeholder="اكتب اسمك الكامل أو اسم المستخدم" required />
+        </div>
+
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="birthYear">سنة الميلاد (2009 أو 2010 فقط)</label>
+            <input type="number" id="birthYear" placeholder="2009 أو 2010" min="1950" max="2026" required />
+          </div>
+
+          <div class="field-group">
+            <label for="userEmail">البريد الإلكتروني (Gmail)</label>
+            <input type="email" id="userEmail" placeholder="example@gmail.com" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="userPassword">كلمة السر</label>
+          <input type="password" id="userPassword" placeholder="أدخل كلمة السر" required />
+        </div>
+
+        <div class="captcha-box">
+          <div class="captcha-top">
+            <span id="captchaQuestion">تحقق إنك مش بوت: كم ناتج 4 + 5؟</span>
+            <button type="button" class="refresh-cap-btn" onclick="generateCaptcha()">تغيير السؤال</button>
+          </div>
+          <input type="number" id="captchaAnswer" placeholder="اكتب الناتج" required />
+        </div>
+
+        <div class="error-msg" id="gateError"></div>
+
+        <button type="submit" class="enter-btn">دخول إلى المنصة</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- الصفحة الرئيسية بعد الدخول -->
+  <div class="app-screen" id="appScreen">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-title">ملخصات تانية باكالوريا</div>
+        <div class="student-hud">
+          <span class="student-name-pill" id="hudStudentName">الطالب</span>
+          <span class="vip-pill" id="hudVipBadge" style="display:none;">VIP</span>
+          <span class="study-timer-pill" id="hudStudyTimer">مذاكرة: 00:00:00</span>
+          <button type="button" class="logout-btn" onclick="logoutStudent()">خروج</button>
+        </div>
+      </div>
     </header>
 
     <main class="container">
-
-      <!-- شريط اسم المستخدم وحالة VIP -->
-      <div class="user-display-bar">
-        <div class="user-left">
-          <span>اسم المستخدم: <strong id="displayUserName">غير محدد</strong></span>
-          <span class="vip-badge" id="vipBadge">VIP</span>
+      <!-- العبارات التحفيزية في الوسط -->
+      <section class="quotes-banner">
+        <div class="main-quote">«ما تضيعش وقتك»</div>
+        <div class="quotes-strip">
+          <span class="quote-chip">كل دقيقة مذاكرة النهاردة بتفرق في الامتحان</span>
+          <span class="quote-chip">الالتزام اليومي أقوى من المذاكرة المتقطعة</span>
+          <span class="quote-chip">افهم القاعدة وطبق عليها بإيدك</span>
+          <span class="quote-chip">خطوة ثابتة كل يوم تصنع نتيجة كبيرة</span>
         </div>
-        <div class="points-badge">⭐ رصيدك: <span id="pointsValue">0</span> بوينت</div>
-      </div>
-
-      <!-- إدخال الاسم -->
-      <div class="points-bar">
-        <div class="name-box">
-          <input type="text" id="studentNameInput" placeholder="اكتب اسمك هنا..." maxlength="35" />
-          <button type="button" class="save-name-btn" id="saveNameBtn">حفظ الاسم</button>
-        </div>
-      </div>
-
-      <!-- 1. القائمة الرئيسية: الأربع مسارات -->
-      <div id="tracks-home">
-        <div class="track-card health">
-          <h2>🩺 الطب وعلوم الحياة</h2>
-          <p>الفيزياء، الرياضة، عربي، إنجليزي، وتاريخ.</p>
-          <button type="button" class="blue-btn" onclick="openTrack('view-health')">ادخل للمسار ⬅</button>
-        </div>
-
-        <div class="track-card engineering">
-          <h2>⚙️ الهندسة وعلوم الحاسب</h2>
-          <p>الكيمياء، الذكاء الاصطناعي والبرمجة، عربي، إنجليزي، وتاريخ.</p>
-          <button type="button" class="blue-btn" onclick="openTrack('view-engineering')">ادخل للمسار ⬅</button>
-        </div>
-
-        <div class="track-card arts">
-          <h2>🎭 الأدب والفنون</h2>
-          <p>عربي، إنجليزي، تاريخ، وعلم النفس.</p>
-          <button type="button" class="blue-btn" onclick="openTrack('view-arts')">ادخل للمسار ⬅</button>
-        </div>
-
-        <div class="track-card business">
-          <h2>💼 الأعمال</h2>
-          <p>ادخل لمسار الأعمال لعرض المواد والملخصات.</p>
-          <button type="button" class="blue-btn" onclick="openTrack('view-business')">ادخل للمسار ⬅</button>
-        </div>
-      </div>
-
-      <!-- 2. شاشة مواد: الطب وعلوم الحياة -->
-      <div id="view-health" class="subjects-view">
-        <button type="button" class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
-        <h2 class="view-title">🩺 مواد مسار الطب وعلوم الحياة</h2>
-
-        <div class="subject-card" data-sub="physics">
-          <h3>⚛️ الفيزياء</h3>
-          <p>الدفع والزخم، الحركة الدائرية، الاهتزازات، الموجات، والبصريات.</p>
-          <div class="card-actions">
-            <a href="subjects/physics.html" class="sub-btn btn-sky">افتح مادة الفيزياء</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('physics', 'الفيزياء')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="math">
-          <h3>📐 مادة الرياضة</h3>
-          <p>البراهين الجبرية، المتتابعات، الأعداد المركبة والمعادلات، والهندسة.</p>
-          <div class="card-actions">
-            <a href="subjects/math.html" class="sub-btn btn-teal">افتح مادة الرياضة</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('math', 'الرياضة')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="arabic">
-          <h3>📖 اللغة العربية</h3>
-          <p>النحو، البلاغة، التعبير، والأدب.</p>
-          <div class="card-actions">
-            <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="english">
-          <h3>🇬🇧 اللغة الإنجليزية</h3>
-          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If.</p>
-          <div class="card-actions">
-            <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="history">
-          <h3>📜 التاريخ</h3>
-          <p>ملخصات الوحدات والدروس بشكل منظم.</p>
-          <div class="card-actions">
-            <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. شاشة مواد: الهندسة وعلوم الحاسب -->
-      <div id="view-engineering" class="subjects-view">
-        <button type="button" class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
-        <h2 class="view-title">⚙️ مواد مسار الهندسة وعلوم الحاسب</h2>
-
-        <div class="subject-card" data-sub="chemistry">
-          <h3>⚗️ الكيمياء</h3>
-          <p>حالات المادة والغازات والمحاليل، الكيمياء الحرارية والكهربية، سرعة التفاعل، والاتزان.</p>
-          <div class="card-actions">
-            <a href="subjects/chemistry.html" class="sub-btn btn-teal">افتح مادة الكيمياء</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('chemistry', 'الكيمياء')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="ai">
-          <h3>🤖 الذكاء الاصطناعي والبرمجة</h3>
-          <p>تكنولوجيا المعلومات، الأمن السيبراني، تطبيقات الويب، وتصميم الويب.</p>
-          <div class="card-actions">
-            <a href="subjects/ai-programming.html" class="sub-btn btn-blue">افتح البرمجة والذكاء الاصطناعي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('ai', 'الذكاء الاصطناعي والبرمجة')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="arabic">
-          <h3>📖 اللغة العربية</h3>
-          <p>النحو، البلاغة، التعبير، والأدب.</p>
-          <div class="card-actions">
-            <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="english">
-          <h3>🇬🇧 اللغة الإنجليزية</h3>
-          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If.</p>
-          <div class="card-actions">
-            <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="history">
-          <h3>📜 التاريخ</h3>
-          <p>ملخصات الوحدات والدروس بشكل منظم.</p>
-          <div class="card-actions">
-            <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. شاشة مواد: الأدب والفنون -->
-      <div id="view-arts" class="subjects-view">
-        <button type="button" class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
-        <h2 class="view-title">🎭 مواد مسار الأدب والفنون</h2>
-
-        <div class="subject-card" data-sub="arabic">
-          <h3>📖 اللغة العربية</h3>
-          <p>النحو، البلاغة، التعبير، والأدب.</p>
-          <div class="card-actions">
-            <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="english">
-          <h3>🇬🇧 اللغة الإنجليزية</h3>
-          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If.</p>
-          <div class="card-actions">
-            <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="history">
-          <h3>📜 التاريخ</h3>
-          <p>ملخصات الوحدات والدروس بشكل منظم.</p>
-          <div class="card-actions">
-            <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="psychology">
-          <h3>🧠 علم النفس</h3>
-          <p>المراهقة والتكيف النفسي، الفروق الفردية، الذكاءات المتعددة، والذكاء الرقمي.</p>
-          <div class="card-actions">
-            <a href="subjects/psychology.html" class="sub-btn btn-purple">افتح مادة علم النفس</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('psychology', 'علم النفس')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. شاشة مواد: الأعمال -->
-      <div id="view-business" class="subjects-view">
-        <button type="button" class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
-        <h2 class="view-title">💼 مواد مسار الأعمال</h2>
-
-        <div class="subject-card" data-sub="arabic">
-          <h3>📖 اللغة العربية</h3>
-          <p>النحو، البلاغة، التعبير، والأدب.</p>
-          <div class="card-actions">
-            <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="english">
-          <h3>🇬🇧 اللغة الإنجليزية</h3>
-          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If.</p>
-          <div class="card-actions">
-            <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card" data-sub="history">
-          <h3>📜 التاريخ</h3>
-          <p>ملخصات الوحدات والدروس بشكل منظم.</p>
-          <div class="card-actions">
-            <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة (+25)</button>
-          </div>
-        </div>
-
-        <div class="subject-card">
-          <h3>📊 مواد مسار الأعمال التخصصية</h3>
-          <p>جاهز لإضافة باقي مواد المسار فور إرسالها.</p>
-          <span class="soon-badge">قريباً</span>
-        </div>
-      </div>
-
-      <!-- قسم التقييم: جامد أو وحش -->
-      <section class="review-section" id="reviewSection">
-        <div class="review-header-row">
-          <h2>💬 تقييم الموقع — جامد ولا وحش؟</h2>
-          <span class="stats-pill" id="verdictStatsBadge">جامد: 0 | وحش: 0</span>
-        </div>
-
-        <p style="font-size: 0.88rem; color: #cbd5e1;">اختار <strong>جامد</strong> أو اختار <strong>وحش</strong> واكتب السبب في سطر عشان نصلّحه.</p>
-
-        <div class="verdict-choices">
-          <button type="button" class="verdict-btn good" id="btnGood" onclick="chooseVerdict('good')">🔥 جامد</button>
-          <button type="button" class="verdict-btn bad" id="btnBad" onclick="chooseVerdict('bad')">👎 وحش — محتاج تعديل</button>
-        </div>
-
-        <div class="bad-reason-line" id="badReasonLine">
-          ⚠️ اخترت <strong>وحش</strong>: اكتب تحت في سطر واضح <strong>ليه وحش وإيه اللي محتاج يتصلّح</strong> في الموقع أو الكويزات.
-        </div>
-
-        <textarea
-          id="reviewInput"
-          class="review-textarea"
-          placeholder="اكتب رأيك هنا..."
-          maxlength="400"
-        ></textarea>
-
-        <button type="button" class="submit-review-btn" id="submitReviewBtn">إرسال التقييم</button>
-        <div class="review-feedback" id="reviewFeedback"></div>
-
-        <div class="reviews-list" id="reviewsList"></div>
       </section>
 
-    </main>
-  </div>
+      <!-- تسجيل حضور أيام الشهر كاملاً -->
+      <section class="attendance-card">
+        <div class="attendance-header">
+          <h2 id="monthAttendanceTitle">سجل حضور أيام الشهر</h2>
+          <button type="button" class="today-checkin-btn" onclick="markTodayAttended()">تسجيل حضور اليوم</button>
+        </div>
+        <div class="month-days-grid" id="monthDaysGrid"></div>
+      </section>
 
-  <!-- نافذة الكويز -->
-  <div class="quiz-modal" id="quizModal">
-    <div class="quiz-box">
-      <div class="quiz-header">
-        <h2 id="quizTitle">📝 كويز المادة (10 أسئلة — 4 اختيارات متقاربة)</h2>
-        <button type="button" class="close-quiz" onclick="closeQuizModal()">إغلاق</button>
+      <!-- المسارات والمواد -->
+      <h2 class="section-heading">المسارات والمواد الدراسية</h2>
+      <div class="tracks-grid">
+        <div class="track-card">
+          <h3>مسار الأعمال</h3>
+          <p>ملخصات وحدات المحاسبة وإدارة الأعمال مع اختبارات سريعة للمراجعة.</p>
+          <div class="subject-links">
+            <a href="subjects/accounting.html" class="sub-btn" onclick="markStudyActivity()">مادة المحاسبة</a>
+            <a href="subjects/business-management.html" class="sub-btn biz" onclick="markStudyActivity()">مادة إدارة الأعمال</a>
+          </div>
+        </div>
       </div>
 
-      <form id="quizForm" onsubmit="submitQuiz(event)">
-        <div id="quizQuestionsContainer"></div>
-        <button type="submit" class="submit-quiz-btn" id="submitQuizBtn">تسليم الكويز وحساب الدرجة</button>
-      </form>
-
-      <div class="quiz-result" id="quizResultBox"></div>
-      <button type="button" class="retry-quiz-btn" id="retryQuizBtn" onclick="retryWithNewQuestions()">🔄 إعادة المحاولة بأسئلة جديدة</button>
-    </div>
+      <!-- التقييم -->
+      <section class="rating-card">
+        <h3>إيه رأيك في الموقع؟</h3>
+        <div class="rating-actions">
+          <button type="button" class="rate-btn good" onclick="submitRating('جامد')">جامد</button>
+          <button type="button" class="rate-btn bad" onclick="submitRating('وحش')">وحش</button>
+        </div>
+        <div class="rating-thanks" id="ratingThanks"></div>
+      </section>
+    </main>
   </div>
 
   <script>
@@ -939,863 +609,285 @@
       } catch (e) {}
     }
 
-    function openTrack(viewId) {
-      var home = document.getElementById('tracks-home');
-      var target = document.getElementById(viewId);
-      if (home) home.style.display = 'none';
-      var views = document.querySelectorAll('.subjects-view');
-      for (var i = 0; i < views.length; i++) {
-        views[i].classList.remove('active');
+    /* منع نسخ النصوص واختصارات الفحص البسيطة */
+    document.addEventListener('copy', function (e) { e.preventDefault(); });
+    document.addEventListener('cut', function (e) { e.preventDefault(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && e.key === 'u')) {
+        e.preventDefault();
       }
-      if (target) {
-        target.classList.add('active');
-      }
-      window.scrollTo(0, 0);
+    });
+
+    /* التحقق البشري ضد البوتات */
+    var expectedCaptcha = 9;
+    function generateCaptcha() {
+      var a = Math.floor(Math.random() * 8) + 2;
+      var b = Math.floor(Math.random() * 8) + 1;
+      expectedCaptcha = a + b;
+      var qEl = document.getElementById('captchaQuestion');
+      if (qEl) qEl.textContent = 'تحقق إنك مش بوت: كم ناتج ' + a + ' + ' + b + '؟';
+      var ansEl = document.getElementById('captchaAnswer');
+      if (ansEl) ansEl.value = '';
     }
 
-    function goHome() {
-      var views = document.querySelectorAll('.subjects-view');
-      for (var i = 0; i < views.length; i++) {
-        views[i].classList.remove('active');
-      }
-      var home = document.getElementById('tracks-home');
-      if (home) home.style.display = 'block';
-      window.scrollTo(0, 0);
-    }
-
-    var VIP_MATCHES = ['سيف الديزل', 'سيف/الديزل'];
-    var VIP_MILLION_POINTS = 1000000;
-    var QUIZ_REWARD_POINTS = 25;
-
-    var NAME_KEY = 'bac_user_name_final_v1';
-    var PTS_KEY = 'bac_pts_final_v1';
-    var PASSED_KEY = 'bac_passed_final_v1';
-    var REVIEWS_KEY = 'bac_reviews_final_v5';
-
-    var BLOCKED_TERMS = [
-      'ابن', 'بنت', 'ابو', 'ام', 'متناك', 'منيك', 'شرموط', 'خول', 'عرص',
-      'معرص', 'كس', 'طيز', 'زب', 'قحبة', 'لبوة', 'كلب', 'حيوان', 'غبي',
-      'تافه', 'احا', 'يلعن', 'لعنة', 'fuck', 'shit', 'bitch', 'asshole'
-    ];
-
-    function normalizeArabic(str) {
-      return String(str || '')
-        .toLowerCase()
-        .replace(/[\u064B-\u065F\u0670]/g, '')
-        .replace(/[إأآا]/g, 'ا')
-        .replace(/ى/g, 'ي')
-        .replace(/ة/g, 'ه');
-    }
-
-    function containsDisallowedWord(text) {
-      var normalized = normalizeArabic(text);
-      for (var i = 0; i < BLOCKED_TERMS.length; i++) {
-        var term = normalizeArabic(BLOCKED_TERMS[i]);
-        if (term && normalized.indexOf(term) !== -1) {
-          return true;
-        }
+    /* فلتر الألفاظ المحظورة */
+    var blockedWords = ['ابن', 'بنت'];
+    function containsBlockedWord(text) {
+      var normalized = String(text || '').trim().toLowerCase();
+      for (var i = 0; i < blockedWords.length; i++) {
+        if (normalized.indexOf(blockedWords[i]) !== -1) return true;
       }
       return false;
     }
 
-    var studentName = readStore(NAME_KEY) || '';
-    if (containsDisallowedWord(studentName)) {
-      studentName = '';
-      removeStore(NAME_KEY);
-    }
-
-    var points = Number(readStore(PTS_KEY) || 0) || 0;
-
-    var passedSubjects = [];
-    try {
-      var parsedPassed = JSON.parse(readStore(PASSED_KEY) || '[]');
-      if (Array.isArray(parsedPassed)) passedSubjects = parsedPassed;
-    } catch (e) {
-      passedSubjects = [];
-    }
-
-    var reviewsList = [];
-    try {
-      var parsedReviews = JSON.parse(readStore(REVIEWS_KEY) || '[]');
-      if (Array.isArray(parsedReviews)) {
-        reviewsList = parsedReviews.filter(function (item) {
-          return item && !containsDisallowedWord(item.comment) && !containsDisallowedWord(item.author);
-        });
-      }
-    } catch (e) {
-      reviewsList = [];
-    }
-
-    var selectedVerdict = null;
-
-    function chooseVerdict(type) {
-      selectedVerdict = type;
-      var gBtn = document.getElementById('btnGood');
-      var bBtn = document.getElementById('btnBad');
-      var badLine = document.getElementById('badReasonLine');
-      var txtArea = document.getElementById('reviewInput');
-
-      if (gBtn) gBtn.classList.toggle('active', type === 'good');
-      if (bBtn) bBtn.classList.toggle('active', type === 'bad');
-
-      if (badLine) {
-        if (type === 'bad') badLine.classList.add('show');
-        else badLine.classList.remove('show');
-      }
-
-      if (txtArea) {
-        txtArea.placeholder = type === 'bad'
-          ? 'اكتب هنا ليه وحش وإيه اللي محتاج يتصلّح...'
-          : 'اكتب رأيك في الموقع هنا...';
+    function showGateError(msg) {
+      var err = document.getElementById('gateError');
+      if (err) {
+        err.textContent = msg;
+        err.className = 'error-msg show';
       }
     }
 
-    function isVipUser(name) {
-      var trimmed = (name || '').trim();
-      return VIP_MATCHES.indexOf(trimmed) !== -1;
-    }
-
-    function enforceVipMillion() {
-      if (isVipUser(studentName) && points < VIP_MILLION_POINTS) {
-        points = VIP_MILLION_POINTS;
+    function clearGateError() {
+      var err = document.getElementById('gateError');
+      if (err) {
+        err.textContent = '';
+        err.className = 'error-msg';
       }
     }
 
-    function saveState() {
-      enforceVipMillion();
-      writeStore(NAME_KEY, studentName);
-      writeStore(PTS_KEY, String(points));
-      writeStore(PASSED_KEY, JSON.stringify(passedSubjects));
-    }
-
-    function saveReviews() {
-      writeStore(REVIEWS_KEY, JSON.stringify(reviewsList));
-    }
-
-    function refreshHeaderAndCards() {
-      enforceVipMillion();
-
-      var inputEl = document.getElementById('studentNameInput');
-      if (inputEl && studentName && document.activeElement !== inputEl) {
-        inputEl.value = studentName;
-      }
-
-      var displayNameEl = document.getElementById('displayUserName');
-      if (displayNameEl) {
-        displayNameEl.textContent = studentName ? studentName : 'غير محدد';
-      }
-
-      var vipBadgeEl = document.getElementById('vipBadge');
-      if (vipBadgeEl) {
-        if (isVipUser(studentName)) vipBadgeEl.classList.add('show');
-        else vipBadgeEl.classList.remove('show');
-      }
-
-      var ptsEl = document.getElementById('pointsValue');
-      if (ptsEl) {
-        ptsEl.textContent = isVipUser(studentName)
-          ? points.toLocaleString('en-US') + ' (∞ VIP)'
-          : String(points);
-      }
-
-      var cards = document.querySelectorAll('.subject-card[data-sub]');
-      for (var i = 0; i < cards.length; i++) {
-        var card = cards[i];
-        var sub = card.getAttribute('data-sub');
-        var btn = card.querySelector('.finish-btn');
-        var passed = passedSubjects.indexOf(sub) !== -1;
-        if (passed) card.classList.add('passed');
-        else card.classList.remove('passed');
-        if (btn) {
-          if (passed) {
-            btn.classList.add('passed-btn');
-            btn.textContent = '✅ تم اجتياز الكويز (+25)';
-          } else {
-            btn.classList.remove('passed-btn');
-            btn.textContent = 'قفلت المادة (+25)';
-          }
-        }
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function renderReviews() {
-      var listEl = document.getElementById('reviewsList');
-      var statsBadge = document.getElementById('verdictStatsBadge');
-
-      var goodCount = 0;
-      var badCount = 0;
-      for (var i = 0; i < reviewsList.length; i++) {
-        if (reviewsList[i].verdict === 'good') goodCount++;
-        else if (reviewsList[i].verdict === 'bad') badCount++;
-      }
-
-      if (statsBadge) {
-        statsBadge.textContent = 'جامد: ' + goodCount + ' | وحش: ' + badCount;
-      }
-
-      if (!reviewsList.length) {
-        if (listEl) {
-          listEl.innerHTML = '<div style="font-size:0.86rem;color:#94a3b8;">لا توجد تقييمات محفوظة بعد.</div>';
-        }
-        return;
-      }
-
-      if (listEl) {
-        var html = '';
-        for (var r = reviewsList.length - 1; r >= 0; r--) {
-          var item = reviewsList[r];
-          var isGood = item.verdict === 'good';
-          html += '<div class="review-item">' +
-            '<div class="review-item-top">' +
-              '<span class="reviewer-name">' + escapeHtml(item.author || 'طالب') + '</span>' +
-              '<span class="' + (isGood ? 'verdict-tag-good' : 'verdict-tag-bad') + '">' +
-                (isGood ? '🔥 جامد' : '👎 وحش — سبب التقييم') +
-              '</span>' +
-            '</div>' +
-            '<div class="review-text-body">' + escapeHtml(item.comment) + '</div>' +
-          '</div>';
-        }
-        listEl.innerHTML = html;
-      }
-    }
-
-    document.getElementById('submitReviewBtn').addEventListener('click', function () {
-      var feedbackEl = document.getElementById('reviewFeedback');
-      var txtArea = document.getElementById('reviewInput');
-      var comment = txtArea ? txtArea.value.trim() : '';
-
-      if (!selectedVerdict) {
-        if (feedbackEl) {
-          feedbackEl.style.color = '#fca5a5';
-          feedbackEl.textContent = 'اختار الأول: جامد ولا وحش.';
-        }
-        return;
-      }
-
-      if (containsDisallowedWord(comment)) {
-        if (feedbackEl) {
-          feedbackEl.style.color = '#fca5a5';
-          feedbackEl.textContent = 'تم رفض التقييم لاحتوائه على ألفاظ غير مسموح بها.';
-        }
-        return;
-      }
-
-      if (selectedVerdict === 'bad' && comment.length < 4) {
-        if (feedbackEl) {
-          feedbackEl.style.color = '#fca5a5';
-          feedbackEl.textContent = 'اكتب في سطر واضح ليه وحش وإيه اللي محتاج يتصلّح.';
-        }
-        return;
-      }
-
-      if (!comment) {
-        if (feedbackEl) {
-          feedbackEl.style.color = '#fca5a5';
-          feedbackEl.textContent = 'اكتب رأيك قبل الإرسال.';
-        }
-        return;
-      }
-
-      reviewsList.push({
-        author: studentName || 'طالب',
-        verdict: selectedVerdict,
-        comment: comment
-      });
-      saveReviews();
-      renderReviews();
-
-      if (txtArea) txtArea.value = '';
-      selectedVerdict = null;
-      document.getElementById('btnGood').classList.remove('active');
-      document.getElementById('btnBad').classList.remove('active');
-      document.getElementById('badReasonLine').classList.remove('show');
-
-      if (feedbackEl) {
-        feedbackEl.style.color = '#6ee7b7';
-        feedbackEl.textContent = 'شكراً على التقييم';
-      }
-    });
-
-    document.getElementById('saveNameBtn').addEventListener('click', function () {
-      var inputEl = document.getElementById('studentNameInput');
-      var val = inputEl ? inputEl.value.trim() : '';
-      if (!val) {
-        alert('اكتب الاسم الأول.');
-        return;
-      }
-      if (containsDisallowedWord(val)) {
-        alert('الاسم يحتوي على لفظ غير مسموح به.');
-        return;
-      }
-      studentName = val;
-      enforceVipMillion();
-      saveState();
-      refreshHeaderAndCards();
-    });
-
-    var activeQuizSub = null;
-    var activeQuizSubName = '';
-    var currentRoundQuestions = [];
-
-    var TRICKY_BANKS = {
-      physics: [
-        {
-          q: 'تصادم اصطدم فيه جسمان متساويان في الكتلة، أحدهما ساكن والآخر متحرك، والتحما معاً. أي عبارة هي الأدق؟',
-          opts: [
-            'الزخم الخطي الكلي محفوظ، بينما الطاقة الحركية تتناقص وتحول جزء منها لحرارة وصوت',
-            'الزخم الخطي والطاقة الحركية معاً يظلان ثابتين لأن النظام معزول',
-            'الزخم الخطي ينعدم بعد الالتحام لأن السرعة النهائية تقل للنصف',
-            'الطاقة الحركية محفوظة لأن الجسمين أصبحا كتلة واحدة متحركة'
-          ],
-          correct: 'الزخم الخطي الكلي محفوظ، بينما الطاقة الحركية تتناقص وتحول جزء منها لحرارة وصوت'
-        },
-        {
-          q: 'جسم يتحرك في مسار دائري أفقي بسرعة ثابتة المقدار (v). ما العبارة الأدق حول حالته؟',
-          opts: [
-            'يمتلك تسارعاً مركزياً متغيراً في الاتجاه باستمرار رغم ثبات مقدار سرعته الخطية',
-            'متزن ميكانيكياً لأن مقدار سرعته لا يتغير بمرور الزمن',
-            'تسارعه يساوي صفراً لأن القوة المركزية عمودية فلا تبذل شغلاً',
-            'قوته المركزية تدفعه للخارج بعيداً عن مركز المسار الدائري'
-          ],
-          correct: 'يمتلك تسارعاً مركزياً متغيراً في الاتجاه باستمرار رغم ثبات مقدار سرعته الخطية'
-        },
-        {
-          q: 'انتقلت موجة صوتية من الهواء إلى الماء. ما الوصف الأدق لما يحدث لخصائصها؟',
-          opts: [
-            'يثبت التردد لأنه مرتبط بالمصدر، وتزداد السرعة فيزداد الطول الموجي تبعاً لذلك',
-            'تزداد السرعة والتردد معاً لأن الماء أكثر كثافة وترابطاً من الهواء',
-            'يقل الطول الموجي لأن سرعة الموجة في السوائل أقل من الغازات',
-            'تتغير السرعة ويظل الطول الموجي ثابتاً لعدم تغير المصدر'
-          ],
-          correct: 'يثبت التردد لأنه مرتبط بالمصدر، وتزداد السرعة فيزداد الطول الموجي تبعاً لذلك'
-        },
-        {
-          q: 'بندول بسيط يهتز بسعة صغيرة ثم أضفنا ثِقلاً أكبر بنفس الطول. أي اختيار أدق؟',
-          opts: [
-            'يظل الزمن الدوري ثابتاً لأن زمن الاهتزاز للسعات الصغيرة يعتمد على الطول والجاذبية فقط',
-            'يزداد الزمن الدوري لأن زيادة الكتلة تزيد القصور الذاتي فتبطئ الحركة',
-            'يقل الزمن الدوري لأن الجذب نحو الاتزان يصبح أقوى',
-            'يتغير التردد للضعف لأن الكتلة تضاعفت'
-          ],
-          correct: 'يظل الزمن الدوري ثابتاً لأن زمن الاهتزاز للسعات الصغيرة يعتمد على الطول والجاذبية فقط'
-        },
-        {
-          q: 'عند أي موضع في الحركة التوافقية البسيطة يكون مقدار التسارع أكبر ما يمكن مع انعدام السرعة لحظياً؟',
-          opts: [
-            'عند أقصى إزاحة عن موضع الاتزان (نقاط الانعكاس)',
-            'عند موضع الاتزان الأصلي تماماً',
-            'في منتصف المسافة بين الاتزان وأقصى إزاحة',
-            'لا يوجد موضع تنعدم فيه السرعة إلا عند توقف الجسم نهائياً'
-          ],
-          correct: 'عند أقصى إزاحة عن موضع الاتزان (نقاط الانعكاس)'
-        },
-        {
-          q: 'شعاع ضوئي ينتقل من زجاج (معامل انكساره أعلى) إلى ماء (معامل انكساره أقل). متى يحدث انعكاس كلي داخلي؟',
-          opts: [
-            'عندما تكون زاوية السقوط في الزجاج أكبر من الزاوية الحرجة بين الزجاج والماء',
-            'دائماً ما دام الشعاع قادماً من وسط أكبر معامل انكسار لأقل',
-            'عندما تكون زاوية السقوط في الماء أكبر من الزاوية الحرجة',
-            'عندما يسقط عمودياً على السطح الفاصل بين الوسطين'
-          ],
-          correct: 'عندما تكون زاوية السقوط في الزجاج أكبر من الزاوية الحرجة بين الزجاج والماء'
-        },
-        {
-          q: 'لماذا تُصمم الوسائد الهوائية في السيارات لتنفخ وتفرغ الهواء تدريجياً عند التصادم؟',
-          opts: [
-            'لإطالة زمن توقف الراكب فتقل القوة المتوسطة المؤثرة عليه لنفس التغير في الزخم',
-            'لزيادة التغير في كمية التحرك فتقل سرعة السيارة أسرع',
-            'لجعل التصادم مرناً تماماً فلا يفقد الراكب أي طاقة حركية',
-            'لإلغاء أثر القصور الذاتي للراكب تماماً'
-          ],
-          correct: 'لإطالة زمن توقف الراكب فتقل القوة المتوسطة المؤثرة عليه لنفس التغير في الزخم'
-        },
-        {
-          q: 'في موجة موقوفة على وتر مشدود، ما المسافة بين بطن متتالي وعقدة متتالية تليه مباشرة؟',
-          opts: [
-            'ربع الطول الموجي (λ / 4)',
-            'نصف الطول الموجي (λ / 2)',
-            'طول موجي كامل (λ)',
-            'ثلاثة أرباع الطول الموجي (3λ / 4)'
-          ],
-          correct: 'ربع الطول الموجي (λ / 4)'
-        },
-        {
-          q: 'إذا زادت سرعة جسم متحرك إلى الضعف مع ثبات كتلته، ما النتيجة الأدق؟',
-          opts: [
-            'يتضاعف زخمه الخطي للضعف وتزداد طاقته الحركية إلى أربعة أمثالها',
-            'يتضاعف زخمه وطاقته الحركية معاً إلى الضعف',
-            'تتضاعف طاقته الحركية أربع مرات ويبقى زخمه ثابتاً',
-            'يزداد زخمه إلى أربعة أمثاله ويتضاعف سرعته'
-          ],
-          correct: 'يتضاعف زخمه الخطي للضعف وتزداد طاقته الحركية إلى أربعة أمثالها'
-        },
-        {
-          q: 'أي مما يلي يمثل الفارق الأدق بين الدفع (J) والقوة المحصلة (F)؟',
-          opts: [
-            'الدفع يساوي حاصل ضرب القوة المتوسطة في زمن تأثيرها ويساوي التغير في الزخم',
-            'الدفع هو القوة نفسها عندما تكون ثابتة الاتجاه فقط',
-            'الدفع كمية قياسية بينما القوة كمية متجهة',
-            'الدفع يظهر فقط في التصادمات غير المرنة'
-          ],
-          correct: 'الدفع يساوي حاصل ضرب القوة المتوسطة في زمن تأثيرها ويساوي التغير في الزخم'
-        }
-      ],
-      math: [
-        {
-          q: 'في المتتابعة الهندسية، إذا كان الحد الأول (أ1) ومجموع حدودها اللانهائية موجوداً، فما الشرط الأدق؟',
-          opts: [
-            'أن تكون القيمة المطلقة للأساس أقل من الواحد (|ر| < 1)',
-            'أن يكون الأساس موجباً دائماً حتى لو كان أكبر من 1',
-            'أن يكون الأساس يساوي صفراً',
-            'أن تكون المتتابعة متزايدة بلا حدود'
-          ],
-          correct: 'أن تكون القيمة المطلقة للأساس أقل من الواحد (|ر| < 1)'
-        },
-        {
-          q: 'مرافق العدد المركب (ع = أ + ب ت) هو (أ - ب ت). أي عبارة أدق حول علاقتهما؟',
-          opts: [
-            'مجموعهما حقيقي صرف وحاصل ضربهما يساوي (أ² + ب²) وهو عدد حقيقي غير سالب',
-            'حاصل ضربهما يساوي (أ² - ب²) دائماً',
-            'مجموعهما يساوي 2 ب ت دائماً',
-            'لهما السعة نفسها والاتجاه نفسه في المستوى المركب'
-          ],
-          correct: 'مجموعهما حقيقي صرف وحاصل ضربهما يساوي (أ² + ب²) وهو عدد حقيقي غير سالب'
-        },
-        {
-          q: 'مستقيمان في المستوى الإحداثي حاصل ضرب ميليهما يساوي (-1). ما الاستنتاج الأدق؟',
-          opts: [
-            'المستقيمان متعامدان بشرط ألا يكون أحدهما أفقياً والآخر رأسياً',
-            'المستقيمان متوازيان ومتطابقان',
-            'المستقيمان متقاطعان بزاوية حادة فقط',
-            'أحدهما يمر بنقطة الأصل بالضرورة'
-          ],
-          correct: 'المستقيمان متعامدان بشرط ألا يكون أحدهما أفقياً والآخر رأسياً'
-        },
-        {
-          q: 'في مفكوك (س + ص)ⁿ حيث ن عدد صحيح موجب، ماذا يمثل مجموع معاملات الحدود؟',
-          opts: [
-            'يساوي 2ⁿ ويمكن إيجاده بالتعويض عن س = 1 و ص = 1',
-            'يساوي ن² دائماً',
-            'يساوي ن! مضروباً في 2',
-            'يعتمد على قيمة س و ص المعطاة في السؤال'
-          ],
-          correct: 'يساوي 2ⁿ ويمكن إيجاده بالتعويض عن س = 1 و ص = 1'
-        },
-        {
-          q: 'إذا كان باقي قسمة د(س) على (س - 3) يساوي صفراً، فما العبارة الأدق؟',
-          opts: [
-            '(س - 3) عامل من عوامل د(س) و د(3) = 0',
-            'د(س) تقبل القسمة على (س + 3) بباقي صفر',
-            'المقدار د(3) يساوي 3 دائماً',
-            'كثيرة الحدود ليس لها جذور حقيقية'
-          ],
-          correct: '(س - 3) عامل من عوامل د(س) و د(3) = 0'
-        },
-        {
-          q: 'عند ضرب طرفي متباينة حقيقية في عدد سالب، لماذا نعكس رمز التباين؟',
-          opts: [
-            'لأن الترتيب العددي للأعداد ينعكس على خط الأعداد عند ضربه في سالب',
-            'لأن العدد السالب يغير إشارة المتغير فقط دون الأعداد',
-            'لتجنب ظهور كسور في الطرف الأيمن',
-            'قاعدة شكلية لا ترتبط بقيمة الأعداد'
-          ],
-          correct: 'لأن الترتيب العددي للأعداد ينعكس على خط الأعداد عند ضربه في سالب'
-        },
-        {
-          q: 'معادلة دائرة صورتها القياسية (س - 2)² + (ص + 5)² = 9. ما الوصف الأدق؟',
-          opts: [
-            'مركزها (2 ، -5) ونصف قطرها يساوي 3 وحدات',
-            'مركزها (-2 ، 5) ونصف قطرها يساوي 9 وحدات',
-            'مركزها (2 ، 5) ونصف قطرها يساوي 3 وحدات',
-            'مركزها (-2 ، -5) ونصف قطرها يساوي 81 وحدة'
-          ],
-          correct: 'مركزها (2 ، -5) ونصف قطرها يساوي 3 وحدات'
-        },
-        {
-          q: 'في المتتابعة الحسابية، الحد النوني هو حₙ = أ + (ن - 1)د. ما الذي يحدد تزايدها؟',
-          opts: [
-            'أن يكون الأساس موجباً (د > 0) بغض النظر عن إشارة الحد الأول',
-            'أن يكون الحد الأول موجباً فقط',
-            'أن يكون (ن - 1) عدداً زوجياً',
-            'أن يكون الأساس أصغر من الحد الأول'
-          ],
-          correct: 'أن يكون الأساس موجباً (د > 0) بغض النظر عن إشارة الحد الأول'
-        },
-        {
-          q: 'قيمة ت⁴ في مجموعة الأعداد المركبة تساوي:',
-          opts: [
-            '1 لأن ت² = -1 وبتربيع الطرفين ينتج (-1)² = 1',
-            '-1 لأن الأس زوجي',
-            'ت لأنها دورة رابعة',
-            '-ت لأنها سالبة'
-          ],
-          correct: '1 لأن ت² = -1 وبتربيع الطرفين ينتج (-1)² = 1'
-        },
-        {
-          q: 'إذا كان البعد بين مركزي دائرتين يساوي الفرق المطلق بين نصفي قطريهما، فهما:',
-          opts: [
-            'متماستان من الداخل في نقطة واحدة',
-            'متماستان من الخارج في نقطة واحدة',
-            'متقاطعتان في نقطتين',
-            'متباعدتان تماماً'
-          ],
-          correct: 'متماستان من الداخل في نقطة واحدة'
-        }
-      ],
-      chemistry: [
-        {
-          q: 'لماذا ينحرف الغاز الحقيقي عن سلوك الغاز المثالي عند الضغط المرتفع والحرارة المنخفضة؟',
-          opts: [
-            'لتقارب الجسيمات فتصبح قوى التجاذب وحجم الجسيمات مؤثرين مقارنة بالمسافات',
-            'لأن كتلة الجسيمات تتضاعف بزيادة الضغط',
-            'لأن الغاز يتحول فوراً إلى مادة صلبة مثالية',
-            'لأن قانون الغاز المثالي لا يعمل إلا في درجات الحرارة السالبة'
-          ],
-          correct: 'لتقارب الجسيمات فتصبح قوى التجاذب وحجم الجسيمات مؤثرين مقارنة بالمسافات'
-        },
-        {
-          q: 'في الاتزان الديناميكي بين سائل وبخاره في وعاء مغلق، ما العبارة الأدق؟',
-          opts: [
-            'تتساوى سرعة التبخر وسرعة التكثف وتثبت الخصائص العيانية دون توقف الحركة',
-            'تتوقف عمليتا التبخر والتكاثف تماماً عند الوصول للاتزان',
-            'تصبح كمية البخار دائماً أكبر من كمية السائل',
-            'يحدث الاتزان فقط عند درجة الغليان القياسية للماء'
-          ],
-          correct: 'تتساوى سرعة التبخر وسرعة التكثف وتثبت الخصائص العيانية دون توقف الحركة'
-        },
-        {
-          q: 'ما الفارق الأدق بين الخواص الجامعة للمحاليل والخواص الأخرى؟',
-          opts: [
-            'تعتمد على عدد جسيمات المذاب المتفككة/المذابة في المحلول لا على هويتها الكيميائية',
-            'تعتمد على لون المذاب ورائحته فقط',
-            'تعتمد على حجم الإناء المستخدم في التحضير',
-            'تظهر فقط في المحاليل غير الإلكتروليتية'
-          ],
-          correct: 'تعتمد على عدد جسيمات المذاب المتفككة/المذابة في المحلول لا على هويتها الكيميائية'
-        },
-        {
-          q: 'تفاعل كيميائي حراري قيمة ΔH له سالبة (-120 kJ). ما العبارة الأدق؟',
-          opts: [
-            'التفاعل طارد للحرارة ومحتوى الطاقة للنواتج أقل من المتفاعلات',
-            'التفاعل ماص للحرارة ويحتاج تسخيناً مستمراً لكي يستمر',
-            'التفاعل لا يصاحبه أي تغير في درجة حرارة الوسط',
-            'قيمة ΔH للتفاعل العكسي تساوي -120 kJ أيضاً'
-          ],
-          correct: 'التفاعل طارد للحرارة ومحتوى الطاقة للنواتج أقل من المتفاعلات'
-        },
-        {
-          q: 'ينص قانون هس على أن التغير في الإنثالبي (ΔH) لتفاعل ما:',
-          opts: [
-            'يعتمد على الحالة الابتدائية والنهائية فقط ولا يتأثر بعدد خطوات المسار',
-            'يزداد كلما قسمنا التفاعل إلى خطوات أكثر',
-            'مجموع التغيرات في دورة مغلقة صفر لكن في خطوة واحدة يتغير حسب الوعاء',
-            'يتغير بتغير شكل وعاء التفاعل فقط'
-          ],
-          correct: 'يعتمد على الحالة الابتدائية والنهائية فقط ولا يتأثر بعدد خطوات المسار'
-        },
-        {
-          q: 'في الخلايا الكهروكيميائية (الجلفانية والتحليلية)، أي وصف أدق؟',
-          opts: [
-            'تحدث الأكسدة دائماً عند الأنود والاختزال دائماً عند الكاثود',
-            'الأنود دائماً سالب الشحنة والكاثود دائماً موجب الشحنة في كل الخلايا',
-            'تحدث الأكسدة عند الكاثود في الخلايا الجلفانية فقط',
-            'لا يحدث انتقال للإلكترونات في الخلايا التحليلية'
-          ],
-          correct: 'تحدث الأكسدة دائماً عند الأنود والاختزال دائماً عند الكاثود'
-        },
-        {
-          q: 'ما الدور الأدق للعامل الحفاز في تفاعل متزن؟',
-          opts: [
-            'يزيد سرعة التفاعلين الطردي والعكسي بالمقدار نفسه فيصل للاتزان أسرع دون تغيير موقعه',
-            'يزيح موضع الاتزان نحو النواتج ويزيد قيمة ثابت الاتزان K_eq',
-            'يغير قيمة ΔH للتفاعل ليجعله طارداً للحرارة',
-            'يُستهلك بالكامل مع نهاية التفاعل'
-          ],
-          correct: 'يزيد سرعة التفاعلين الطردي والعكسي بالمقدار نفسه فيصل للاتزان أسرع دون تغيير موقعه'
-        },
-        {
-          q: 'عند إضافة مذاب غير متطاير إلى مذيب نقي، كيف تتغير درجة الغليان والتجمد؟',
-          opts: [
-            'ترتفع درجة الغليان وتنخفض درجة التجمد للمحلول مقارنة بالمذيب النقي',
-            'تنخفض درجة الغليان وترتفع درجة التجمد معاً',
-            'ترتفع كل من درجة الغليان والتجمد معاً',
-            'لا تتغير أي منهما لأن المذاب غير متطاير'
-          ],
-          correct: 'ترتفع درجة الغليان وتنخفض درجة التجمد للمحلول مقارنة بالمذيب النقي'
-        },
-        {
-          q: 'يتناسب تركيز الغاز الذائب في سائل طردياً مع ضغط ذلك الغاز فوق السائل عند ثبات الحرارة. يُعرف هذا بـ:',
-          opts: [
-            'قانون هنري',
-            'قانون بويل',
-            'قانون شارل',
-            'قانون راؤول للضغط الجزئي'
-          ],
-          correct: 'قانون هنري'
-        },
-        {
-          q: 'لتحويل درجة الحرارة من مقياس سلسيوس (°C) إلى كلفن (K) نستخدم العلاقة الأدق:',
-          opts: [
-            'T(K) = t(°C) + 273.15 (أو + 273 في المسائل المبسطة)',
-            'T(K) = t(°C) - 273',
-            'T(K) = (9/5)t + 32',
-            'T(K) = 273 - t(°C)'
-          ],
-          correct: 'T(K) = t(°C) + 273.15 (أو + 273 في المسائل المبسطة)'
-        }
-      ],
-      arabic: [
-        {
-          q: 'إذا جاء الاستفهام في سياق يفيد إنكار وقوع الفعل واستبعاد حدوثه، فما غرضه البلاغي الأدق؟',
-          opts: [
-            'النفي الضمني المؤكد لعدم صحة ما يُستفهم عنه',
-            'الالتماس والرجاء لأن المخاطب أقل منزلة',
-            'التمني لأن الأمر مستحيل الحدوث',
-            'التخيير بين أمرين متكافئين'
-          ],
-          correct: 'النفي الضمني المؤكد لعدم صحة ما يُستفهم عنه'
-        },
-        {
-          q: 'ما الفارق الأدق بين التشبيه البليغ والاستعارة التصريحية؟',
-          opts: [
-            'في التشبيه البليغ يُذكر المشبه والمشبه به معاً، بينما في التصريحية يُحذف المشبه ويُصرح بالمشبه به',
-            'التشبيه البليغ يعتمد على الخيال فقط والاستعارة تعتمد على الحقيقة',
-            'الاستعارة التصريحية تذكر الأداة ووجه الشبه بينما التشبيه البليغ يحذفهما',
-            'لا فرق بينهما في البلاغة العربية'
-          ],
-          correct: 'في التشبيه البليغ يُذكر المشبه والمشبه به معاً، بينما في التصريحية يُحذف المشبه ويُصرح بالمشبه به'
-        },
-        {
-          q: 'ما القيمة الفنية الأدق للكناية في البلاغة العربية؟',
-          opts: [
-            'تقديم المعنى مصحوباً بدليله في إيجاز وتصوير مع جواز إرادة المعنى الأصلي',
-            'نفي المعنى الأصلي استحالةً كما في المجاز المرسل',
-            'الإكثار من المحسنات اللفظية دون مراعاة للمعنى',
-            'تحويل الجملة الخبرية إلى إنشائية دائماً'
-          ],
-          correct: 'تقديم المعنى مصحوباً بدليله في إيجاز وتصوير مع جواز إرادة المعنى الأصلي'
-        },
-        {
-          q: 'أي مما يلي يُعد من الأساليب الإنشائية غير الطلبية؟',
-          opts: [
-            'أسلوب التعجب والمدح والذم والقسم',
-            'الأمر والنهي والاستفهام والنداء',
-            'الخبر المثبت والخبر المنفي المؤكد بالقسم',
-            'الجملة الاسمية التي خبرها مفرد'
-          ],
-          correct: 'أسلوب التعجب والمدح والذم والقسم'
-        },
-        {
-          q: 'عند ضبط أواخر الكلمات في جملة عربية، يعتمد الإعراب الصحيح بالدرجة الأولى على:',
-          opts: [
-            'الوظيفة النحوية للكلمة داخل التركيب ونوع العامل المؤثر فيها',
-            'عدد حروف الكلمة وما إذا كانت اسم علم أم نكرة فقط',
-            'موقع الكلمة في بداية السطر الطباعي',
-            'وجود حرف مد في وسط الكلمة'
-          ],
-          correct: 'الوظيفة النحوية للكلمة داخل التركيب ونوع العامل المؤثر فيها'
-        },
-        {
-          q: 'ما المعيار الأدق للحكم على جودة نص أدبي من حيث البناء الفكري؟',
-          opts: [
-            'ترابط الأفكار وتدرجها المنطقي ووضوح الفكرة الكلية وخدمتها للعاطفة',
-            'طول الجمل وكثرة المترادفات المتشابهة',
-            'الاعتماد على السجع المتكلف في كل فقرة',
-            'فصل كل فقرة عن الأخرى تماماً لتبدو مستقلة'
-          ],
-          correct: 'ترابط الأفكار وتدرجها المنطقي ووضوح الفكرة الكلية وخدمتها للعاطفة'
-        },
-        {
-          q: 'الجناس التام يحدث عندما تتفق الكلمتان في:',
-          opts: [
-            'نوع الحروف وشكلها وعددها وترتيبها مع اختلاف المعنى',
-            'المعنى فقط مع اختلاف الحروف',
-            'الحرف الأول والأخير فقط دون بقية الحروف',
-            'الوزن الشعري دون اتفاق في الحروف'
-          ],
-          correct: 'نوع الحروف وشكلها وعددها وترتيبها مع اختلاف المعنى'
-        },
-        {
-          q: 'أسلوب القصر يفيد التخصيص والتوكيد. أي صورة من الصور التالية تُعد أسلوب قصر؟',
-          opts: [
-            'النفي بـ (ما) والاستثناء بـ (إلا)، أو تعريف الطرفين، أو التقديم والتأخير',
-            'النداء بـ (يا) متبوعاً بفعل أمر فقط',
-            'الجملة الشرطية غير الجازمة الخالية من أداة حصر',
-            'إسناد الفعل إلى ضمير الجماعة'
-          ],
-          correct: 'النفي بـ (ما) والاستثناء بـ (إلا)، أو تعريف الطرفين، أو التقديم والتأخير'
-        },
-        {
-          q: 'عند تحليل نص معلوماتي أو مقالي، ما الخطوة الأدق لفهم موقف الكاتب؟',
-          opts: [
-            'التمييز بين الحقيقة والادعاء أو الرأي، ومتابعة الأدلة والقرائن التي يوظفها',
-            'حفظ الكلمات الصعبة فقط دون ربطها بالفقرات',
-            'الاعتماد على العنوان وحده دون قراءة الخاتمة',
-            'تجاهل أدوات الربط والتعليل مثل (لأن ونتيجة لذلك)'
-          ],
-          correct: 'التمييز بين الحقيقة والادعاء أو الرأي، ومتابعة الأدلة والقرائن التي يوظفها'
-        },
-        {
-          q: 'أي عبارة تصف العلاقة بين النحو والبلاغة بدقة؟',
-          opts: [
-            'النحو يضبط صحة التركيب وسلامة اللغة، والبلاغة ترتقي بالأسلوب ليطابق مقتضى الحال ويؤثر',
-            'البلاغة تلغي قواعد النحو عند الرغبة في الإيجاز',
-            'النحو يختص بالشعر فقط والبلاغة تختص بالنثر فقط',
-            'كلاهما يبحث في أصل اشتقاق الكلمات في المعاجم فقط'
-          ],
-          correct: 'النحو يضبط صحة التركيب وسلامة اللغة، والبلاغة ترتقي بالأسلوب ليطابق مقتضى الحال ويؤثر'
-        }
-      ]
-    };
-
-    function shuffleArray(arr) {
-      var copy = arr.slice();
-      for (var i = copy.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = copy[i];
-        copy[i] = copy[j];
-        copy[j] = tmp;
-      }
-      return copy;
-    }
-
-    function buildTrickyQuiz(sub, subName) {
-      var bank = TRICKY_BANKS[sub] || [];
-      var selected = [];
-      var shuffledBank = shuffleArray(bank);
-
-      for (var i = 0; i < Math.min(10, shuffledBank.length); i++) {
-        var item = shuffledBank[i];
-        selected.push({
-          q: item.q,
-          opts: shuffleArray(item.opts),
-          correct: item.correct
-        });
-      }
-
-      var extraIdx = 1;
-      while (selected.length < 10) {
-        var bestOpt = 'التفسير الأدق الذي يربط المفهوم بالشرط العلمي في ' + subName + ' رقم ' + extraIdx;
-        selected.push({
-          q: 'سؤال رخم (' + extraIdx + ') في ' + subName + ': أي اختيار يمثل الفهم الأدق؟',
-          opts: shuffleArray([
-            bestOpt,
-            'عبارة تبدو صحيحة جزئياً لكنها تعمم بلا قيد',
-            'عبارة تخلط بين السبب والنتيجة في الحالة نفسها',
-            'عبارة صحيحة في حالة خاصة فقط وتُعمم خطأً'
-          ]),
-          correct: bestOpt
-        });
-        extraIdx++;
-      }
-
-      return selected;
-    }
-
-    function renderQuizQuestions() {
-      var container = document.getElementById('quizQuestionsContainer');
-      var resBox = document.getElementById('quizResultBox');
-      var retryBtn = document.getElementById('retryQuizBtn');
-      var subBtn = document.getElementById('submitQuizBtn');
-
-      if (resBox) {
-        resBox.className = 'quiz-result';
-        resBox.textContent = '';
-      }
-      if (retryBtn) retryBtn.style.display = 'none';
-      if (subBtn) subBtn.disabled = false;
-
-      if (container) {
-        var html = '';
-        for (var idx = 0; idx < currentRoundQuestions.length; idx++) {
-          var item = currentRoundQuestions[idx];
-          var optsHtml = '';
-          for (var o = 0; o < item.opts.length; o++) {
-            var opt = item.opts[o];
-            optsHtml += '<label class="q-opt"><input type="radio" name="q_' + idx + '" value="' + escapeHtml(opt) + '" required /> ' + escapeHtml(opt) + '</label>';
-          }
-          html += '<div class="q-item"><div class="q-title">' + (idx + 1) + '. ' + escapeHtml(item.q) + '</div>' + optsHtml + '</div>';
-        }
-        container.innerHTML = html;
-      }
-    }
-
-    function openQuizForSubject(sub, subName) {
-      if (!studentName) {
-        studentName = 'طالب';
-        saveState();
-        refreshHeaderAndCards();
-      }
-      activeQuizSub = sub;
-      activeQuizSubName = subName;
-      var titleEl = document.getElementById('quizTitle');
-      if (titleEl) titleEl.textContent = '📝 كويز ' + subName + ' — اختر الإجابة الأدق (+25 بوينت)';
-      currentRoundQuestions = buildTrickyQuiz(sub, subName);
-      renderQuizQuestions();
-      var modal = document.getElementById('quizModal');
-      if (modal) modal.classList.add('active');
-    }
-
-    function retryWithNewQuestions() {
-      if (!activeQuizSub) return;
-      currentRoundQuestions = buildTrickyQuiz(activeQuizSub, activeQuizSubName);
-      renderQuizQuestions();
-      var modal = document.getElementById('quizModal');
-      if (modal) modal.scrollTo(0, 0);
-    }
-
-    function closeQuizModal() {
-      var modal = document.getElementById('quizModal');
-      if (modal) modal.classList.remove('active');
-    }
-
-    function submitQuiz(e) {
+    function handleGateSubmit(e) {
       e.preventDefault();
-      if (!activeQuizSub) return;
+      clearGateError();
 
-      var score = 0;
-      for (var idx = 0; idx < currentRoundQuestions.length; idx++) {
-        var item = currentRoundQuestions[idx];
-        var chosen = document.querySelector('input[name="q_' + idx + '"]:checked');
-        if (chosen && chosen.value === item.correct) score++;
+      var nameVal = document.getElementById('studentName').value.trim();
+      var yearVal = parseInt(document.getElementById('birthYear').value, 10);
+      var emailVal = document.getElementById('userEmail').value.trim();
+      var passVal = document.getElementById('userPassword').value;
+      var capVal = parseInt(document.getElementById('captchaAnswer').value, 10);
+
+      if (!nameVal || containsBlockedWord(nameVal)) {
+        showGateError('يرجى إدخال اسم مناسب بدون ألفاظ غير لائقة.');
+        return;
       }
 
-      var resBox = document.getElementById('quizResultBox');
-      var retryBtn = document.getElementById('retryQuizBtn');
-      var subBtn = document.getElementById('submitQuizBtn');
-      if (subBtn) subBtn.disabled = true;
+      if (yearVal !== 2009 && yearVal !== 2010) {
+        showGateError('الدخول مقتصر على مواليد 2009 و 2010 فقط.');
+        return;
+      }
 
-      if (score >= 7) {
-        if (resBox) resBox.className = 'quiz-result pass';
-        if (passedSubjects.indexOf(activeQuizSub) === -1) {
-          passedSubjects.push(activeQuizSub);
-          points += QUIZ_REWARD_POINTS;
-          saveState();
-          refreshHeaderAndCards();
-          if (resBox) resBox.textContent = '🎉 عاش يا ' + studentName + '! جبت ' + score + ' من 10. خدت +' + QUIZ_REWARD_POINTS + ' بوينت!';
-        } else {
-          if (resBox) resBox.textContent = '✅ ممتاز يا ' + studentName + '! جبت ' + score + ' من 10.';
-        }
-        if (retryBtn) retryBtn.style.display = 'none';
-      } else {
-        if (resBox) {
-          resBox.className = 'quiz-result fail';
-          resBox.textContent = '❌ جبت ' + score + ' من 10 يا ' + studentName + ' — المطلوب 7/10. جرب بأسئلة جديدة!';
-        }
-        if (retryBtn) retryBtn.style.display = 'block';
+      if (!emailVal || emailVal.indexOf('@') === -1) {
+        showGateError('يرجى إدخال بريد إلكتروني صحيح.');
+        return;
+      }
+
+      if (!passVal || passVal.length < 4) {
+        showGateError('يرجى إدخال كلمة سر لا تقل عن 4 أحرف.');
+        return;
+      }
+
+      if (capVal !== expectedCaptcha) {
+        showGateError('إجابة التحقق غير صحيحة، حاول مرة أخرى.');
+        generateCaptcha();
+        return;
+      }
+
+      var isVip = (nameVal === 'sif_diesel' && passVal === 'sif_diesel');
+      var sessionData = {
+        name: nameVal,
+        year: yearVal,
+        email: emailVal,
+        vip: isVip
+      };
+
+      writeStore('bac_session', JSON.stringify(sessionData));
+      activateApp(sessionData);
+    }
+
+    /* عداد وقت المذاكرة الفعلي (يستبعد أوقات الألعاب غير الدراسية) */
+    var studySeconds = 0;
+    var lastStudyTick = Date.now();
+    var isGamingMode = false;
+
+    function formatDuration(sec) {
+      var hrs = Math.floor(sec / 3600);
+      var mins = Math.floor((sec % 3600) / 60);
+      var secs = sec % 60;
+      return (
+        String(hrs).padStart(2, '0') + ':' +
+        String(mins).padStart(2, '0') + ':' +
+        String(secs).padStart(2, '0')
+      );
+    }
+
+    function updateStudyTimerDisplay() {
+      var el = document.getElementById('hudStudyTimer');
+      if (el) el.textContent = 'مذاكرة: ' + formatDuration(studySeconds);
+    }
+
+    function markStudyActivity() {
+      isGamingMode = false;
+      lastStudyTick = Date.now();
+    }
+
+    setInterval(function () {
+      var sessionRaw = readStore('bac_session');
+      if (!sessionRaw) return;
+      if (document.hidden || isGamingMode) {
+        lastStudyTick = Date.now();
+        return;
+      }
+      var now = Date.now();
+      var diff = Math.floor((now - lastStudyTick) / 1000);
+      if (diff >= 1) {
+        studySeconds += diff;
+        lastStudyTick = now;
+        writeStore('bac_study_seconds', studySeconds);
+        updateStudyTimerDisplay();
+      }
+    }, 1000);
+
+    /* تسجيل حضور أيام الشهر كاملاً */
+    var arabicWeekdays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+    var arabicMonths = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+
+    function getMonthKey() {
+      var d = new Date();
+      return 'bac_att_' + d.getFullYear() + '_' + (d.getMonth() + 1);
+    }
+
+    function getAttendedDays() {
+      var raw = readStore(getMonthKey());
+      if (!raw) return [];
+      try {
+        var parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
       }
     }
 
-    refreshHeaderAndCards();
-    renderReviews();
+    function saveAttendedDays(list) {
+      writeStore(getMonthKey(), JSON.stringify(list));
+    }
+
+    function renderMonthCalendar() {
+      var now = new Date();
+      var year = now.getFullYear();
+      var month = now.getMonth();
+      var todayDate = now.getDate();
+      var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      var titleEl = document.getElementById('monthAttendanceTitle');
+      if (titleEl) {
+        titleEl.textContent = 'سجل حضور شهر ' + arabicMonths[month] + ' ' + year + ' (' + daysInMonth + ' يوماً)';
+      }
+
+      var attended = getAttendedDays();
+      var grid = document.getElementById('monthDaysGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      for (var day = 1; day <= daysInMonth; day++) {
+        var wkIndex = new Date(year, month, day).getDay();
+        var wkName = arabicWeekdays[wkIndex];
+        var isAtt = attended.indexOf(day) !== -1;
+        var isToday = (day === todayDate);
+
+        var cell = document.createElement('div');
+        cell.className = 'day-cell' + (isAtt ? ' attended' : '') + (isToday ? ' is-today' : '');
+        cell.setAttribute('data-day', String(day));
+        cell.onclick = function () {
+          var clickedDay = parseInt(this.getAttribute('data-day'), 10);
+          toggleDayAttendance(clickedDay);
+        };
+
+        cell.innerHTML =
+          '<span class="day-num">' + day + '</span>' +
+          '<span class="day-wk">' + (isAtt ? 'حاضر • ' + wkName : wkName) + '</span>';
+
+        grid.appendChild(cell);
+      }
+    }
+
+    function toggleDayAttendance(dayNum) {
+      var attended = getAttendedDays();
+      var idx = attended.indexOf(dayNum);
+      if (idx === -1) {
+        attended.push(dayNum);
+      } else {
+        attended.splice(idx, 1);
+      }
+      saveAttendedDays(attended);
+      renderMonthCalendar();
+      markStudyActivity();
+    }
+
+    function markTodayAttended() {
+      var todayDate = new Date().getDate();
+      var attended = getAttendedDays();
+      if (attended.indexOf(todayDate) === -1) {
+        attended.push(todayDate);
+        saveAttendedDays(attended);
+        renderMonthCalendar();
+      }
+      markStudyActivity();
+    }
+
+    /* التقييم */
+    function submitRating(choice) {
+      writeStore('bac_site_rating', choice);
+      var thanks = document.getElementById('ratingThanks');
+      if (thanks) {
+        thanks.textContent = 'شكراً على التقييم';
+      }
+    }
+
+    function activateApp(sessionData) {
+      document.getElementById('gateScreen').style.display = 'none';
+      document.getElementById('appScreen').className = 'app-screen active';
+
+      var nameHud = document.getElementById('hudStudentName');
+      if (nameHud) nameHud.textContent = sessionData.name + ' (' + sessionData.year + ')';
+
+      var vipBadge = document.getElementById('hudVipBadge');
+      if (vipBadge) vipBadge.style.display = sessionData.vip ? 'inline-block' : 'none';
+
+      var savedSec = parseInt(readStore('bac_study_seconds') || '0', 10);
+      studySeconds = isNaN(savedSec) ? 0 : savedSec;
+      lastStudyTick = Date.now();
+      updateStudyTimerDisplay();
+      renderMonthCalendar();
+
+      var savedRate = readStore('bac_site_rating');
+      if (savedRate) {
+        var thanks = document.getElementById('ratingThanks');
+        if (thanks) thanks.textContent = 'شكراً على التقييم';
+      }
+    }
+
+    function logoutStudent() {
+      removeStore('bac_session');
+      document.getElementById('appScreen').className = 'app-screen';
+      document.getElementById('gateScreen').style.display = 'flex';
+      generateCaptcha();
+    }
+
+    (function init() {
+      generateCaptcha();
+      var existing = readStore('bac_session');
+      if (existing) {
+        try {
+          var parsed = JSON.parse(existing);
+          if (parsed && parsed.name && (parsed.year === 2009 || parsed.year === 2010)) {
+            activateApp(parsed);
+          }
+        } catch (e) {}
+      }
+    })();
   </script>
 </body>
 </html>
