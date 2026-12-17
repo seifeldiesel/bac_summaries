@@ -3,429 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English — 2nd Baccalaureate Detailed Summaries</title>
+  <title>English — 2nd Baccalaureate Summaries</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      color: #f8fafc;
-      min-height: 100vh;
-      line-height: 1.8;
-      padding-bottom: 65px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.8; padding-bottom: 60px;
       background-color: #070b14;
-      background-image:
-        radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.26), transparent 44%),
-        radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%),
-        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 52%),
-        linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      -webkit-user-select: none;
-      user-select: none;
+      background-image: radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.26), transparent 44%), radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
+      -webkit-user-select: none; user-select: none;
     }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(10, 15, 28, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-      padding: 12px 16px;
-    }
-
-    .topbar-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
+    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-
-    .back-btn {
-      text-decoration: none;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: bold;
-    }
-
+    .back-btn { text-decoration: none; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
     .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
-
-    .hero {
-      background: linear-gradient(145deg, rgba(30, 58, 138, 0.42), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(96, 165, 250, 0.32);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 { font-size: 1.45rem; color: #ffffff; margin-bottom: 6px; }
-    .hero p { color: #cbd5e1; font-size: 0.93rem; }
-
-    .quick-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .pill-link {
-      text-decoration: none;
-      background: rgba(30, 41, 59, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      color: #e2e8f0;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: bold;
-    }
-
-    .pill-link:hover { border-color: #fb923c; color: #fed7aa; }
-
-    .unit-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98));
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-left: 4px solid #3b82f6;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .unit-card.tenses { border-left-color: #10b981; }
-    .unit-card.clauses { border-left-color: #a855f7; }
-    .unit-card.passive { border-left-color: #f59e0b; }
-    .unit-card.writing { border-left-color: #f97316; }
-
-    .unit-card h2 { font-size: 1.18rem; color: #fdba74; margin-bottom: 12px; }
-
-    .lesson-block {
-      background: rgba(9, 13, 22, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 8px; }
-    .lesson-block p { color: #e2e8f0; font-size: 0.92rem; margin-bottom: 8px; }
-    .lesson-block ul { padding-left: 20px; color: #e2e8f0; font-size: 0.91rem; }
-    .lesson-block li { margin-bottom: 6px; }
-
-    .example-box {
-      background: rgba(30, 58, 138, 0.22);
-      border: 1px solid rgba(96, 165, 250, 0.28);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-top: 8px;
-      font-size: 0.88rem;
-      color: #dbeafe;
-    }
-
-    .quiz-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.99));
-      border: 1px solid rgba(251, 146, 60, 0.38);
-      border-radius: 18px;
-      padding: 20px;
-      margin-top: 22px;
-    }
-
-    .quiz-card h2 { font-size: 1.2rem; color: #ffffff; margin-bottom: 6px; }
-    .quiz-sub { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 16px; }
-
-    .q-item {
-      background: rgba(9, 13, 22, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .q-title { font-weight: bold; color: #f8fafc; margin-bottom: 10px; font-size: 0.96rem; }
-
-    .q-option {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(30, 41, 59, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 7px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      color: #e2e8f0;
-    }
-
-    .q-option input { accent-color: #3b82f6; }
-
-    .q-explain {
-      display: none;
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.87rem;
-      background: rgba(15, 23, 42, 0.96);
-      border-left: 3px solid #38bdf8;
-      color: #cbd5e1;
-    }
-
-    .q-explain.show { display: block; }
-
-    .quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-
-    .submit-quiz-btn {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-      color: #ffffff;
-      border: none;
-      padding: 11px 22px;
-      border-radius: 11px;
-      font-weight: bold;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-
-    .submit-quiz-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .reset-quiz-btn {
-      background: rgba(51, 65, 85, 0.92);
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 11px 18px;
-      border-radius: 11px;
-      font-weight: bold;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .result-box {
-      display: none;
-      margin-top: 16px;
-      padding: 15px;
-      border-radius: 14px;
-      background: rgba(37, 99, 235, 0.16);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      color: #f8fafc;
-    }
-
-    .result-box.show { display: block; }
+    .hero { background: linear-gradient(145deg, rgba(30, 58, 138, 0.42), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(96, 165, 250, 0.32); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
+    .hero p { color: #cbd5e1; font-size: 0.92rem; }
+    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-left: 4px solid #3b82f6; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    .unit-card.g { border-left-color: #10b981; }
+    .unit-card.p { border-left-color: #f97316; }
+    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
+    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
+    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
+    .lesson-block ul { padding-left: 20px; color: #e2e8f0; font-size: 0.9rem; }
+    .lesson-block li { margin-bottom: 5px; }
   </style>
 </head>
 <body oncontextmenu="return false;">
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">English — Detailed Study Notes</div>
+      <div class="brand-sub">English — 2nd Baccalaureate</div>
       <a href="../index.html" class="back-btn">Back to Hub</a>
     </div>
   </header>
-
   <main class="container">
     <section class="hero">
-      <h1>English Comprehensive Summary — Dark Mode</h1>
-      <p>Clear, step-by-step explanations of tenses, conditional clauses, connectors, passive/reported forms, and structured writing with a single-submission quiz.</p>
+      <h1>English Summary — Dark Mode</h1>
+      <p>Clear and detailed breakdown of tenses, conditionals, linking words, passive voice, and writing.</p>
     </section>
-
-    <nav class="quick-nav">
-      <a href="#tensesSection" class="pill-link">Tenses & Timeline</a>
-      <a href="#conditionalsSection" class="pill-link">Conditionals & Connectors</a>
-      <a href="#passiveReportedSection" class="pill-link">Passive & Reported Speech</a>
-      <a href="#writingSection" class="pill-link">Paragraph & Essay Structure</a>
-      <a href="#englishQuizSection" class="pill-link">Assessment Quiz</a>
-    </nav>
-
-    <!-- 1. Tenses -->
-    <section class="unit-card tenses" id="tensesSection">
-      <h2>1. Core Tenses & Time Markers</h2>
-
+    <section class="unit-card">
+      <h2>Tenses & Time Relationships</h2>
       <div class="lesson-block">
-        <h3>A) Present Simple vs. Present Continuous</h3>
-        <p><strong>Present Simple</strong> (<em>base verb / verb + s/es</em>) describes habits, routines, permanent truths, and schedules. <strong>Present Continuous</strong> (<em>am/is/are + verb-ing</em>) describes actions happening right now or temporary situations around the present.</p>
+        <h3>Present, Past & Perfect Tenses</h3>
         <ul>
-          <li><strong>Clues for Present Simple:</strong> always, usually, often, sometimes, rarely, never, every day/week.</li>
-          <li><strong>Clues for Present Continuous:</strong> now, right now, at the moment, today, look!, listen!.</li>
-          <li><strong>Stative verbs</strong> (know, believe, want, need, prefer, understand) usually stay in simple forms when expressing states.</li>
-        </ul>
-        <div class="example-box">Example: Students <strong>revise</strong> every evening (habit), whereas she <strong>is solving</strong> a practice test right now (ongoing action).</div>
-      </div>
-
-      <div class="lesson-block">
-        <h3>B) Past Simple vs. Past Continuous vs. Past Perfect</h3>
-        <ul>
-          <li><strong>Past Simple</strong> (<em>verb-ed / irregular past</em>): completed action at a definite past time (yesterday, last week, in 2020, ago).</li>
-          <li><strong>Past Continuous</strong> (<em>was/were + verb-ing</em>): an action in progress at a specific past moment or interrupted by another event (often with <em>while / as / when</em>).</li>
-          <li><strong>Past Perfect</strong> (<em>had + past participle</em>): an action completed <strong>before</strong> another past action or time (often with <em>before, after, by the time, already, until</em>).</li>
-        </ul>
-        <div class="example-box">Example: He <strong>had finished</strong> the summary <strong>before</strong> the bell <strong>rang</strong>.</div>
-      </div>
-
-      <div class="lesson-block">
-        <h3>C) Present Perfect & Future Forms</h3>
-        <ul>
-          <li><strong>Present Perfect</strong> (<em>have/has + past participle</em>): past actions with present relevance, life experiences (<em>ever/never</em>), unfinished time periods, or duration with <em>for</em> (period) and <em>since</em> (starting point).</li>
-          <li><strong>Future forms:</strong> <em>will + base verb</em> for instant decisions, promises, or predictions; <em>be going to + base verb</em> for prior plans/intentions or evidence-based predictions.</li>
+          <li><strong>Present Simple vs. Present Continuous:</strong> Present Simple for routines/facts; Present Continuous (<em>am/is/are + verb-ing</em>) for actions happening now or temporary situations.</li>
+          <li><strong>Past Simple vs. Past Continuous vs. Past Perfect:</strong> Past Simple for finished past actions; Past Continuous (<em>was/were + verb-ing</em>) for ongoing past actions; Past Perfect (<em>had + past participle</em>) for an action completed before another past action.</li>
+          <li><strong>Present Perfect (<em>have/has + past participle</em>):</strong> connects past actions to the present, experiences, or durations with <em>for</em> and <em>since</em>.</li>
         </ul>
       </div>
     </section>
-
-    <!-- 2. Conditionals & Connectors -->
-    <section class="unit-card clauses" id="conditionalsSection">
-      <h2>2. Conditional Sentences & Logical Connectors</h2>
-
+    <section class="unit-card g">
+      <h2>Conditionals & Connectors</h2>
       <div class="lesson-block">
-        <h3>A) Conditional Types (Zero, First, Second, Third)</h3>
+        <h3>If-Clauses & Contrast/Result Words</h3>
         <ul>
-          <li><strong>Zero Conditional:</strong> <em>If + Present Simple, Present Simple</em> — general facts and scientific/logical truths (<em>If you heat ice, it melts</em>).</li>
-          <li><strong>First Conditional:</strong> <em>If + Present Simple, will/can/may + base verb</em> — real/likely future possibilities (<em>If you practice regularly, you will improve</em>).</li>
-          <li><strong>Second Conditional:</strong> <em>If + Past Simple, would/could/might + base verb</em> — unreal or unlikely present/future situations or advice (<em>If I had more time, I would review every unit</em>).</li>
-          <li><strong>Third Conditional:</strong> <em>If + Past Perfect, would/could/might have + past participle</em> — unreal past situations and regret/reflection.</li>
-        </ul>
-      </div>
-
-      <div class="lesson-block">
-        <h3>B) Contrast, Cause, and Result Connectors</h3>
-        <ul>
-          <li><strong>Contrast:</strong> <em>Although / Even though / Though</em> are followed by a subject + verb clause; <em>Despite / In spite of</em> are followed by a noun, pronoun, or <em>verb-ing</em>; <em>However</em> introduces a contrasting sentence or clause (often set off by punctuation).</li>
-          <li><strong>Cause & Result:</strong> <em>Because / Since / As</em> introduce a reason; <em>Therefore / Consequently / Thus / As a result</em> introduce a logical consequence.</li>
+          <li><strong>First Conditional:</strong> <em>If + Present Simple, will + base verb</em> (real future possibility).</li>
+          <li><strong>Second Conditional:</strong> <em>If + Past Simple, would + base verb</em> (unreal present/hypothetical situation).</li>
+          <li><strong>Connectors:</strong> <em>Although / Even though</em> take a full clause; <em>Despite / In spite of</em> take a noun or <em>verb-ing</em>; <em>However</em> introduces contrast; <em>Therefore / Consequently</em> show results.</li>
         </ul>
       </div>
     </section>
-
-    <!-- 3. Passive & Reported Speech -->
-    <section class="unit-card passive" id="passiveReportedSection">
-      <h2>3. Passive Voice & Reported Speech</h2>
-
+    <section class="unit-card p">
+      <h2>Passive Voice & Writing Structure</h2>
       <div class="lesson-block">
-        <h3>A) Active to Passive Transformation</h3>
-        <p>Shift focus from the doer to the action or receiver using <strong>be (in the matching tense) + past participle</strong>, keeping the agent with <em>by</em> only when relevant.</p>
+        <h3>Passive & Paragraph Organization</h3>
         <ul>
-          <li>Present Simple: <em>am/is/are + past participle</em>.</li>
-          <li>Past Simple: <em>was/were + past participle</em>.</li>
-          <li>Present Perfect: <em>have/has been + past participle</em>.</li>
-          <li>Modals (can, will, must, should): <em>modal + be + past participle</em>.</li>
+          <li><strong>Passive:</strong> formed with <em>be (in the proper tense) + past participle</em> when the action or object receives focus.</li>
+          <li><strong>Paragraphs:</strong> start with a clear <em>topic sentence</em>, support it with focused points/examples, and close with a <em>concluding sentence</em>.</li>
         </ul>
       </div>
-
-      <div class="lesson-block">
-        <h3>B) Reported Speech Shifts</h3>
-        <p>When the reporting verb is in the past (e.g., <em>said, told</em>), tenses generally shift one step back (Present → Past, Past Simple → Past Perfect, <em>will</em> → <em>would</em>) alongside pronouns and time/place references when context requires.</p>
-      </div>
-    </section>
-
-    <!-- 4. Writing -->
-    <section class="unit-card writing" id="writingSection">
-      <h2>4. Structured Paragraph & Essay Writing</h2>
-
-      <div class="lesson-block">
-        <h3>A) Clear Organization</h3>
-        <ul>
-          <li><strong>Topic Sentence:</strong> states the main idea clearly and directly.</li>
-          <li><strong>Supporting Sentences:</strong> develop the idea with explanations, specific examples, and clear transitions.</li>
-          <li><strong>Concluding Sentence:</strong> summarizes the point or states a final takeaway without introducing unrelated topics.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Quiz -->
-    <section class="quiz-card" id="englishQuizSection">
-      <h2>English Assessment Quiz</h2>
-      <p class="quiz-sub">Select one answer for each question, then click <strong>Submit Answers</strong>. Your score and detailed explanations appear after submission.</p>
-
-      <form id="englishQuizForm" onsubmit="gradeEnglishQuiz(event)">
-        <div class="q-item">
-          <div class="q-title">1. Which sentence correctly uses the Past Perfect to show an earlier past action?</div>
-          <label class="q-option"><input type="radio" name="eq1" value="a" /> A) By the time we arrived, the lecture had started.</label>
-          <label class="q-option"><input type="radio" name="eq1" value="b" /> B) By the time we arrived, the lecture starts.</label>
-          <label class="q-option"><input type="radio" name="eq1" value="c" /> C) By the time we arrived, the lecture is starting.</label>
-          <div class="q-explain" id="eexp1">Correct: (A). <em>Had started</em> (Past Perfect) occurred before <em>arrived</em> (Past Simple).</div>
-        </div>
-
-        <div class="q-item">
-          <div class="q-title">2. Choose the right form for a real future possibility: "If she ______ early, she will catch the first bus."</div>
-          <label class="q-option"><input type="radio" name="eq2" value="a" /> A) leaves</label>
-          <label class="q-option"><input type="radio" name="eq2" value="b" /> B) left</label>
-          <label class="q-option"><input type="radio" name="eq2" value="c" /> C) had left</label>
-          <div class="q-explain" id="eexp2">Correct: (A). First conditional pairs <em>If + Present Simple</em> (<em>leaves</em>) with <em>will + base verb</em>.</div>
-        </div>
-
-        <div class="q-item">
-          <div class="q-title">3. Which connector fits directly before a noun phrase or gerund (<em>verb-ing</em>) to express contrast?</div>
-          <label class="q-option"><input type="radio" name="eq3" value="a" /> A) Although</label>
-          <label class="q-option"><input type="radio" name="eq3" value="b" /> B) Despite</label>
-          <label class="q-option"><input type="radio" name="eq3" value="c" /> C) Therefore</label>
-          <div class="q-explain" id="eexp3">Correct: (B). <em>Despite</em> (like <em>In spite of</em>) takes a noun/pronoun/gerund, whereas <em>Although</em> takes a full clause.</div>
-        </div>
-
-        <div class="q-item">
-          <div class="q-title">4. What is the passive form of: "The teacher explains the lesson clearly."?</div>
-          <label class="q-option"><input type="radio" name="eq4" value="a" /> A) The lesson was explained clearly.</label>
-          <label class="q-option"><input type="radio" name="eq4" value="b" /> B) The lesson is explained clearly.</label>
-          <label class="q-option"><input type="radio" name="eq4" value="c" /> C) The lesson has been explaining clearly.</label>
-          <div class="q-explain" id="eexp4">Correct: (B). The active sentence is in the Present Simple, so passive is <em>is + past participle</em> (<em>is explained</em>).</div>
-        </div>
-
-        <div class="quiz-actions">
-          <button type="submit" class="submit-quiz-btn" id="submitEnBtn">Submit Answers</button>
-          <button type="button" class="reset-quiz-btn" onclick="resetEnglishQuiz()">Reset Quiz</button>
-        </div>
-      </form>
-
-      <div class="result-box" id="enQuizResultBox"></div>
     </section>
   </main>
-
-  <script>
-    var enAnswerKey = { eq1: 'a', eq2: 'a', eq3: 'b', eq4: 'b' };
-
-    function gradeEnglishQuiz(e) {
-      e.preventDefault();
-      var form = document.getElementById('englishQuizForm');
-      var total = 4;
-      var score = 0;
-      var unanswered = 0;
-
-      for (var i = 1; i <= total; i++) {
-        var key = 'eq' + i;
-        var selected = form.querySelector('input[name="' + key + '"]:checked');
-        var exp = document.getElementById('eexp' + i);
-        if (exp) exp.className = 'q-explain show';
-
-        if (!selected) {
-          unanswered++;
-        } else if (selected.value === enAnswerKey[key]) {
-          score++;
-        }
-      }
-
-      var pct = Math.round((score / total) * 100);
-      var box = document.getElementById('enQuizResultBox');
-      box.className = 'result-box show';
-      box.innerHTML =
-        '<div style="font-size:1.08rem; font-weight:bold; color:#86efac;">Score: ' + score + ' / ' + total + ' (' + pct + '%)</div>' +
-        '<div style="margin-top:6px; font-size:0.9rem; color:#e2e8f0;">' +
-        (unanswered > 0 ? 'Note: ' + unanswered + ' question(s) left unanswered. ' : '') +
-        'Review the explanations below each question or click <strong>Reset Quiz</strong> to try again.' +
-        '</div>';
-
-      document.getElementById('submitEnBtn').disabled = true;
-    }
-
-    function resetEnglishQuiz() {
-      var form = document.getElementById('englishQuizForm');
-      form.reset();
-      document.getElementById('submitEnBtn').disabled = false;
-      var box = document.getElementById('enQuizResultBox');
-      box.className = 'result-box';
-      box.innerHTML = '';
-
-      for (var i = 1; i <= 4; i++) {
-        var exp = document.getElementById('eexp' + i);
-        if (exp) exp.className = 'q-explain';
-      }
-    }
-  </script>
 </body>
 </html>
