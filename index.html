@@ -94,6 +94,42 @@
       padding: 0 14px;
     }
 
+    .user-display-bar {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+
+    .user-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .vip-badge {
+      display: none;
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #090d16;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .vip-badge.show {
+      display: inline-block;
+    }
+
     .points-bar {
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.96));
       border: 1px solid rgba(250, 204, 21, 0.35);
@@ -139,20 +175,6 @@
       font-size: 0.86rem;
       font-weight: bold;
       cursor: pointer;
-    }
-
-    .vip-tag {
-      display: none;
-      background: linear-gradient(135deg, #f59e0b, #eab308);
-      color: #090d16;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-    }
-
-    .vip-tag.active {
-      display: inline-block;
     }
 
     .points-badge {
@@ -536,19 +558,27 @@
   <div class="page-wrap">
     <header>
       <h1>📚 ملخصات تانية باكالوريا</h1>
-      <p>اكتب اسمك بالعربي، ذاكر مسارك، عدي الكويز (7/10)، وخد 10 بوينتس</p>
+      <p>اكتب اسمك، ذاكر مسارك، عدي الكويز (7/10)، وخد 10 بوينتس</p>
       <div class="motivation-banner">🔥 مفيش طالب يفقد الشغف — كل محاولة بأسئلة متغيرة عشان تفهم مش تحفظ!</div>
     </header>
 
     <main class="container">
 
-      <div class="points-bar">
-        <div class="name-box">
-          <input type="text" id="studentNameInput" placeholder="اكتب اسمك بالعربي..." maxlength="35" />
-          <button type="button" class="save-name-btn" onclick="saveStudentName()">حفظ الاسم</button>
-          <span class="vip-tag" id="vipTag">👑 VIP Owner</span>
+      <!-- شريط اسم المستخدم وحالة VIP -->
+      <div class="user-display-bar">
+        <div class="user-left">
+          <span>اسم المستخدم: <strong id="displayUserName">غير محدد</strong></span>
+          <span class="vip-badge" id="vipBadge">VIP</span>
         </div>
         <div class="points-badge">⭐ رصيدك: <span id="pointsValue">0</span> بوينت</div>
+      </div>
+
+      <!-- إدخال الاسم -->
+      <div class="points-bar">
+        <div class="name-box">
+          <input type="text" id="studentNameInput" placeholder="اكتب اسمك هنا..." maxlength="35" />
+          <button type="button" class="save-name-btn" id="saveNameBtn">حفظ الاسم</button>
+        </div>
       </div>
 
       <!-- 1. القائمة الرئيسية: الأربع مسارات -->
@@ -556,31 +586,31 @@
         <div class="track-card health">
           <h2>🩺 الطب وعلوم الحياة</h2>
           <p>الفيزياء، الرياضة (قريباً)، عربي، إنجليزي، تاريخ، ومواد إضافية للمسار.</p>
-          <button class="blue-btn" onclick="openTrack('view-health')">ادخل للمسار ⬅</button>
+          <button type="button" class="blue-btn" onclick="openTrack('view-health')">ادخل للمسار ⬅</button>
         </div>
 
         <div class="track-card engineering">
           <h2>⚙️ الهندسة وعلوم الحاسب</h2>
           <p>الكيمياء، الذكاء الاصطناعي والبرمجة، عربي، إنجليزي، وتاريخ.</p>
-          <button class="blue-btn" onclick="openTrack('view-engineering')">ادخل للمسار ⬅</button>
+          <button type="button" class="blue-btn" onclick="openTrack('view-engineering')">ادخل للمسار ⬅</button>
         </div>
 
         <div class="track-card arts">
           <h2>🎭 الأدب والفنون</h2>
           <p>عربي، إنجليزي، تاريخ، وعلم النفس.</p>
-          <button class="blue-btn" onclick="openTrack('view-arts')">ادخل للمسار ⬅</button>
+          <button type="button" class="blue-btn" onclick="openTrack('view-arts')">ادخل للمسار ⬅</button>
         </div>
 
         <div class="track-card business">
           <h2>💼 الأعمال</h2>
           <p>ادخل لمسار الأعمال لعرض المواد والملخصات.</p>
-          <button class="blue-btn" onclick="openTrack('view-business')">ادخل للمسار ⬅</button>
+          <button type="button" class="blue-btn" onclick="openTrack('view-business')">ادخل للمسار ⬅</button>
         </div>
       </div>
 
       <!-- 2. شاشة مواد: الطب وعلوم الحياة -->
       <div id="view-health" class="subjects-view">
-        <button class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
+        <button type="button" class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
         <h2 class="view-title">🩺 مواد مسار الطب وعلوم الحياة</h2>
 
         <div class="subject-card" data-sub="physics">
@@ -588,7 +618,7 @@
           <p>شرح بالعامية البحت ومقولات بالإنجليزي ومراجع: الدفع والزخم، الحركة الدائرية، الاهتزازات، الموجات، والبصريات.</p>
           <div class="card-actions">
             <a href="subjects/physics.html" class="sub-btn btn-sky">افتح مادة الفيزياء</a>
-            <button type="button" class="finish-btn" onclick="closeSubject('physics', 'الفيزياء')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('physics', 'الفيزياء')">قفلت المادة</button>
           </div>
         </div>
 
@@ -603,7 +633,7 @@
           <p>النحو، البلاغة، التعبير، والأدب.</p>
           <div class="card-actions">
             <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
-            <button type="button" class="finish-btn" onclick="closeSubject('arabic', 'اللغة العربية')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة</button>
           </div>
         </div>
 
@@ -612,7 +642,7 @@
           <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
           <div class="card-actions">
             <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
-            <button type="button" class="finish-btn" onclick="closeSubject('english', 'اللغة الإنجليزية')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة</button>
           </div>
         </div>
 
@@ -621,7 +651,7 @@
           <p>ملخصات الوحدات والدروس بشكل منظم.</p>
           <div class="card-actions">
             <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
-            <button type="button" class="finish-btn" onclick="closeSubject('history', 'التاريخ')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة</button>
           </div>
         </div>
 
@@ -634,7 +664,7 @@
 
       <!-- 3. شاشة مواد: الهندسة وعلوم الحاسب -->
       <div id="view-engineering" class="subjects-view">
-        <button class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
+        <button type="button" class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
         <h2 class="view-title">⚙️ مواد مسار الهندسة وعلوم الحاسب</h2>
 
         <div class="subject-card" data-sub="chemistry">
@@ -642,7 +672,7 @@
           <p>شرح تفصيلي وبهاريز الامتحان: حالات المادة والغازات والمحاليل والغرويات، الكيمياء الحرارية والكهربية، سرعة التفاعل، والاتزان.</p>
           <div class="card-actions">
             <a href="subjects/chemistry.html" class="sub-btn btn-teal">افتح مادة الكيمياء</a>
-            <button type="button" class="finish-btn" onclick="closeSubject('chemistry', 'الكيمياء')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('chemistry', 'الكيمياء')">قفلت المادة</button>
           </div>
         </div>
 
@@ -651,7 +681,7 @@
           <p>تكنولوجيا المعلومات، الأمن السيبراني، تطبيقات الويب، وتصميم الويب.</p>
           <div class="card-actions">
             <a href="subjects/ai-programming.html" class="sub-btn btn-blue">افتح البرمجة والذكاء الاصطناعي</a>
-            <button type="button" class="finish-btn" onclick="closeSubject('ai', 'الذكاء الاصطناعي والبرمجة')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('ai', 'الذكاء الاصطناعي والبرمجة')">قفلت المادة</button>
           </div>
         </div>
 
@@ -660,7 +690,7 @@
           <p>النحو، البلاغة، التعبير، والأدب.</p>
           <div class="card-actions">
             <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
-            <button type="button" class="finish-btn" onclick="closeSubject('arabic', 'اللغة العربية')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة</button>
           </div>
         </div>
 
@@ -669,7 +699,7 @@
           <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
           <div class="card-actions">
             <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
-            <button type="button" class="finish-btn" onclick="closeSubject('english', 'اللغة الإنجليزية')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة</button>
           </div>
         </div>
 
@@ -678,18 +708,540 @@
           <p>ملخصات الوحدات والدروس بشكل منظم.</p>
           <div class="card-actions">
             <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
-            <button type="button" class="finish-btn" onclick="closeSubject('history', 'التاريخ')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة</button>
           </div>
         </div>
       </div>
 
       <!-- 4. شاشة مواد: الأدب والفنون -->
       <div id="view-arts" class="subjects-view">
-        <button class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
+        <button type="button" class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
         <h2 class="view-title">🎭 مواد مسار الأدب والفنون</h2>
 
         <div class="subject-card" data-sub="arabic">
           <h3>📖 اللغة العربية</h3>
           <p>النحو، البلاغة، التعبير، والأدب.</p>
           <div class="card-actions">
-            <a href="
+            <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card" data-sub="english">
+          <h3>🇬🇧 اللغة الإنجليزية</h3>
+          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
+          <div class="card-actions">
+            <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card" data-sub="history">
+          <h3>📜 التاريخ</h3>
+          <p>ملخصات الوحدات والدروس بشكل منظم.</p>
+          <div class="card-actions">
+            <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card" data-sub="psychology">
+          <h3>🧠 علم النفس</h3>
+          <p>المراهقة والتكيف النفسي، الفروق الفردية، الذكاءات المتعددة، والذكاء الرقمي.</p>
+          <div class="card-actions">
+            <a href="subjects/psychology.html" class="sub-btn btn-purple">افتح مادة علم النفس</a>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('psychology', 'علم النفس')">قفلت المادة</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. شاشة مواد: الأعمال -->
+      <div id="view-business" class="subjects-view">
+        <button type="button" class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
+        <h2 class="view-title">💼 مواد مسار الأعمال</h2>
+
+        <div class="subject-card" data-sub="arabic">
+          <h3>📖 اللغة العربية</h3>
+          <p>النحو، البلاغة، التعبير، والأدب.</p>
+          <div class="card-actions">
+            <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card" data-sub="english">
+          <h3>🇬🇧 اللغة الإنجليزية</h3>
+          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
+          <div class="card-actions">
+            <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card" data-sub="history">
+          <h3>📜 التاريخ</h3>
+          <p>ملخصات الوحدات والدروس بشكل منظم.</p>
+          <div class="card-actions">
+            <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card">
+          <h3>📊 مواد مسار الأعمال التخصصية</h3>
+          <p>جاهز لإضافة المواد التخصصية فور إرسالها.</p>
+          <span class="soon-badge">قريباً</span>
+        </div>
+      </div>
+
+      <section class="arcade-section" id="arcadeSection">
+        <h2>🎮 استراحة الشغف — لعبة النجوم (10 بوينتس = جولة)</h2>
+        <p>عدي كويز المادة بـ 7/10 أو أكتر وخد 10 بوينتس، وبعدها العب جولة سريعة على الموبايل!</p>
+        <button type="button" class="play-cost-btn" id="startGameBtn" onclick="startGameRound()">🚀 العب جولة (خصم 10 بوينتس)</button>
+
+        <div class="game-box" id="gameBox">
+          <div class="game-hud">
+            <span>⭐ النجوم: <strong id="scoreText">0</strong></span>
+            <span>⏱️ الوقت: <strong id="timeText">20</strong>ث</span>
+          </div>
+          <canvas id="starGame" width="420" height="230"></canvas>
+          <div class="mobile-controls">
+            <button type="button" class="ctrl-btn" onpointerdown="moveDir = -1" onpointerup="moveDir = 0" onpointerleave="moveDir = 0">⬅ يسار</button>
+            <button type="button" class="ctrl-btn" onpointerdown="moveDir = 1" onpointerup="moveDir = 0" onpointerleave="moveDir = 0">يمين ➡</button>
+          </div>
+          <div class="game-msg" id="gameMsg">اجمع النجوم الذهبية وابعد عن الشهب الحمراء!</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="quiz-modal" id="quizModal">
+    <div class="quiz-box">
+      <div class="quiz-header">
+        <h2 id="quizTitle">📝 كويز المادة (10 أسئلة — النجاح من 7)</h2>
+        <button type="button" class="close-quiz" onclick="closeQuizModal()">إغلاق</button>
+      </div>
+
+      <form id="quizForm" onsubmit="submitQuiz(event)">
+        <div id="quizQuestionsContainer"></div>
+        <button type="submit" class="submit-quiz-btn" id="submitQuizBtn">تسليم الكويز وحساب الدرجة</button>
+      </form>
+
+      <div class="quiz-result" id="quizResultBox"></div>
+      <button type="button" class="retry-quiz-btn" id="retryQuizBtn" onclick="retryWithNewQuestions()">🔄 إعادة المحاولة بأسئلة جديدة</button>
+    </div>
+  </div>
+
+  <script>
+    function openTrack(viewId) {
+      var home = document.getElementById('tracks-home');
+      var target = document.getElementById(viewId);
+      if (home) home.style.display = 'none';
+      var views = document.querySelectorAll('.subjects-view');
+      for (var i = 0; i < views.length; i++) {
+        views[i].classList.remove('active');
+      }
+      if (target) target.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      var views = document.querySelectorAll('.subjects-view');
+      for (var i = 0; i < views.length; i++) {
+        views[i].classList.remove('active');
+      }
+      var home = document.getElementById('tracks-home');
+      if (home) home.style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    var VIP_MATCHES = ['سيف الديزل', 'سيف/الديزل'];
+    var VIP_POINTS = 100;
+
+    var NAME_KEY = 'bac_user_name_final_v1';
+    var PTS_KEY = 'bac_pts_final_v1';
+    var PASSED_KEY = 'bac_passed_final_v1';
+    var VIP_BONUS_KEY = 'bac_vip_bonus_given_v1';
+
+    var studentName = localStorage.getItem(NAME_KEY) || '';
+    var points = Number(localStorage.getItem(PTS_KEY) || 0);
+    var passedSubjects = [];
+    try {
+      passedSubjects = JSON.parse(localStorage.getItem(PASSED_KEY) || '[]');
+      if (!Array.isArray(passedSubjects)) passedSubjects = [];
+    } catch (e) {
+      passedSubjects = [];
+    }
+    var vipBonusGiven = localStorage.getItem(VIP_BONUS_KEY) === 'true';
+
+    var activeQuizSub = null;
+    var activeQuizSubName = '';
+    var currentRoundQuestions = [];
+
+    function isVipUser(name) {
+      var trimmed = (name || '').trim();
+      return VIP_MATCHES.indexOf(trimmed) !== -1;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(NAME_KEY, studentName);
+        localStorage.setItem(PTS_KEY, String(points));
+        localStorage.setItem(PASSED_KEY, JSON.stringify(passedSubjects));
+        localStorage.setItem(VIP_BONUS_KEY, vipBonusGiven ? 'true' : 'false');
+      } catch (e) {}
+    }
+
+    function refreshHeaderAndCards() {
+      var inputEl = document.getElementById('studentNameInput');
+      if (inputEl && studentName) inputEl.value = studentName;
+
+      var displayNameEl = document.getElementById('displayUserName');
+      if (displayNameEl) {
+        displayNameEl.textContent = studentName ? studentName : 'غير محدد';
+      }
+
+      var vipBadgeEl = document.getElementById('vipBadge');
+      if (vipBadgeEl) {
+        if (isVipUser(studentName)) vipBadgeEl.classList.add('show');
+        else vipBadgeEl.classList.remove('show');
+      }
+
+      var ptsEl = document.getElementById('pointsValue');
+      if (ptsEl) ptsEl.textContent = points;
+
+      var gameBtn = document.getElementById('startGameBtn');
+      if (gameBtn) gameBtn.disabled = points < 10;
+
+      var cards = document.querySelectorAll('.subject-card[data-sub]');
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var sub = card.getAttribute('data-sub');
+        var btn = card.querySelector('.finish-btn');
+        var passed = passedSubjects.indexOf(sub) !== -1;
+        if (passed) card.classList.add('passed');
+        else card.classList.remove('passed');
+        if (btn) {
+          if (passed) {
+            btn.classList.add('passed-btn');
+            btn.textContent = '✅ تم اجتياز الكويز (+10)';
+          } else {
+            btn.classList.remove('passed-btn');
+            btn.textContent = 'قفلت المادة';
+          }
+        }
+      }
+    }
+
+    document.getElementById('saveNameBtn').addEventListener('click', function () {
+      var inputEl = document.getElementById('studentNameInput');
+      var val = inputEl ? inputEl.value.trim() : '';
+      if (!val) {
+        alert('اكتب الاسم الأول.');
+        return;
+      }
+      studentName = val;
+      if (isVipUser(studentName) && !vipBonusGiven) {
+        points += VIP_POINTS;
+        vipBonusGiven = true;
+      }
+      saveState();
+      refreshHeaderAndCards();
+    });
+
+    var QUESTION_BANKS = {
+      physics: [
+        { q: 'الدفع (Impulse) يساوي:', opts: ['التغير في كمية التحرك Δp', 'الكتلة فقط', 'الطاقة الكامنة'], correct: 'التغير في كمية التحرك Δp' },
+        { q: 'إطالة زمن التصادم عند ثبات التغير في الزخم يؤدي إلى:', opts: ['نقص متوسط القوة المؤثرة', 'زيادة متوسط القوة دائماً', 'انعدام الكتلة'], correct: 'نقص متوسط القوة المؤثرة' },
+        { q: 'في النظام المعزول، كمية التحرك الكلية:', opts: ['محفوظة قبل وبعد التصادم', 'تزيد دائماً بعد التصادم', 'تساوي صفراً دائماً'], correct: 'محفوظة قبل وبعد التصادم' },
+        { q: 'معامل الارتداد (e) في التصادم المرن التام يساوي:', opts: ['1', '0', 'أكبر من 5'], correct: '1' },
+        { q: 'معامل الارتداد (e) عندما يلتحم جسمان بعد التصادم يساوي:', opts: ['0', '1', '2'], correct: '0' },
+        { q: 'في الحركة الدائرية المنتظمة، القوة المركزية تكون:', opts: ['عمودية على اتجاه السرعة اللحظية', 'موازية للسرعة دائماً', 'مساوية للوزن دائماً'], correct: 'عمودية على اتجاه السرعة اللحظية' },
+        { q: 'في الحركة الدائرية الرأسية، أين يكون الشد أكبر غالباً؟', opts: ['عند أدنى نقطة في المسار', 'عند أعلى نقطة فقط', 'ثابت في كل النقط'], correct: 'عند أدنى نقطة في المسار' },
+        { q: 'في الحركة التوافقية البسيطة، عند أقصى إزاحة (السعة A) تكون السرعة:', opts: ['مساوية للصفر لحظياً', 'أقصى ما يمكن', 'ثابتة لا تتغير'], correct: 'مساوية للصفر لحظياً' },
+        { q: 'الزمن الدوري للبندول الزنبركي T = 2π√(m/k) لا يعتمد على:', opts: ['تسارع الجاذبية g', 'كتلة الثقل m', 'ثابت الزنبرك k'], correct: 'تسارع الجاذبية g' },
+        { q: 'الزمن الدوري للبندول البسيط للسعات الصغيرة يعتمد على:', opts: ['طول الخيط وتسارع الجاذبية', 'كتلة الثقل فقط', 'سعة الاهتزاز فقط'], correct: 'طول الخيط وتسارع الجاذبية' },
+        { q: 'علاقة سرعة الموجة بالتردد والطول الموجي هي:', opts: ['v = f · λ', 'v = f / λ', 'v = λ / f'], correct: 'v = f · λ' },
+        { q: 'المسافة بين عقدتين متتاليتين في موجة موقوفة تساوي:', opts: ['λ / 2', 'λ', '2λ'], correct: 'λ / 2' },
+        { q: 'عند انتقال موجة بين وسطين مختلفين، يظل ثابتاً:', opts: ['التردد f', 'الطول الموجي λ', 'السرعة v'], correct: 'التردد f' },
+        { q: 'يحدث الانعكاس الكلي الداخلي للضوء عندما ينتقل من وسط:', opts: ['أكبر معامل انكسار إلى أقل بزاوية أكبر من الحرجة', 'أقل معامل انكسار إلى أكبر', 'هواء إلى زجاج بزاوية صفر'], correct: 'أكبر معامل انكسار إلى أقل بزاوية أكبر من الحرجة' },
+        { q: 'تجربة الشق المزدوج ليونج تثبت:', opts: ['الطبيعة الموجية للضوء', 'انعدام تداخل الضوء', 'عدم وجود أهداب'], correct: 'الطبيعة الموجية للضوء' }
+      ],
+      chemistry: [
+        { q: 'التحويل من الدرجة السيليزية إلى كلفن يتم عبر:', opts: ['T(K) = t(°C) + 273', 'T(K) = t(°C) - 273', 'T(K) = 273 / t'], correct: 'T(K) = t(°C) + 273' },
+        { q: 'يحدث اتزان السائل والبخار في:', opts: ['إناء مغلق عند تساوي سرعة التبخر والتكاثف', 'إناء مفتوح دائماً', 'حالة التجمد فقط'], correct: 'إناء مغلق عند تساوي سرعة التبخر والتكاثف' },
+        { q: 'ينحرف الغاز الحقيقي عن السلوك المثالي بوضوح عند:', opts: ['الضغط العالي والحرارة المنخفضة', 'الضغط المنخفض والحرارة العالية', 'انعدام الحجم تماماً'], correct: 'الضغط العالي والحرارة المنخفضة' },
+        { q: 'قانون هنري يربط ذائبية الغاز في السائل بـ:', opts: ['ضغط الغاز فوق السائل', 'لون المذيب', 'حجم الإناء'], correct: 'ضغط الغاز فوق السائل' },
+        { q: 'ارتفاع درجة الغليان وانخفاض التجمد من الخواص التي تعتمد على:', opts: ['عدد جسيمات المذاب لا نوعها', 'لون المحلول فقط', 'شكل الكأس'], correct: 'عدد جسيمات المذاب لا نوعها' },
+        { q: 'في التفاعل الطارد للحرارة تكون قيمة ΔH:', opts: ['سالبة (ΔH < 0)', 'موجبة دائماً', 'تساوي صفراً دائماً'], correct: 'سالبة (ΔH < 0)' },
+        { q: 'قلب المعادلة الكيميائية الحرارية يؤدي إلى:', opts: ['عكس إشارة ΔH', 'مضاعفة ΔH دائماً', 'جعل ΔH صفراً'], correct: 'عكس إشارة ΔH' },
+        { q: 'ينص قانون هس على أن التغير في الإنثالبي:', opts: ['ثابت سواء تم في خطوة واحدة أو عدة خطوات', 'يتغير حسب شكل الوعاء', 'يساوي صفراً دائماً'], correct: 'ثابت سواء تم في خطوة واحدة أو عدة خطوات' },
+        { q: 'في أي خلية كهروكيميائية تحدث الأكسدة عند:', opts: ['الأنود', 'الكاثود', 'القطب المحايد'], correct: 'الأنود' },
+        { q: 'في تنقية الفلزات بالتحليل الكهربي، يوضع الفلز غير النقي عند:', opts: ['الأنود', 'الكاثود', 'المحلول فقط'], correct: 'الأنود' },
+        { q: 'العامل الحفاز في التفاعل الكيميائي يعمل على:', opts: ['خفض طاقة التنشيط وزيادة سرعة التفاعل', 'تغيير قيمة ΔH للتفاعل', 'استهلاكه بالكامل'], correct: 'خفض طاقة التنشيط وزيادة سرعة التفاعل' },
+        { q: 'ثابت حاصل الإذابة (K_sp) للأملاح شحيحة الذوبان يعتمد أساساً على:', opts: ['درجة الحرارة', 'لون الملح', 'حجم الماء المضاف'], correct: 'درجة الحرارة' }
+      ],
+      arabic: [
+        { q: 'الهدف الأساسي من دراسة النحو في اللغة العربية هو:', opts: ['ضبط أواخر الكلم وفهم المعنى بدقة', 'حفظ الأشعار دون فهم', 'ترجمة النصوص الإنجليزية'], correct: 'ضبط أواخر الكلم وفهم المعنى بدقة' },
+        { q: 'البلاغة تهتم بـ:', opts: ['مطابقة الكلام لمقتضى الحال وجمال الأسلوب', 'إعراب الجمل فقط', 'عد الحروف'], correct: 'مطابقة الكلام لمقتضى الحال وجمال الأسلوب' },
+        { q: 'التشبيه البليغ يجمع بين:', opts: ['المشبه والمشبه به فقط', 'الأداة ووجه الشبه فقط', 'القافية والوزن فقط'], correct: 'المشبه والمشبه به فقط' },
+        { q: 'عند قراءة نص أدبي، يساعد تحديد الفكرة العامة على:', opts: ['فهم السياق والربط بين الفقرات', 'تجاهل المعاني الضمنية', 'حفظ الأبيات خطأً'], correct: 'فهم السياق والربط بين الفقرات' },
+        { q: 'الاستفهام البلاغي قد يفيد:', opts: ['النفي أو التعجب أو التقرير حسب السياق', 'الاستفهام الحقيقي فقط', 'النداء دائماً'], correct: 'النفي أو التعجب أو التقرير حسب السياق' },
+        { q: 'الأسلوب الإنشائي الطلبي يشمل:', opts: ['الأمر والنهي والاستفهام والنداء والتمني', 'الخبر المثبت فقط', 'الجملة الاسمية فقط'], correct: 'الأمر والنهي والاستفهام والنداء والتمني' },
+        { q: 'في التعبير المنظم، تسلسل الأفكار يحقق:', opts: ['وضوح المعنى وسلاسة الانتقال', 'تكرار الجمل بلا هدف', 'غموض الفكرة'], correct: 'وضوح المعنى وسلاسة الانتقال' },
+        { q: 'المقارنة بين المدارس الأدبية تساعد على:', opts: ['التمييز بين السمات الفنية لكل مدرسة', 'إهمال النصوص', 'خلط العصور'], correct: 'التمييز بين السمات الفنية لكل مدرسة' },
+        { q: 'الضبط الصحيح للكلمة في السياق يعتمد على:', opts: ['موقعها الإعرابي ونوع العامل فيها', 'طول الكلمة فقط', 'عدد حروفها'], correct: 'موقعها الإعرابي ونوع العامل فيها' },
+        { q: 'أفضل أسلوب للمراجعة قبل الامتحان هو:', opts: ['الجمع بين فهم القاعدة وحل التدريبات', 'القراءة السطحية السريعة فقط', 'ترك النحو والبلاغة'], correct: 'الجمع بين فهم القاعدة وحل التدريبات' },
+        { q: 'الكناية تعبر عن معنى يمكن إرادة لازمه مع:', opts: ['جواز إرادة المعنى الأصلي', 'استحالة المعنى الأصلي دائماً', 'حذف الموصوف دائماً'], correct: 'جواز إرادة المعنى الأصلي' },
+        { q: 'المحسنات البديعية اللفظية مثل الجناس تعطي:', opts: ['جرساً موسيقياً يجذب الانتباه', 'تغييراً في الإعراب', 'حذفاً للخبر'], correct: 'جرساً موسيقياً يجذب الانتباه' }
+      ]
+    };
+
+    function shuffleArray(arr) {
+      var copy = arr.slice();
+      for (var i = copy.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function buildRandomQuiz(sub, subName) {
+      var bank = QUESTION_BANKS[sub] || [];
+      var selected = [];
+      var shuffledBank = shuffleArray(bank);
+
+      for (var i = 0; i < Math.min(10, shuffledBank.length); i++) {
+        var item = shuffledBank[i];
+        selected.push({
+          q: item.q,
+          opts: shuffleArray(item.opts),
+          correct: item.correct
+        });
+      }
+
+      var extraIdx = 1;
+      while (selected.length < 10) {
+        var corr = 'المفهوم الصحيح رقم ' + extraIdx + ' في ' + subName;
+        selected.push({
+          q: 'سؤال مراجعة إضافي (' + extraIdx + ') في ' + subName + ':',
+          opts: shuffleArray([corr, 'اختيار غير صحيح أ', 'اختيار غير صحيح ب']),
+          correct: corr
+        });
+        extraIdx++;
+      }
+
+      return selected;
+    }
+
+    function renderQuizQuestions() {
+      var container = document.getElementById('quizQuestionsContainer');
+      var resBox = document.getElementById('quizResultBox');
+      var retryBtn = document.getElementById('retryQuizBtn');
+      var subBtn = document.getElementById('submitQuizBtn');
+
+      if (resBox) {
+        resBox.className = 'quiz-result';
+        resBox.textContent = '';
+      }
+      if (retryBtn) retryBtn.style.display = 'none';
+      if (subBtn) subBtn.disabled = false;
+
+      if (container) {
+        var html = '';
+        for (var idx = 0; idx < currentRoundQuestions.length; idx++) {
+          var item = currentRoundQuestions[idx];
+          var optsHtml = '';
+          for (var o = 0; o < item.opts.length; o++) {
+            var opt = item.opts[o];
+            optsHtml += '<label class="q-opt"><input type="radio" name="q_' + idx + '" value="' + opt.replace(/"/g, '&quot;') + '" required /> ' + opt + '</label>';
+          }
+          html += '<div class="q-item"><div class="q-title">' + (idx + 1) + '. ' + item.q + '</div>' + optsHtml + '</div>';
+        }
+        container.innerHTML = html;
+      }
+    }
+
+    function openQuizForSubject(sub, subName) {
+      if (!studentName) {
+        studentName = 'طالب';
+        saveState();
+        refreshHeaderAndCards();
+      }
+      activeQuizSub = sub;
+      activeQuizSubName = subName;
+      var titleEl = document.getElementById('quizTitle');
+      if (titleEl) titleEl.textContent = '📝 كويز ' + subName + ' — ' + studentName + ' (النجاح من 7/10)';
+      currentRoundQuestions = buildRandomQuiz(sub, subName);
+      renderQuizQuestions();
+      var modal = document.getElementById('quizModal');
+      if (modal) modal.classList.add('active');
+    }
+
+    function retryWithNewQuestions() {
+      if (!activeQuizSub) return;
+      currentRoundQuestions = buildRandomQuiz(activeQuizSub, activeQuizSubName);
+      renderQuizQuestions();
+      var modal = document.getElementById('quizModal');
+      if (modal) modal.scrollTo(0, 0);
+    }
+
+    function closeQuizModal() {
+      var modal = document.getElementById('quizModal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function submitQuiz(e) {
+      e.preventDefault();
+      if (!activeQuizSub) return;
+
+      var score = 0;
+      for (var idx = 0; idx < currentRoundQuestions.length; idx++) {
+        var item = currentRoundQuestions[idx];
+        var chosen = document.querySelector('input[name="q_' + idx + '"]:checked');
+        if (chosen && chosen.value === item.correct) score++;
+      }
+
+      var resBox = document.getElementById('quizResultBox');
+      var retryBtn = document.getElementById('retryQuizBtn');
+      var subBtn = document.getElementById('submitQuizBtn');
+      if (subBtn) subBtn.disabled = true;
+
+      if (score >= 7) {
+        if (resBox) resBox.className = 'quiz-result pass';
+        if (passedSubjects.indexOf(activeQuizSub) === -1) {
+          passedSubjects.push(activeQuizSub);
+          points += 10;
+          saveState();
+          refreshHeaderAndCards();
+          if (resBox) resBox.textContent = '🎉 عاش يا ' + studentName + '! جبت ' + score + ' من 10 (النجاح من 7). خدت +10 بوينتس!';
+        } else {
+          if (resBox) resBox.textContent = '✅ ممتاز يا ' + studentName + '! جبت ' + score + ' من 10.';
+        }
+        if (retryBtn) retryBtn.style.display = 'none';
+      } else {
+        if (resBox) {
+          resBox.className = 'quiz-result fail';
+          resBox.textContent = '❌ جبت ' + score + ' من 10 يا ' + studentName + ' — النجاح من 7. جرب إعادة المحاولة بأسئلة جديدة!';
+        }
+        if (retryBtn) retryBtn.style.display = 'block';
+      }
+    }
+
+    var canvas = document.getElementById('starGame');
+    var ctx = canvas ? canvas.getContext('2d') : null;
+    var moveDir = 0;
+    var gameLoop = null;
+    var timerLoop = null;
+
+    function startGameRound() {
+      if (!canvas || !ctx || points < 10) return;
+      points -= 10;
+      saveState();
+      refreshHeaderAndCards();
+
+      clearInterval(gameLoop);
+      clearInterval(timerLoop);
+
+      var box = document.getElementById('gameBox');
+      if (box) box.classList.add('active');
+
+      var playerX = canvas.width / 2 - 22;
+      var playerY = canvas.height - 26;
+      var playerW = 44;
+      var playerH = 14;
+      var score = 0;
+      var timeLeft = 20;
+      var items = [];
+
+      var scoreEl = document.getElementById('scoreText');
+      var timeEl = document.getElementById('timeText');
+      var msgEl = document.getElementById('gameMsg');
+
+      if (scoreEl) scoreEl.textContent = score;
+      if (timeEl) timeEl.textContent = timeLeft;
+      if (msgEl) msgEl.textContent = 'الجولة بدأت! اجمع النجوم ⭐';
+
+      canvas.ontouchmove = function (e) {
+        var rect = canvas.getBoundingClientRect();
+        var touchX = e.touches[0].clientX - rect.left;
+        var scaledX = (touchX / rect.width) * canvas.width;
+        playerX = Math.max(0, Math.min(canvas.width - playerW, scaledX - playerW / 2));
+      };
+
+      function spawnItem() {
+        items.push({
+          x: Math.random() * (canvas.width - 20) + 10,
+          y: -12,
+          r: 9,
+          speed: 2.3 + Math.random() * 1.8,
+          meteor: Math.random() < 0.35
+        });
+      }
+
+      spawnItem();
+      var tick = 0;
+
+      timerLoop = setInterval(function () {
+        timeLeft--;
+        if (timeEl) timeEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          endRound('🎉 خلصت الجولة! جبت ' + score + ' نجمة. شغفك مكمل!');
+        }
+      }, 1000);
+
+      gameLoop = setInterval(function () {
+        tick++;
+        if (tick % 26 === 0) spawnItem();
+
+        playerX += moveDir * 5;
+        playerX = Math.max(0, Math.min(canvas.width - playerW, playerX));
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(playerX, playerY, playerW, playerH);
+
+        for (var i = items.length - 1; i >= 0; i--) {
+          var it = items[i];
+          it.y += it.speed;
+
+          ctx.beginPath();
+          ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+          ctx.fillStyle = it.meteor ? '#ef4444' : '#facc15';
+          ctx.fill();
+
+          var hitX = it.x + it.r > playerX && it.x - it.r < playerX + playerW;
+          var hitY = it.y + it.r > playerY && it.y - it.r < playerY + playerH;
+
+          if (hitX && hitY) {
+            if (it.meteor) {
+              endRound('💥 خبطت في شهاب! نتيجتك: ' + score + ' نجمة.');
+              return;
+            } else {
+              score++;
+              if (scoreEl) scoreEl.textContent = score;
+              items.splice(i, 1);
+              continue;
+            }
+          }
+
+          if (it.y > canvas.height + 15) {
+            items.splice(i, 1);
+          }
+        }
+      }, 20);
+
+      function endRound(msg) {
+        clearInterval(gameLoop);
+        clearInterval(timerLoop);
+        if (msgEl) msgEl.textContent = msg;
+      }
+    }
+
+    refreshHeaderAndCards();
+  </script>
+</body>
+</html>
