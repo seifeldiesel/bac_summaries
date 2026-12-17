@@ -3,77 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English — 2nd Baccalaureate Summaries</title>
+  <title>English — 2nd Baccalaureate Summary</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.8; padding-bottom: 60px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.8;
+      padding-bottom: 60px;
       background-color: #070b14;
-      background-image: radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.26), transparent 44%), radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      -webkit-user-select: none; user-select: none;
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.26), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%),
+        linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
-    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 15, 28, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-    .back-btn { text-decoration: none; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
-    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
-    .hero { background: linear-gradient(145deg, rgba(30, 58, 138, 0.42), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(96, 165, 250, 0.32); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
-    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
+    .back-btn {
+      text-decoration: none;
+      background: #2563eb;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: bold;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 22px 14px 0; }
+    .hero {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 1.4rem; color: #ffffff; margin-bottom: 6px; }
     .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-left: 4px solid #3b82f6; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    .unit-card.g { border-left-color: #10b981; }
-    .unit-card.p { border-left-color: #f97316; }
-    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
-    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
-    .lesson-block ul { padding-left: 20px; color: #e2e8f0; font-size: 0.9rem; }
-    .lesson-block li { margin-bottom: 5px; }
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-left: 4px solid #3b82f6;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card.g { border-left-color: #10b981; }
+    .card.o { border-left-color: #f97316; }
+    .card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
+    .card ul { padding-left: 20px; color: #e2e8f0; font-size: 0.92rem; }
+    .card li { margin-bottom: 6px; }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">English — 2nd Baccalaureate</div>
-      <a href="../index.html" class="back-btn">Back to Hub</a>
+      <div class="brand-sub">English — Detailed Summary</div>
+      <a href="../index.html" class="back-btn">Back to Home</a>
     </div>
   </header>
+
   <main class="container">
     <section class="hero">
-      <h1>English Summary — Dark Mode</h1>
-      <p>Clear and detailed breakdown of tenses, conditionals, linking words, passive voice, and writing.</p>
+      <h1>English Comprehensive Summary</h1>
+      <p>Clear explanations of tenses, conditional clauses, linking words, passive voice, and paragraph writing.</p>
     </section>
-    <section class="unit-card">
-      <h2>Tenses & Time Relationships</h2>
-      <div class="lesson-block">
-        <h3>Present, Past & Perfect Tenses</h3>
-        <ul>
-          <li><strong>Present Simple vs. Present Continuous:</strong> Present Simple for routines/facts; Present Continuous (<em>am/is/are + verb-ing</em>) for actions happening now or temporary situations.</li>
-          <li><strong>Past Simple vs. Past Continuous vs. Past Perfect:</strong> Past Simple for finished past actions; Past Continuous (<em>was/were + verb-ing</em>) for ongoing past actions; Past Perfect (<em>had + past participle</em>) for an action completed before another past action.</li>
-          <li><strong>Present Perfect (<em>have/has + past participle</em>):</strong> connects past actions to the present, experiences, or durations with <em>for</em> and <em>since</em>.</li>
-        </ul>
-      </div>
+
+    <section class="card">
+      <h2>Tenses & Time Markers</h2>
+      <ul>
+        <li><strong>Present Simple vs. Present Continuous:</strong> Present Simple (<em>base verb / verb + s/es</em>) is used for habits, routines, schedules, and general truths. Present Continuous (<em>am/is/are + verb-ing</em>) is used for actions happening right now or temporary situations.</li>
+        <li><strong>Past Simple vs. Past Continuous vs. Past Perfect:</strong> Past Simple is for completed past actions. Past Continuous (<em>was/were + verb-ing</em>) shows an ongoing action in the past. Past Perfect (<em>had + past participle</em>) shows an action completed before another past action or event.</li>
+        <li><strong>Present Perfect (<em>have/has + past participle</em>):</strong> links past actions to the present, experiences, or duration with <em>for</em> (period) and <em>since</em> (starting point).</li>
+      </ul>
     </section>
-    <section class="unit-card g">
+
+    <section class="card g">
       <h2>Conditionals & Connectors</h2>
-      <div class="lesson-block">
-        <h3>If-Clauses & Contrast/Result Words</h3>
-        <ul>
-          <li><strong>First Conditional:</strong> <em>If + Present Simple, will + base verb</em> (real future possibility).</li>
-          <li><strong>Second Conditional:</strong> <em>If + Past Simple, would + base verb</em> (unreal present/hypothetical situation).</li>
-          <li><strong>Connectors:</strong> <em>Although / Even though</em> take a full clause; <em>Despite / In spite of</em> take a noun or <em>verb-ing</em>; <em>However</em> introduces contrast; <em>Therefore / Consequently</em> show results.</li>
-        </ul>
-      </div>
+      <ul>
+        <li><strong>First Conditional:</strong> <em>If + Present Simple, will + base verb</em> for real or likely future possibilities.</li>
+        <li><strong>Second Conditional:</strong> <em>If + Past Simple, would + base verb</em> for unreal or unlikely present/future situations.</li>
+        <li><strong>Contrast & Result Connectors:</strong> <em>Although / Even though</em> are followed by a subject + verb; <em>Despite / In spite of</em> are followed by a noun or <em>verb-ing</em>; <em>However</em> introduces contrast; <em>Therefore / Consequently</em> introduce results.</li>
+      </ul>
     </section>
-    <section class="unit-card p">
-      <h2>Passive Voice & Writing Structure</h2>
-      <div class="lesson-block">
-        <h3>Passive & Paragraph Organization</h3>
-        <ul>
-          <li><strong>Passive:</strong> formed with <em>be (in the proper tense) + past participle</em> when the action or object receives focus.</li>
-          <li><strong>Paragraphs:</strong> start with a clear <em>topic sentence</em>, support it with focused points/examples, and close with a <em>concluding sentence</em>.</li>
-        </ul>
-      </div>
+
+    <section class="card o">
+      <h2>Passive Voice & Paragraph Structure</h2>
+      <ul>
+        <li><strong>Passive Voice:</strong> formed with <em>be (in the matching tense) + past participle</em> to focus on the action or receiver.</li>
+        <li><strong>Paragraph Structure:</strong> starts with a clear <em>topic sentence</em>, develops it with supporting points or examples, and closes with a <em>concluding sentence</em>.</li>
+      </ul>
     </section>
   </main>
 </body>
