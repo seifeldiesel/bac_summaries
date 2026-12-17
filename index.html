@@ -77,4 +77,76 @@
       <h2 class="track-title">🩺 الطب وعلوم الحياة</h2>
       <div class="card">
         <h3>🧠 مادة علم النفس</h3>
-        <p
+        <p>ملخصات المراهقة والتكيف النفسي، الفروق الفردية، الذكاءات المتعددة، والذكاء الرقمي.</p>
+        <a href="subjects/psychology.html" class="btn">ادخل للملخص</a>
+      </div>
+    </section>
+
+    <!-- 2. مسار الهندسة وعلوم الحاسب -->
+    <section class="track-section" data-track="engineering">
+      <h2 class="track-title">⚙️ الهندسة وعلوم الحاسب</h2>
+      <div class="card">
+        <h3>🤖 الذكاء الاصطناعي والبرمجة</h3>
+        <p>ملخصات الوحدات الأربعة: تكنولوجيا المعلومات، الأمن السيبراني، تطبيقات الويب، وتصميم الويب.</p>
+        <a href="subjects/ai-programming.html" class="btn">ادخل للملخص</a>
+      </div>
+    </section>
+
+    <!-- 3. مسار الأدب والفنون -->
+    <section class="track-section" data-track="arts">
+      <h2 class="track-title">🎭 الأدب والفنون</h2>
+
+      <div class="card">
+        <h3>📜 مادة التاريخ</h3>
+        <p>ملخصات الوحدات والدروس بشكل منظم وسهل المراجعة.</p>
+        <a href="subjects/history.html" class="btn">ادخل للملخص</a>
+      </div>
+
+      <div class="card">
+        <h3>📖 مادة اللغة العربية</h3>
+        <p>ملخصات الوحدات التلاتة، النحو، البلاغة، التعبير، وروائع الأدب مع جدول المقارنة.</p>
+        <a href="subjects/arabic.html" class="btn">ادخل للملخص</a>
+      </div>
+
+      <div class="card">
+        <h3>🇬🇧 مادة اللغة الإنجليزية</h3>
+        <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If مشروحة بالعامية للوحدات التلاتة.</p>
+        <a href="subjects/english.html" class="btn">ادخل للملخص</a>
+      </div>
+    </section>
+
+    <!-- 4. مسار الأعمال -->
+    <section class="track-section" data-track="business">
+      <h2 class="track-title">💼 الأعمال</h2>
+      <div class="empty-note">
+        قسم مسار الأعمال جاهز — أول ما تبعتلي مواد المسار ده هنضيف الكروت والملخصات بتاعته هنا على طول.
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const trackSections = document.querySelectorAll('.track-section');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selectedTrack = btn.getAttribute('data-track');
+
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        trackSections.forEach((section) => {
+          const sectionTrack = section.getAttribute('data-track');
+          if (selectedTrack === 'all' || selectedTrack === sectionTrack) {
+            section.style.display = 'block';
+          } else {
+            section.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
