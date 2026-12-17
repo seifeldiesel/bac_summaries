@@ -11,8 +11,8 @@
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       color: #f8fafc;
       min-height: 100vh;
-      line-height: 1.7;
-      padding-bottom: 60px;
+      line-height: 1.75;
+      padding-bottom: 65px;
       background-color: #070b14;
       background-image:
         radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.28), transparent 42%),
@@ -23,6 +23,7 @@
       user-select: none;
     }
 
+    /* شاشة الدخول */
     .gate-screen {
       min-height: 100vh;
       display: flex;
@@ -126,6 +127,7 @@
       cursor: pointer;
     }
 
+    /* التطبيق الرئيسي */
     .app-screen { display: none; }
     .app-screen.active { display: block; }
 
@@ -217,6 +219,12 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .study-timer-pill.paused {
+      background: rgba(148, 163, 184, 0.16);
+      border-color: rgba(148, 163, 184, 0.45);
+      color: #cbd5e1;
+    }
+
     .logout-btn {
       background: rgba(51, 65, 85, 0.85);
       color: #e2e8f0;
@@ -252,90 +260,13 @@
       font-size: 0.82rem;
     }
 
-    .attendance-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .attendance-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .attendance-header h2 { font-size: 1.12rem; color: #ffffff; }
-
-    .today-checkin-btn {
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .month-days-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
-      gap: 8px;
-    }
-
-    .day-cell {
-      background: rgba(9, 13, 22, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 11px;
-      padding: 8px 6px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .day-cell .day-num { display: block; font-weight: bold; font-size: 0.95rem; color: #f8fafc; }
-    .day-cell .day-wk { display: block; font-size: 0.74rem; color: #94a3b8; }
-    .day-cell.attended { background: rgba(22, 163, 74, 0.22); border-color: #4ade80; }
-    .day-cell.attended .day-wk { color: #86efac; font-weight: bold; }
-    .day-cell.is-today { box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.65); }
-
-    .welcome-bonus-box {
-      display: none;
-      background: linear-gradient(145deg, rgba(22, 163, 74, 0.24), rgba(15, 23, 42, 0.96));
-      border: 1px solid #4ade80;
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .welcome-bonus-box.show { display: block; }
-    .welcome-title { font-size: 1.3rem; font-weight: bold; color: #ffffff; }
-    .welcome-plus { font-size: 1.05rem; font-weight: bold; color: #86efac; margin-top: 4px; }
-
-    .go-tracks-btn {
-      margin-top: 12px;
-      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
-      color: #ffffff;
-      border: none;
-      padding: 9px 18px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
     .section-heading { font-size: 1.18rem; color: #fdba74; margin-bottom: 12px; }
 
     .tracks-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .track-card {
@@ -382,6 +313,7 @@
     .sub-link.med { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
     .sub-link.arts { background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); }
 
+    /* غرفة الألعاب */
     .games-header-bar {
       background: linear-gradient(145deg, rgba(124, 45, 18, 0.5), rgba(15, 23, 42, 0.95));
       border: 1px solid rgba(251, 146, 60, 0.4);
@@ -533,12 +465,80 @@
 
     .bonus-toast.show { display: block; }
 
+    /* زوايا المراجع المنظمة في أسفل المنصة */
+    .references-panel {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 22px;
+    }
+
+    .references-panel h3 {
+      font-size: 1.12rem;
+      color: #fdba74;
+      margin-bottom: 6px;
+    }
+
+    .references-sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .ref-corners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 12px;
+    }
+
+    .ref-corner-box {
+      background: rgba(9, 13, 22, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-top: 3px solid #3b82f6;
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .ref-corner-box.c2 { border-top-color: #f97316; }
+    .ref-corner-box.c3 { border-top-color: #10b981; }
+    .ref-corner-box.c4 { border-top-color: #a855f7; }
+
+    .ref-corner-title {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .ref-list {
+      list-style: none;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    .ref-list li {
+      margin-bottom: 5px;
+      padding-right: 10px;
+      position: relative;
+    }
+
+    .ref-list li::before {
+      content: "•";
+      color: #fb923c;
+      position: absolute;
+      right: 0;
+      font-weight: bold;
+    }
+
+    /* التقييم */
     .rating-card {
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.98));
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 18px;
       padding: 18px;
       text-align: center;
+      margin-top: 18px;
     }
 
     .rating-card h3 { font-size: 1.06rem; margin-bottom: 12px; }
@@ -565,6 +565,7 @@
 </head>
 <body oncontextmenu="return false;">
 
+  <!-- شاشة الدخول -->
   <section class="gate-screen" id="gateScreen">
     <div class="gate-card">
       <span class="gate-badge">تانية باكالوريا • بوابة الدخول</span>
@@ -609,12 +610,12 @@
     </div>
   </section>
 
+  <!-- المنصة -->
   <div class="app-screen" id="appScreen">
     <header class="topbar">
       <div class="topbar-inner">
         <div class="nav-tabs">
-          <button type="button" class="nav-tab-btn active" id="tabAttendanceBtn" onclick="switchView('attendance')">التسجيل الشهري</button>
-          <button type="button" class="nav-tab-btn" id="tabTracksBtn" onclick="switchView('tracks')">المسارات والمواد</button>
+          <button type="button" class="nav-tab-btn active" id="tabTracksBtn" onclick="switchView('tracks')">المسارات والمواد</button>
           <button type="button" class="nav-tab-btn games-tab" id="tabGamesBtn" onclick="switchView('games')">غرفة الألعاب</button>
         </div>
 
@@ -641,49 +642,34 @@
         </div>
       </section>
 
-      <section class="view-section active" id="attendanceView">
-        <div class="attendance-card">
-          <div class="attendance-header">
-            <h2 id="monthAttendanceTitle">سجل حضور أيام الشهر</h2>
-            <button type="button" class="today-checkin-btn" onclick="recordDailyAttendance()">تسجيل حضور اليوم</button>
-          </div>
-          <div class="month-days-grid" id="monthDaysGrid"></div>
-        </div>
-
-        <div class="welcome-bonus-box" id="welcomeBonusBox">
-          <div class="welcome-title">نورت الموقع</div>
-          <div class="welcome-plus">+10 بوينت</div>
-          <button type="button" class="go-tracks-btn" onclick="switchView('tracks')">الانتقال إلى صفحة المسارات</button>
-        </div>
-      </section>
-
-      <section class="view-section" id="tracksView">
+      <!-- المسارات الأربعة -->
+      <section class="view-section active" id="tracksView">
         <h2 class="section-heading">المسارات الدراسية</h2>
         <div class="tracks-grid">
-          <!-- 1. الهندسة وعلوم الحاسب -->
+          <!-- 1. هندسة وعلوم الحاسب -->
           <div class="track-card">
-            <h3>1. الهندسة وعلوم الحاسب</h3>
-            <p>الترتيب الأساسي (عربي، إنجليزي، تاريخ) ثم مادتين إضافيتين.</p>
+            <h3>1. هندسة وعلوم الحاسب</h3>
+            <p>الأساسية: عربي، تاريخ، إنجليزي — الإضافية: برمجة، كيمياء.</p>
             <div class="subjects-order-list">
               <div class="subject-row">
                 <span>العربي</span>
                 <a href="subjects/arabic.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>الإنجليزي</span>
-                <a href="subjects/english.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
-              </div>
-              <div class="subject-row">
                 <span>التاريخ</span>
                 <a href="subjects/history.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>الرياضيات</span>
-                <a href="subjects/math.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
+                <span>الإنجليزي</span>
+                <a href="subjects/english.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>الفيزياء</span>
-                <a href="subjects/physics.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
+                <span>البرمجة</span>
+                <a href="subjects/programming.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+              <div class="subject-row">
+                <span>الكيمياء</span>
+                <a href="subjects/chemistry.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
             </div>
           </div>
@@ -691,55 +677,51 @@
           <!-- 2. طب وعلوم الحياة -->
           <div class="track-card med">
             <h3>2. طب وعلوم الحياة</h3>
-            <p>الترتيب الأساسي (عربي، إنجليزي، تاريخ) ثم مادتين إضافيتين.</p>
+            <p>الأساسية: عربي، تاريخ، إنجليزي — الإضافية: فيزياء، رياضة.</p>
             <div class="subjects-order-list">
               <div class="subject-row">
                 <span>العربي</span>
                 <a href="subjects/arabic.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>الإنجليزي</span>
-                <a href="subjects/english.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
-              </div>
-              <div class="subject-row">
                 <span>التاريخ</span>
                 <a href="subjects/history.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>الأحياء</span>
-                <a href="subjects/biology.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
+                <span>الإنجليزي</span>
+                <a href="subjects/english.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>الكيمياء</span>
-                <a href="subjects/chemistry.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
+                <span>الفيزياء</span>
+                <a href="subjects/physics.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+              <div class="subject-row">
+                <span>الرياضة</span>
+                <a href="subjects/math.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
             </div>
           </div>
 
-          <!-- 3. أدب وفنون -->
+          <!-- 3. الآداب والفنون -->
           <div class="track-card arts">
-            <h3>3. أدب وفنون</h3>
-            <p>الترتيب الأساسي (عربي، إنجليزي، تاريخ) ثم مادتين إضافيتين.</p>
+            <h3>3. الآداب والفنون</h3>
+            <p>الأساسية: عربي، تاريخ، إنجليزي — الإضافية: علم النفس.</p>
             <div class="subjects-order-list">
               <div class="subject-row">
                 <span>العربي</span>
                 <a href="subjects/arabic.html" class="sub-link arts" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>الإنجليزي</span>
-                <a href="subjects/english.html" class="sub-link arts" onclick="resumeStudyNow()">دخول المادة</a>
-              </div>
-              <div class="subject-row">
                 <span>التاريخ</span>
                 <a href="subjects/history.html" class="sub-link arts" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>الفلسفة</span>
-                <a href="subjects/philosophy.html" class="sub-link arts" onclick="resumeStudyNow()">دخول المادة</a>
+                <span>الإنجليزي</span>
+                <a href="subjects/english.html" class="sub-link arts" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>الفنون</span>
-                <a href="subjects/arts.html" class="sub-link arts" onclick="resumeStudyNow()">دخول المادة</a>
+                <span>علم النفس</span>
+                <a href="subjects/psychology.html" class="sub-link arts" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
             </div>
           </div>
@@ -747,19 +729,19 @@
           <!-- 4. إدارة أعمال -->
           <div class="track-card biz">
             <h3>4. إدارة أعمال</h3>
-            <p>الترتيب الأساسي (عربي، إنجليزي، تاريخ) ثم المحاسبة وإدارة الأعمال.</p>
+            <p>الأساسية: عربي، تاريخ، إنجليزي — الإضافية: محاسبة، إدارة أعمال.</p>
             <div class="subjects-order-list">
               <div class="subject-row">
                 <span>العربي</span>
                 <a href="subjects/arabic.html" class="sub-link biz" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>الإنجليزي</span>
-                <a href="subjects/english.html" class="sub-link biz" onclick="resumeStudyNow()">دخول المادة</a>
-              </div>
-              <div class="subject-row">
                 <span>التاريخ</span>
                 <a href="subjects/history.html" class="sub-link biz" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+              <div class="subject-row">
+                <span>الإنجليزي</span>
+                <a href="subjects/english.html" class="sub-link biz" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
                 <span>المحاسبة</span>
@@ -774,6 +756,7 @@
         </div>
       </section>
 
+      <!-- غرفة الألعاب -->
       <section class="view-section" id="gamesView">
         <div class="session-end-banner" id="gameExitBanner">
           <div style="font-size:1.15rem; font-weight:bold; color:#ffffff;">شكراً</div>
@@ -783,7 +766,7 @@
         <div class="games-header-bar">
           <div>
             <h2 style="font-size:1.15rem; color:#ffffff;">غرفة الألعاب</h2>
-            <p style="font-size:0.84rem; color:#fed7aa;">الحد الأقصى للعب 25 دقيقة، ووقت اللعب لا يُحسب ضمن وقت المذاكرة.</p>
+            <p style="font-size:0.84rem; color:#fed7aa;">الحد الأقصى للعب 25 دقيقة، وعداد المذاكرة يقف تلقائياً أثناء اللعب.</p>
           </div>
           <div class="game-timer-badge" id="gameCountdownBadge">متبقي من حد الـ 25 دقيقة: 25:00</div>
         </div>
@@ -825,7 +808,49 @@
 
       <div class="study-call-alert" id="studyCallAlert">وقت المذاكرة يا بطل</div>
 
-      <section class="rating-card" style="margin-top: 20px;">
+      <!-- زوايا المراجع المنظمة -->
+      <section class="references-panel" id="referencesSection">
+        <h3>المراجع والمصادر المعتمدة للملخصات</h3>
+        <p class="references-sub">المرجع الأساسي لكل الملخصات هو المنهج المقرر وكتاب الوزارة وتقييمات الوزارة، مدعوماً بالكتب والمراجع المساعدة التالية:</p>
+
+        <div class="ref-corners-grid">
+          <div class="ref-corner-box">
+            <div class="ref-corner-title">اللغة العربية والتاريخ</div>
+            <ul class="ref-list">
+              <li>كتاب الوزارة وتقييمات الوزارة والنماذج المقررة</li>
+              <li>مراجع النحو والبلاغة والقراءة والمذكرات المدرسية المساعدة</li>
+              <li>مراجع التاريخ الحديث والمعاصر ومصادر الخرائط والمقارنة</li>
+            </ul>
+          </div>
+
+          <div class="ref-corner-box c2">
+            <div class="ref-corner-title">اللغة الإنجليزية</div>
+            <ul class="ref-list">
+              <li>كتاب الوزارة وتقييمات الوزارة المقررة</li>
+              <li>سلسلة المعاصر ومراجع القواعد والأزمنة والكتابة الإنجليزية</li>
+            </ul>
+          </div>
+
+          <div class="ref-corner-box c3">
+            <div class="ref-corner-title">الرياضة والفيزياء والكيمياء</div>
+            <ul class="ref-list">
+              <li>كتاب الوزارة وتقييمات الوزارة في المواد العلمية</li>
+              <li>سلسلة المعاصر والمراجع التطبيقية للتمارين والقوانين</li>
+            </ul>
+          </div>
+
+          <div class="ref-corner-box c4">
+            <div class="ref-corner-title">البرمجة والمحاسبة وإدارة الأعمال وعلم النفس</div>
+            <ul class="ref-list">
+              <li>المناهج الدراسية وتقييمات الوزارة المقررة</li>
+              <li>مراجع البرمجة والمنطق والذكاء الاصطناعي</li>
+              <li>مراجع المحاسبة وإدارة الأعمال وعلم النفس التربوي والاجتماعي</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="rating-card">
         <h3>إيه رأيك في الموقع؟</h3>
         <div class="rating-actions">
           <button type="button" class="rate-btn good" onclick="submitRating('جامد')">جامد</button>
@@ -1008,7 +1033,9 @@
 
     function updateStudyTimerDisplay() {
       var el = document.getElementById('hudStudyTimer');
-      if (el) el.textContent = 'مذاكرة: ' + formatDuration(studySeconds);
+      if (!el) return;
+      el.textContent = 'مذاكرة: ' + formatDuration(studySeconds);
+      el.className = 'study-timer-pill' + (isGamingMode ? ' paused' : '');
     }
 
     function updateGameTimerDisplay() {
@@ -1019,6 +1046,7 @@
     function resumeStudyNow() {
       isGamingMode = false;
       lastStudyTick = Date.now();
+      updateStudyTimerDisplay();
     }
 
     function showStudyCallAlert() {
@@ -1065,18 +1093,13 @@
     }, 1000);
 
     function switchView(viewName) {
-      var attView = document.getElementById('attendanceView');
       var trkView = document.getElementById('tracksView');
       var gmeView = document.getElementById('gamesView');
-
-      var bAtt = document.getElementById('tabAttendanceBtn');
       var bTrk = document.getElementById('tabTracksBtn');
       var bGme = document.getElementById('tabGamesBtn');
 
-      attView.className = 'view-section';
       trkView.className = 'view-section';
       gmeView.className = 'view-section';
-      bAtt.className = 'nav-tab-btn';
       bTrk.className = 'nav-tab-btn';
       bGme.className = 'nav-tab-btn games-tab';
 
@@ -1089,130 +1112,30 @@
         bGme.className = 'nav-tab-btn games-tab active';
         isGamingMode = true;
         lastGameTick = Date.now();
+        updateStudyTimerDisplay();
         updateGameTimerDisplay();
-      } else if (viewName === 'tracks') {
-        stopMiniGameLoop();
-        isGamingMode = false;
-        lastStudyTick = Date.now();
-        trkView.className = 'view-section active';
-        bTrk.className = 'nav-tab-btn active';
       } else {
         stopMiniGameLoop();
-        isGamingMode = false;
-        lastStudyTick = Date.now();
-        attView.className = 'view-section active';
-        bAtt.className = 'nav-tab-btn active';
+        trkView.className = 'view-section active';
+        bTrk.className = 'nav-tab-btn active';
+        resumeStudyNow();
       }
     }
 
     function exitGamesRoom(autoLimitReached) {
       stopMiniGameLoop();
-      isGamingMode = false;
-      lastStudyTick = Date.now();
       document.getElementById('landscapeStage').className = 'landscape-stage';
       document.getElementById('gamesView').className = 'view-section';
       document.getElementById('tracksView').className = 'view-section active';
       document.getElementById('tabGamesBtn').className = 'nav-tab-btn games-tab';
       document.getElementById('tabTracksBtn').className = 'nav-tab-btn active';
+      resumeStudyNow();
 
       if (autoLimitReached) {
         var exitBanner = document.getElementById('gameExitBanner');
         if (exitBanner) exitBanner.className = 'session-end-banner show';
       }
       showStudyCallAlert();
-    }
-
-    var arabicWeekdays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-    var arabicMonths = [
-      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
-      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
-    ];
-
-    function getMonthKey() {
-      var d = new Date();
-      return 'bac_att_' + d.getFullYear() + '_' + (d.getMonth() + 1);
-    }
-
-    function getAttendedDays() {
-      var raw = readStore(getMonthKey());
-      if (!raw) return [];
-      try {
-        var p = JSON.parse(raw);
-        return Array.isArray(p) ? p : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveAttendedDays(list) {
-      writeStore(getMonthKey(), JSON.stringify(list));
-    }
-
-    function renderMonthCalendar() {
-      var now = new Date();
-      var year = now.getFullYear();
-      var month = now.getMonth();
-      var todayDate = now.getDate();
-      var daysInMonth = new Date(year, month + 1, 0).getDate();
-
-      var titleEl = document.getElementById('monthAttendanceTitle');
-      if (titleEl) {
-        titleEl.textContent = 'سجل حضور شهر ' + arabicMonths[month] + ' ' + year + ' (' + daysInMonth + ' يوماً)';
-      }
-
-      var attended = getAttendedDays();
-      var grid = document.getElementById('monthDaysGrid');
-      if (!grid) return;
-      grid.innerHTML = '';
-
-      for (var day = 1; day <= daysInMonth; day++) {
-        var wkName = arabicWeekdays[new Date(year, month, day).getDay()];
-        var isAtt = attended.indexOf(day) !== -1;
-        var isToday = (day === todayDate);
-
-        var cell = document.createElement('div');
-        cell.className = 'day-cell' + (isAtt ? ' attended' : '') + (isToday ? ' is-today' : '');
-        cell.setAttribute('data-day', String(day));
-        cell.onclick = function () {
-          toggleDayForNumber(parseInt(this.getAttribute('data-day'), 10));
-        };
-
-        cell.innerHTML =
-          '<span class="day-num">' + day + '</span>' +
-          '<span class="day-wk">' + (isAtt ? 'حاضر • ' + wkName : wkName) + '</span>';
-
-        grid.appendChild(cell);
-      }
-    }
-
-    function toggleDayForNumber(dayNum) {
-      var attended = getAttendedDays();
-      var idx = attended.indexOf(dayNum);
-      if (idx === -1) {
-        attended.push(dayNum);
-      } else {
-        attended.splice(idx, 1);
-      }
-      saveAttendedDays(attended);
-      renderMonthCalendar();
-      resumeStudyNow();
-    }
-
-    function recordDailyAttendance() {
-      var todayDate = new Date().getDate();
-      var attended = getAttendedDays();
-      var alreadyRecorded = (attended.indexOf(todayDate) !== -1);
-
-      if (!alreadyRecorded) {
-        attended.push(todayDate);
-        saveAttendedDays(attended);
-        renderMonthCalendar();
-        addPoints(10);
-      }
-
-      var bonusBox = document.getElementById('welcomeBonusBox');
-      if (bonusBox) bonusBox.className = 'welcome-bonus-box show';
-      resumeStudyNow();
     }
 
     var gameLoopId = null;
@@ -1288,6 +1211,7 @@
       }
       isGamingMode = true;
       lastGameTick = Date.now();
+      updateStudyTimerDisplay();
       currentGameMode = mode;
       gameScore = 0;
       moveDir = 0;
@@ -1468,11 +1392,11 @@
         if (b2) b2.className = 'bonus-toast show';
       }
 
+      isGamingMode = false;
       lastStudyTick = Date.now();
       updateStudyTimerDisplay();
       updatePointsDisplay();
       updateGameTimerDisplay();
-      renderMonthCalendar();
 
       var savedRate = readStore('bac_site_rating');
       if (savedRate) {
@@ -1483,6 +1407,7 @@
 
     function logoutStudent() {
       stopMiniGameLoop();
+      isGamingMode = false;
       removeStore('bac_session');
       document.getElementById('appScreen').className = 'app-screen';
       document.getElementById('gateScreen').style.display = 'flex';
