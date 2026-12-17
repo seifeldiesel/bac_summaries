@@ -5,11 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ملخصات تانية باكالوريا — المنصة الدراسية</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
@@ -27,7 +23,6 @@
       user-select: none;
     }
 
-    /* شاشة الدخول */
     .gate-screen {
       min-height: 100vh;
       display: flex;
@@ -58,29 +53,11 @@
       margin-bottom: 10px;
     }
 
-    .gate-card h1 {
-      font-size: 1.45rem;
-      margin-bottom: 6px;
-      color: #ffffff;
-    }
+    .gate-card h1 { font-size: 1.45rem; margin-bottom: 6px; color: #ffffff; }
+    .gate-card .subtitle { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 18px; }
 
-    .gate-card .subtitle {
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      margin-bottom: 18px;
-    }
-
-    .field-group {
-      margin-bottom: 13px;
-    }
-
-    .field-group label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: bold;
-      color: #e2e8f0;
-      margin-bottom: 5px;
-    }
+    .field-group { margin-bottom: 13px; }
+    .field-group label { display: block; font-size: 0.86rem; font-weight: bold; color: #e2e8f0; margin-bottom: 5px; }
 
     .field-group input {
       width: 100%;
@@ -93,15 +70,8 @@
       outline: none;
     }
 
-    .field-group input:focus {
-      border-color: #f97316;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .field-group input:focus { border-color: #f97316; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .captcha-box {
       background: rgba(9, 13, 22, 0.78);
@@ -142,9 +112,7 @@
       display: none;
     }
 
-    .error-msg.show {
-      display: block;
-    }
+    .error-msg.show { display: block; }
 
     .enter-btn {
       width: 100%;
@@ -158,14 +126,8 @@
       cursor: pointer;
     }
 
-    /* الصفحة الرئيسية */
-    .app-screen {
-      display: none;
-    }
-
-    .app-screen.active {
-      display: block;
-    }
+    .app-screen { display: none; }
+    .app-screen.active { display: block; }
 
     .topbar {
       position: sticky;
@@ -178,7 +140,7 @@
     }
 
     .topbar-inner {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -187,12 +149,7 @@
       gap: 8px;
     }
 
-    .nav-tabs {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .nav-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .nav-tab-btn {
       background: rgba(30, 41, 59, 0.9);
@@ -217,12 +174,7 @@
       color: #ffffff;
     }
 
-    .student-hud {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .student-hud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .hud-pill {
       background: rgba(30, 41, 59, 0.95);
@@ -275,21 +227,10 @@
       cursor: pointer;
     }
 
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 20px 14px 0;
-    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 20px 14px 0; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
 
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    /* العبارات التحفيزية */
     .quotes-banner {
       background: linear-gradient(145deg, rgba(30, 58, 138, 0.42), rgba(15, 23, 42, 0.92));
       border: 1px solid rgba(96, 165, 250, 0.3);
@@ -299,19 +240,8 @@
       text-align: center;
     }
 
-    .main-quote {
-      font-size: 1.32rem;
-      font-weight: bold;
-      color: #fdba74;
-      margin-bottom: 10px;
-    }
-
-    .quotes-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
+    .main-quote { font-size: 1.32rem; font-weight: bold; color: #fdba74; margin-bottom: 10px; }
+    .quotes-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
     .quote-chip {
       background: rgba(9, 13, 22, 0.75);
@@ -322,7 +252,6 @@
       font-size: 0.82rem;
     }
 
-    /* كارت الحضور الشهري */
     .attendance-card {
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
       border: 1px solid rgba(148, 163, 184, 0.22);
@@ -340,10 +269,7 @@
       margin-bottom: 14px;
     }
 
-    .attendance-header h2 {
-      font-size: 1.12rem;
-      color: #ffffff;
-    }
+    .attendance-header h2 { font-size: 1.12rem; color: #ffffff; }
 
     .today-checkin-btn {
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
@@ -371,34 +297,12 @@
       cursor: pointer;
     }
 
-    .day-cell .day-num {
-      display: block;
-      font-weight: bold;
-      font-size: 0.95rem;
-      color: #f8fafc;
-    }
+    .day-cell .day-num { display: block; font-weight: bold; font-size: 0.95rem; color: #f8fafc; }
+    .day-cell .day-wk { display: block; font-size: 0.74rem; color: #94a3b8; }
+    .day-cell.attended { background: rgba(22, 163, 74, 0.22); border-color: #4ade80; }
+    .day-cell.attended .day-wk { color: #86efac; font-weight: bold; }
+    .day-cell.is-today { box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.65); }
 
-    .day-cell .day-wk {
-      display: block;
-      font-size: 0.74rem;
-      color: #94a3b8;
-    }
-
-    .day-cell.attended {
-      background: rgba(22, 163, 74, 0.22);
-      border-color: #4ade80;
-    }
-
-    .day-cell.attended .day-wk {
-      color: #86efac;
-      font-weight: bold;
-    }
-
-    .day-cell.is-today {
-      box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.65);
-    }
-
-    /* بانر "نورت الموقع +10 بوينت" */
     .welcome-bonus-box {
       display: none;
       background: linear-gradient(145deg, rgba(22, 163, 74, 0.24), rgba(15, 23, 42, 0.96));
@@ -409,22 +313,9 @@
       margin-bottom: 18px;
     }
 
-    .welcome-bonus-box.show {
-      display: block;
-    }
-
-    .welcome-title {
-      font-size: 1.3rem;
-      font-weight: bold;
-      color: #ffffff;
-    }
-
-    .welcome-plus {
-      font-size: 1.05rem;
-      font-weight: bold;
-      color: #86efac;
-      margin-top: 4px;
-    }
+    .welcome-bonus-box.show { display: block; }
+    .welcome-title { font-size: 1.3rem; font-weight: bold; color: #ffffff; }
+    .welcome-plus { font-size: 1.05rem; font-weight: bold; color: #86efac; margin-top: 4px; }
 
     .go-tracks-btn {
       margin-top: 12px;
@@ -438,16 +329,11 @@
       cursor: pointer;
     }
 
-    /* صفحة المسارات والمواد */
-    .section-heading {
-      font-size: 1.18rem;
-      color: #fdba74;
-      margin-bottom: 12px;
-    }
+    .section-heading { font-size: 1.18rem; color: #fdba74; margin-bottom: 12px; }
 
     .tracks-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
       gap: 14px;
       margin-bottom: 22px;
     }
@@ -455,28 +341,19 @@
     .track-card {
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
       border: 1px solid rgba(148, 163, 184, 0.22);
-      border-right: 5px solid #f97316;
+      border-right: 5px solid #3b82f6;
       border-radius: 16px;
       padding: 18px;
     }
 
-    .track-card h3 {
-      font-size: 1.06rem;
-      margin-bottom: 6px;
-      color: #ffffff;
-    }
+    .track-card.med { border-right-color: #10b981; }
+    .track-card.arts { border-right-color: #a855f7; }
+    .track-card.biz { border-right-color: #f97316; }
 
-    .track-card p {
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-    }
+    .track-card h3 { font-size: 1.06rem; margin-bottom: 6px; color: #ffffff; }
+    .track-card p { font-size: 0.84rem; color: #cbd5e1; margin-bottom: 12px; }
 
-    .subjects-order-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .subjects-order-list { display: flex; flex-direction: column; gap: 8px; }
 
     .subject-row {
       display: flex;
@@ -487,19 +364,7 @@
       border-radius: 11px;
       padding: 9px 12px;
       font-size: 0.88rem;
-    }
-
-    .subject-row .tag {
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.2);
-      color: #93c5fd;
-    }
-
-    .subject-row .tag.extra {
-      background: rgba(249, 115, 22, 0.22);
-      color: #fdba74;
+      gap: 8px;
     }
 
     .sub-link {
@@ -510,13 +375,13 @@
       border-radius: 8px;
       font-size: 0.82rem;
       font-weight: bold;
+      white-space: nowrap;
     }
 
-    .sub-link.biz {
-      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
-    }
+    .sub-link.biz { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); }
+    .sub-link.med { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+    .sub-link.arts { background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); }
 
-    /* غرفة الألعاب */
     .games-header-bar {
       background: linear-gradient(145deg, rgba(124, 45, 18, 0.5), rgba(15, 23, 42, 0.95));
       border: 1px solid rgba(251, 146, 60, 0.4);
@@ -555,17 +420,8 @@
       padding: 16px;
     }
 
-    .game-card h3 {
-      font-size: 1rem;
-      margin-bottom: 6px;
-      color: #fdba74;
-    }
-
-    .game-card p {
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-    }
+    .game-card h3 { font-size: 1rem; margin-bottom: 6px; color: #fdba74; }
+    .game-card p { font-size: 0.84rem; color: #cbd5e1; margin-bottom: 12px; }
 
     .play-game-btn {
       width: 100%;
@@ -588,9 +444,7 @@
       margin-bottom: 16px;
     }
 
-    .landscape-stage.active {
-      display: block;
-    }
+    .landscape-stage.active { display: block; }
 
     .stage-top {
       display: flex;
@@ -604,32 +458,31 @@
     canvas.game-canvas {
       width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: 360px;
+      max-height: 370px;
       display: block;
       background: #0b1120;
       border-radius: 12px;
       border: 1px solid rgba(148, 163, 184, 0.25);
     }
 
-    .touch-controls {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 10px;
-    }
+    .touch-controls { display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
 
     .ctrl-btn {
       background: rgba(30, 41, 59, 0.95);
       color: #ffffff;
       border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 10px 22px;
+      padding: 10px 18px;
       border-radius: 11px;
       font-weight: bold;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
-    /* رسائل انتهاء وقت اللعب والعودة للمذاكرة */
+    .ctrl-btn.fire {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      border-color: #f87171;
+    }
+
     .session-end-banner {
       display: none;
       background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.98));
@@ -640,9 +493,7 @@
       margin-bottom: 16px;
     }
 
-    .session-end-banner.show {
-      display: block;
-    }
+    .session-end-banner.show { display: block; }
 
     .study-call-alert {
       display: none;
@@ -680,11 +531,8 @@
       margin-bottom: 16px;
     }
 
-    .bonus-toast.show {
-      display: block;
-    }
+    .bonus-toast.show { display: block; }
 
-    /* التقييم */
     .rating-card {
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.98));
       border: 1px solid rgba(148, 163, 184, 0.22);
@@ -693,17 +541,8 @@
       text-align: center;
     }
 
-    .rating-card h3 {
-      font-size: 1.06rem;
-      margin-bottom: 12px;
-    }
-
-    .rating-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .rating-card h3 { font-size: 1.06rem; margin-bottom: 12px; }
+    .rating-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
     .rate-btn {
       border: none;
@@ -714,28 +553,18 @@
       cursor: pointer;
     }
 
-    .rate-btn.good {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-      color: #ffffff;
-    }
-
+    .rate-btn.good { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: #ffffff; }
     .rate-btn.bad {
       background: rgba(51, 65, 85, 0.95);
       color: #f8fafc;
       border: 1px solid rgba(148, 163, 184, 0.35);
     }
 
-    .rating-thanks {
-      margin-top: 12px;
-      font-weight: bold;
-      color: #86efac;
-      min-height: 24px;
-    }
+    .rating-thanks { margin-top: 12px; font-weight: bold; color: #86efac; min-height: 24px; }
   </style>
 </head>
 <body oncontextmenu="return false;">
 
-  <!-- شاشة الدخول والتحقق -->
   <section class="gate-screen" id="gateScreen">
     <div class="gate-card">
       <span class="gate-badge">تانية باكالوريا • بوابة الدخول</span>
@@ -780,7 +609,6 @@
     </div>
   </section>
 
-  <!-- التطبيق الرئيسي بعد الدخول -->
   <div class="app-screen" id="appScreen">
     <header class="topbar">
       <div class="topbar-inner">
@@ -803,7 +631,6 @@
     <main class="container">
       <div class="bonus-toast" id="twoHourBonusBanner">مبروك! تخطيت ساعتين مذاكرة وحصلت على +20 بوينت.</div>
 
-      <!-- العبارات التحفيزية في الوسط -->
       <section class="quotes-banner">
         <div class="main-quote">«ما تضيعش وقتك»</div>
         <div class="quotes-strip">
@@ -814,7 +641,6 @@
         </div>
       </section>
 
-      <!-- 1. صفحة التسجيل الشهري لوحدها -->
       <section class="view-section active" id="attendanceView">
         <div class="attendance-card">
           <div class="attendance-header">
@@ -831,67 +657,123 @@
         </div>
       </section>
 
-      <!-- 2. صفحة المسارات والمواد بعد التسجيل -->
       <section class="view-section" id="tracksView">
-        <h2 class="section-heading">المسارات الدراسية وموادها</h2>
+        <h2 class="section-heading">المسارات الدراسية</h2>
         <div class="tracks-grid">
+          <!-- 1. الهندسة وعلوم الحاسب -->
           <div class="track-card">
-            <h3>مسار الأعمال</h3>
-            <p>الترتيب الأساسي للمواد يليه المادتان الإضافيتان لتخصص الأعمال.</p>
+            <h3>1. الهندسة وعلوم الحاسب</h3>
+            <p>الترتيب الأساسي (عربي، إنجليزي، تاريخ) ثم مادتين إضافيتين.</p>
             <div class="subjects-order-list">
               <div class="subject-row">
-                <span>1. اللغة العربية</span>
-                <span class="tag">أساسي</span>
+                <span>العربي</span>
+                <a href="subjects/arabic.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>2. اللغة الإنجليزية</span>
-                <span class="tag">أساسي</span>
+                <span>الإنجليزي</span>
+                <a href="subjects/english.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>3. التاريخ</span>
-                <span class="tag">أساسي</span>
+                <span>التاريخ</span>
+                <a href="subjects/history.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>4. مادة المحاسبة</span>
-                <a href="subjects/accounting.html" class="sub-link" onclick="resumeStudyNow()">فتح المادة</a>
+                <span>الرياضيات</span>
+                <a href="subjects/math.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>5. مادة إدارة الأعمال</span>
-                <a href="subjects/business-management.html" class="sub-link biz" onclick="resumeStudyNow()">فتح المادة</a>
+                <span>الفيزياء</span>
+                <a href="subjects/physics.html" class="sub-link" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
             </div>
           </div>
 
-          <div class="track-card">
-            <h3>مسار العلوم والآداب</h3>
-            <p>ترتيب المواد الأساسية متبوعاً بالمادتين الإضافيتين للمسار.</p>
+          <!-- 2. طب وعلوم الحياة -->
+          <div class="track-card med">
+            <h3>2. طب وعلوم الحياة</h3>
+            <p>الترتيب الأساسي (عربي، إنجليزي، تاريخ) ثم مادتين إضافيتين.</p>
             <div class="subjects-order-list">
               <div class="subject-row">
-                <span>1. اللغة العربية</span>
-                <span class="tag">أساسي</span>
+                <span>العربي</span>
+                <a href="subjects/arabic.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>2. اللغة الإنجليزية</span>
-                <span class="tag">أساسي</span>
+                <span>الإنجليزي</span>
+                <a href="subjects/english.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>3. التاريخ</span>
-                <span class="tag">أساسي</span>
+                <span>التاريخ</span>
+                <a href="subjects/history.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>4. مادة إضافية (1)</span>
-                <span class="tag extra">إضافي</span>
+                <span>الأحياء</span>
+                <a href="subjects/biology.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
               <div class="subject-row">
-                <span>5. مادة إضافية (2)</span>
-                <span class="tag extra">إضافي</span>
+                <span>الكيمياء</span>
+                <a href="subjects/chemistry.html" class="sub-link med" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. أدب وفنون -->
+          <div class="track-card arts">
+            <h3>3. أدب وفنون</h3>
+            <p>الترتيب الأساسي (عربي، إنجليزي، تاريخ) ثم مادتين إضافيتين.</p>
+            <div class="subjects-order-list">
+              <div class="subject-row">
+                <span>العربي</span>
+                <a href="subjects/arabic.html" class="sub-link arts" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+              <div class="subject-row">
+                <span>الإنجليزي</span>
+                <a href="subjects/english.html" class="sub-link arts" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+              <div class="subject-row">
+                <span>التاريخ</span>
+                <a href="subjects/history.html" class="sub-link arts" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+              <div class="subject-row">
+                <span>الفلسفة</span>
+                <a href="subjects/philosophy.html" class="sub-link arts" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+              <div class="subject-row">
+                <span>الفنون</span>
+                <a href="subjects/arts.html" class="sub-link arts" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. إدارة أعمال -->
+          <div class="track-card biz">
+            <h3>4. إدارة أعمال</h3>
+            <p>الترتيب الأساسي (عربي، إنجليزي، تاريخ) ثم المحاسبة وإدارة الأعمال.</p>
+            <div class="subjects-order-list">
+              <div class="subject-row">
+                <span>العربي</span>
+                <a href="subjects/arabic.html" class="sub-link biz" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+              <div class="subject-row">
+                <span>الإنجليزي</span>
+                <a href="subjects/english.html" class="sub-link biz" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+              <div class="subject-row">
+                <span>التاريخ</span>
+                <a href="subjects/history.html" class="sub-link biz" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+              <div class="subject-row">
+                <span>المحاسبة</span>
+                <a href="subjects/accounting.html" class="sub-link biz" onclick="resumeStudyNow()">دخول المادة</a>
+              </div>
+              <div class="subject-row">
+                <span>إدارة الأعمال</span>
+                <a href="subjects/business-management.html" class="sub-link biz" onclick="resumeStudyNow()">دخول المادة</a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. غرفة الألعاب (وضع عرضي + حد أقصى 25 دقيقة) -->
       <section class="view-section" id="gamesView">
         <div class="session-end-banner" id="gameExitBanner">
           <div style="font-size:1.15rem; font-weight:bold; color:#ffffff;">شكراً</div>
@@ -900,7 +782,7 @@
 
         <div class="games-header-bar">
           <div>
-            <h2 style="font-size:1.15rem; color:#ffffff;">غرفة الألعاب (الوضع العرضي)</h2>
+            <h2 style="font-size:1.15rem; color:#ffffff;">غرفة الألعاب</h2>
             <p style="font-size:0.84rem; color:#fed7aa;">الحد الأقصى للعب 25 دقيقة، ووقت اللعب لا يُحسب ضمن وقت المذاكرة.</p>
           </div>
           <div class="game-timer-badge" id="gameCountdownBadge">متبقي من حد الـ 25 دقيقة: 25:00</div>
@@ -908,21 +790,21 @@
 
         <div class="games-grid">
           <div class="game-card">
-            <h3>سباق الطريق السريع (عرضي)</h3>
-            <p>تحكم بالسيارة أو الدراجة بين المسارات بالعرض وتفادى العوائق لجمع النقاط.</p>
-            <button type="button" class="play-game-btn" onclick="startMiniGame('traffic')">تشغيل بالعرض</button>
+            <h3>تجاوز الزحام بالسيارة</h3>
+            <p>مطاردة ومناورة بين حارات الطريق السريع وتفادي السيارات المسرعة.</p>
+            <button type="button" class="play-game-btn" onclick="startMiniGame('traffic')">تشغيل</button>
           </div>
 
           <div class="game-card">
-            <h3>مهمة الدبابات والفايتر (عرضي)</h3>
-            <p>مهمة قتالية سريعة بالعرض لتفادي القذائف وإصابة الأهداف الجوية والبرية.</p>
-            <button type="button" class="play-game-btn" onclick="startMiniGame('combat')">تشغيل بالعرض</button>
+            <h3>قنص أهداف الدبابة</h3>
+            <p>ثبّت فوهة الدبابة واضرب الأهداف المتحركة في الميدان بالذخيرة.</p>
+            <button type="button" class="play-game-btn" onclick="startMiniGame('tank')">تشغيل</button>
           </div>
 
           <div class="game-card">
-            <h3>تحدي السرعة والتركيز (عرضي)</h3>
-            <p>تحدي رد فعل سريع بالعرض لالتقاط الأهداف الصحيحة قبل انتهاء العد.</p>
-            <button type="button" class="play-game-btn" onclick="startMiniGame('reflex')">تشغيل بالعرض</button>
+            <h3>شبكة الأرقام والتركيز</h3>
+            <p>اضغط على الرقم المطلوب بسرعة في الشبكة قبل انتهاء العداد.</p>
+            <button type="button" class="play-game-btn" onclick="startMiniGame('grid')">تشغيل</button>
           </div>
         </div>
 
@@ -932,18 +814,17 @@
             <span id="gameScoreLabel" style="color:#86efac; font-weight:bold;">النقاط: 0</span>
             <button type="button" class="logout-btn" onclick="exitGamesRoom(false)">إنهاء اللعب والعودة للمذاكرة</button>
           </div>
-          <canvas id="gameCanvas" class="game-canvas" width="800" height="450"></canvas>
-          <div class="touch-controls">
+          <canvas id="gameCanvas" class="game-canvas" width="800" height="450" onclick="handleCanvasClick(event)"></canvas>
+          <div class="touch-controls" id="gameTouchControls">
             <button type="button" class="ctrl-btn" onmousedown="setMoveDir(-1)" onmouseup="setMoveDir(0)" ontouchstart="setMoveDir(-1)" ontouchend="setMoveDir(0)">⬅ يسار / لأعلى</button>
             <button type="button" class="ctrl-btn" onmousedown="setMoveDir(1)" onmouseup="setMoveDir(0)" ontouchstart="setMoveDir(1)" ontouchend="setMoveDir(0)">يمين / لأسفل ➡</button>
+            <button type="button" class="ctrl-btn fire" id="fireBtn" style="display:none;" onclick="fireTankShell()">إطلاق قذيفة</button>
           </div>
         </div>
       </section>
 
-      <!-- رسالة التحفيز للعودة للمذاكرة بالأحمر أو الأزرق -->
       <div class="study-call-alert" id="studyCallAlert">وقت المذاكرة يا بطل</div>
 
-      <!-- التقييم -->
       <section class="rating-card" style="margin-top: 20px;">
         <h3>إيه رأيك في الموقع؟</h3>
         <div class="rating-actions">
@@ -986,7 +867,6 @@
       } catch (e) {}
     }
 
-    /* حماية أساسية ضد النسخ واختصارات الفحص */
     document.addEventListener('copy', function (e) { e.preventDefault(); });
     document.addEventListener('cut', function (e) { e.preventDefault(); });
     document.addEventListener('keydown', function (e) {
@@ -995,6 +875,7 @@
       }
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') setMoveDir(-1);
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') setMoveDir(1);
+      if (e.key === ' ' && currentGameMode === 'tank') fireTankShell();
     });
     document.addEventListener('keyup', function (e) {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
@@ -1002,7 +883,6 @@
       }
     });
 
-    /* التحقق البشري */
     var expectedCaptcha = 9;
     function generateCaptcha() {
       var a = Math.floor(Math.random() * 8) + 2;
@@ -1077,7 +957,6 @@
       activateApp(sessionData);
     }
 
-    /* النقاط ومكافأة الساعتين */
     var pointsBalance = 0;
     var twoHourBonusClaimed = false;
 
@@ -1102,13 +981,12 @@
       }
     }
 
-    /* عداد المذاكرة ومؤقت غرفة الألعاب (25 دقيقة كحد أقصى) */
     var studySeconds = 0;
     var lastStudyTick = Date.now();
     var isGamingMode = false;
     var gameSecondsUsed = 0;
     var lastGameTick = Date.now();
-    var MAX_GAME_SECONDS = 25 * 60; // 1500 ثانية = 25 دقيقة
+    var MAX_GAME_SECONDS = 25 * 60;
 
     function formatDuration(sec) {
       var hrs = Math.floor(sec / 3600);
@@ -1186,7 +1064,6 @@
       }
     }, 1000);
 
-    /* التنقل بين الصفحات الداخلية */
     function switchView(viewName) {
       var attView = document.getElementById('attendanceView');
       var trkView = document.getElementById('tracksView');
@@ -1245,7 +1122,6 @@
       showStudyCallAlert();
     }
 
-    /* تسجيل الحضور الشهري ورسالة "نورت الموقع +10 بوينت" */
     var arabicWeekdays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
     var arabicMonths = [
       'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
@@ -1339,22 +1215,69 @@
       resumeStudyNow();
     }
 
-    /* ألعاب بالعرض (Landscape Canvas) */
     var gameLoopId = null;
     var currentGameMode = 'traffic';
     var moveDir = 0;
-    var playerY = 210;
-    var obstacles = [];
     var gameScore = 0;
+    var carLaneY = 225;
+    var trafficCars = [];
+    var tankY = 225;
+    var tankShells = [];
+    var tankTargets = [];
+    var targetNumber = 1;
+    var gridTiles = [];
 
-    function setMoveDir(dir) {
-      moveDir = dir;
-    }
+    function setMoveDir(dir) { moveDir = dir; }
 
     function stopMiniGameLoop() {
       if (gameLoopId !== null) {
         cancelAnimationFrame(gameLoopId);
         gameLoopId = null;
+      }
+    }
+
+    function setupGridRound() {
+      targetNumber = Math.floor(Math.random() * 9) + 1;
+      var nums = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+      for (var i = nums.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = nums[i];
+        nums[i] = nums[j];
+        nums[j] = tmp;
+      }
+      gridTiles = [];
+      for (var idx = 0; idx < 9; idx++) {
+        var r = Math.floor(idx / 3);
+        var c = idx % 3;
+        gridTiles.push({
+          val: nums[idx],
+          x: 115 + c * 190,
+          y: 45 + r * 110,
+          w: 176,
+          h: 96
+        });
+      }
+    }
+
+    function fireTankShell() {
+      if (currentGameMode !== 'tank') return;
+      tankShells.push({ x: 135, y: tankY });
+    }
+
+    function handleCanvasClick(e) {
+      if (currentGameMode !== 'grid') return;
+      var canvas = document.getElementById('gameCanvas');
+      var rect = canvas.getBoundingClientRect();
+      var cx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      var cy = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+      for (var i = 0; i < gridTiles.length; i++) {
+        var t = gridTiles[i];
+        if (cx >= t.x && cx <= t.x + t.w && cy >= t.y && cy <= t.y + t.h) {
+          gameScore = (t.val === targetNumber) ? (gameScore + 15) : Math.max(0, gameScore - 5);
+          setupGridRound();
+          break;
+        }
       }
     }
 
@@ -1366,20 +1289,33 @@
       isGamingMode = true;
       lastGameTick = Date.now();
       currentGameMode = mode;
-      playerY = 210;
-      obstacles = [];
       gameScore = 0;
       moveDir = 0;
+      trafficCars = [];
+      tankShells = [];
+      tankTargets = [];
+      carLaneY = 225;
+      tankY = 225;
 
+      var fireBtn = document.getElementById('fireBtn');
       var titleMap = {
-        traffic: 'سباق الطريق السريع (عرضي)',
-        combat: 'مهمة الدبابات والفايتر (عرضي)',
-        reflex: 'تحدي السرعة والتركيز (عرضي)'
+        traffic: 'تجاوز الزحام بالسيارة',
+        tank: 'قنص أهداف الدبابة',
+        grid: 'شبكة الأرقام والتركيز'
       };
+
       document.getElementById('activeGameTitle').textContent = titleMap[mode] || 'اللعبة';
       document.getElementById('gameScoreLabel').textContent = 'النقاط: 0';
-      document.getElementById('landscapeStage').className = 'landscape-stage active';
+      fireBtn.style.display = (mode === 'tank') ? 'inline-block' : 'none';
 
+      if (mode === 'grid') {
+        setupGridRound();
+      } else if (mode === 'tank') {
+        tankTargets.push({ x: 680, y: 120, vy: 2.2 });
+        tankTargets.push({ x: 730, y: 310, vy: -2.0 });
+      }
+
+      document.getElementById('landscapeStage').className = 'landscape-stage active';
       stopMiniGameLoop();
       runGameFrame();
     }
@@ -1390,54 +1326,113 @@
       var ctx = canvas.getContext('2d');
       var w = canvas.width;
       var h = canvas.height;
-
-      playerY += moveDir * 5;
-      if (playerY < 35) playerY = 35;
-      if (playerY > h - 35) playerY = h - 35;
-
-      if (Math.random() < 0.032) {
-        obstacles.push({
-          x: w + 20,
-          y: 35 + Math.random() * (h - 70),
-          r: 18
-        });
-      }
-
       ctx.clearRect(0, 0, w, h);
 
-      /* خلفية الطريق / السماء بالعرض */
-      ctx.fillStyle = currentGameMode === 'combat' ? '#172554' : '#111827';
-      ctx.fillRect(0, 0, w, h);
+      if (currentGameMode === 'traffic') {
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#f8fafc';
+        ctx.setLineDash([20, 18]);
+        for (var lane = 1; lane <= 3; lane++) {
+          ctx.beginPath();
+          ctx.moveTo(0, (h / 4) * lane);
+          ctx.lineTo(w, (h / 4) * lane);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
 
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-      ctx.setLineDash([18, 16]);
-      ctx.beginPath();
-      ctx.moveTo(0, h / 2);
-      ctx.lineTo(w, h / 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
+        carLaneY += moveDir * 5.5;
+        if (carLaneY < 32) carLaneY = 32;
+        if (carLaneY > h - 32) carLaneY = h - 32;
 
-      /* مركبة اللاعب */
-      ctx.fillStyle = currentGameMode === 'traffic' ? '#f97316' : (currentGameMode === 'combat' ? '#22c55e' : '#38bdf8');
-      ctx.fillRect(70, playerY - 16, 46, 32);
+        ctx.fillStyle = '#f97316';
+        ctx.fillRect(65, carLaneY - 18, 56, 36);
 
-      /* العوائق */
-      for (var i = obstacles.length - 1; i >= 0; i--) {
-        var ob = obstacles[i];
-        ob.x -= 5.5;
-        ctx.fillStyle = '#ef4444';
-        ctx.beginPath();
-        ctx.arc(ob.x, ob.y, ob.r, 0, Math.PI * 2);
-        ctx.fill();
+        if (Math.random() < 0.03) {
+          trafficCars.push({ x: w + 30, y: 40 + Math.random() * (h - 80), spd: 5 + Math.random() * 2.5 });
+        }
 
-        var dx = (93 - ob.x);
-        var dy = (playerY - ob.y);
-        if (Math.sqrt(dx * dx + dy * dy) < ob.r + 18) {
-          obstacles.splice(i, 1);
-          gameScore = Math.max(0, gameScore - 5);
-        } else if (ob.x < -30) {
-          obstacles.splice(i, 1);
-          gameScore += 10;
+        for (var i = trafficCars.length - 1; i >= 0; i--) {
+          var c = trafficCars[i];
+          c.x -= c.spd;
+          ctx.fillStyle = '#ef4444';
+          ctx.fillRect(c.x, c.y - 16, 48, 32);
+
+          if (c.x < 121 && c.x + 48 > 65 && Math.abs(c.y - carLaneY) < 28) {
+            trafficCars.splice(i, 1);
+            gameScore = Math.max(0, gameScore - 5);
+          } else if (c.x < -50) {
+            trafficCars.splice(i, 1);
+            gameScore += 10;
+          }
+        }
+      } else if (currentGameMode === 'tank') {
+        ctx.fillStyle = '#14261c';
+        ctx.fillRect(0, 0, w, h);
+
+        tankY += moveDir * 5;
+        if (tankY < 36) tankY = 36;
+        if (tankY > h - 36) tankY = h - 36;
+
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(45, tankY - 22, 54, 44);
+        ctx.fillStyle = '#86efac';
+        ctx.fillRect(99, tankY - 6, 34, 12);
+
+        if (Math.random() < 0.025) {
+          tankTargets.push({ x: w - 50, y: 50 + Math.random() * (h - 100), vy: (Math.random() > 0.5 ? 2 : -2) });
+        }
+
+        for (var tIdx = tankTargets.length - 1; tIdx >= 0; tIdx--) {
+          var tg = tankTargets[tIdx];
+          tg.y += tg.vy;
+          if (tg.y < 30 || tg.y > h - 30) tg.vy *= -1;
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.arc(tg.x, tg.y, 20, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (var sIdx = tankShells.length - 1; sIdx >= 0; sIdx--) {
+          var sh = tankShells[sIdx];
+          sh.x += 9;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(sh.x, sh.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          var hit = false;
+          for (var gIdx = tankTargets.length - 1; gIdx >= 0; gIdx--) {
+            var targetObj = tankTargets[gIdx];
+            if (Math.hypot(sh.x - targetObj.x, sh.y - targetObj.y) < 26) {
+              tankTargets.splice(gIdx, 1);
+              gameScore += 20;
+              hit = true;
+              break;
+            }
+          }
+          if (hit || sh.x > w + 20) tankShells.splice(sIdx, 1);
+        }
+      } else {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 22px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('اضغط على الرقم المطلوب: ' + targetNumber, w / 2, 30);
+
+        for (var k = 0; k < gridTiles.length; k++) {
+          var tile = gridTiles[k];
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(tile.x, tile.y, tile.w, tile.h);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(tile.x, tile.y, tile.w, tile.h);
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = 'bold 28px sans-serif';
+          ctx.fillText(String(tile.val), tile.x + tile.w / 2, tile.y + tile.h / 2 + 10);
         }
       }
 
@@ -1445,7 +1440,6 @@
       gameLoopId = requestAnimationFrame(runGameFrame);
     }
 
-    /* التقييم */
     function submitRating(choice) {
       writeStore('bac_site_rating', choice);
       var thanks = document.getElementById('ratingThanks');
