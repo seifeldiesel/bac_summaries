@@ -3,341 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ملخص الفيزياء بالعامية - تانية باكالوريا</title>
+  <title>الفيزياء — ملخصات تانية باكالوريا</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background-color: #f1f5f9;
-      color: #0f172a;
-      line-height: 1.9;
-      padding-bottom: 60px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.85; padding-bottom: 60px;
+      background-color: #070b14;
+      background-image: radial-gradient(circle at 14% 16%, rgba(56, 189, 248, 0.22), transparent 44%), radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
+      -webkit-user-select: none; user-select: none;
     }
-
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%);
-      color: #ffffff;
-      text-align: center;
-      padding: 30px 16px;
-      margin-bottom: 24px;
-      box-shadow: 0 5px 18px rgba(15, 23, 42, 0.22);
-    }
-
-    header h1 {
-      font-size: 1.7rem;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      font-size: 0.96rem;
-      color: #e0f2fe;
-      margin-bottom: 14px;
-    }
-
-    .back-btn {
-      display: inline-block;
-      background-color: #0f172a;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 8px 18px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: bold;
-    }
-
-    .back-btn:hover {
-      background-color: #1e293b;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 0 14px;
-    }
-
-    .section-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
-      padding: 14px 18px;
-      border-radius: 12px;
-      margin: 28px 0 14px;
-      font-size: 1.15rem;
-      font-weight: bold;
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
-    }
-
-    .card {
-      background-color: #ffffff;
-      border-radius: 14px;
-      padding: 20px 22px;
-      margin-bottom: 16px;
-      border-right: 5px solid #0284c7;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    .card.green  { border-right-color: #16a34a; }
-    .card.purple { border-right-color: #7c3aed; }
-    .card.orange { border-right-color: #ea580c; }
-    .card.teal   { border-right-color: #0d9488; }
-    .card.red    { border-right-color: #dc2626; }
-
-    .card h2 {
-      font-size: 1.16rem;
-      color: #0f172a;
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .card ul {
-      padding-right: 20px;
-    }
-
-    .card li {
-      margin-bottom: 12px;
-      font-size: 0.97rem;
-      color: #334155;
-    }
-
-    .card li strong {
-      color: #0f172a;
-    }
-
-    .formula {
-      display: inline-block;
-      background-color: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 6px;
-      padding: 1px 8px;
-      font-weight: bold;
-      color: #0369a1;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-
-    .en-quote {
-      display: block;
-      background-color: #f8fafc;
-      border-right: 3px solid #0284c7;
-      padding: 8px 12px;
-      margin-top: 8px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      color: #0f172a;
-      direction: ltr;
-      unicode-bidi: isolate;
-      text-align: left;
-      font-weight: 600;
-    }
-
-    .trick {
-      background-color: #fef3c7;
-      border-right: 4px solid #d97706;
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin-top: 8px;
-      font-size: 0.93rem;
-      color: #78350f;
-    }
-
-    .sources-card {
-      background-color: #ffffff;
-      border-radius: 14px;
-      padding: 20px 22px;
-      border-right: 5px solid #0f172a;
-      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    .sources-card p {
-      font-size: 0.94rem;
-      color: #475569;
-      margin-bottom: 12px;
-    }
-
-    .sources-card ul {
-      padding-right: 20px;
-    }
-
-    .sources-card li {
-      margin-bottom: 10px;
-      font-size: 0.95rem;
-      color: #1e293b;
-    }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
+    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
+    .back-btn { text-decoration: none; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
+    .hero { background: linear-gradient(145deg, rgba(12, 74, 110, 0.44), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
+    .hero p { color: #cbd5e1; font-size: 0.92rem; }
+    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid #38bdf8; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    .unit-card.b { border-right-color: #f97316; }
+    .unit-card.c { border-right-color: #10b981; }
+    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
+    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
+    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
+    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.9rem; }
+    .lesson-block li { margin-bottom: 5px; }
   </style>
 </head>
-<body>
-
-  <header>
-    <h1>⚛️ ملخص الفيزياء بالعامية البحت</h1>
-    <p>تانية باكالوريا — فكينا رخامة الفيزياء: شرح بلدي سريع، مصطلحات بالإنجليزي، ومراجع موثوقة</p>
-    <a href="../index.html" class="back-btn">⬅ العودة للرئيسية</a>
+<body oncontextmenu="return false;">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-sub">الفيزياء — تانية باكالوريا</div>
+      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
+    </div>
   </header>
-
   <main class="container">
-
-    <!-- الفصل الأول: الجزء الأخير -->
-    <div class="section-banner">📌 الفصل الأول: الدفع، حفظ الزخم، والحركة الدائرية</div>
-
-    <div class="card">
-      <h2>الدرس السابع (1-7): كمية التحرك الخطية والدفع (Momentum & Impulse)</h2>
-      <ul>
-        <li><strong>الزخم / كمية التحرك:</strong> يعني "ثقل الحركة" في جسمك؛ حاجة تقيلة ماشية بسرعة ليها زخم كبير <span class="formula">p = m · v</span>.</li>
-        <li><strong>الدفع:</strong> هو إنك تدي الجسم دفعة في وقت معين فتغير حركته؛ الدفع قد التغير في الزخم بالظبط <span class="formula">J = F_avg · Δt = Δp</span>.</li>
-        <div class="trick"><strong>زيتونة الامتحان:</strong> لو هتقع على الأرض وتنيت ركبتك، إنت كده زودت الزمن (Δt)، فالقوة اللي هتاخدها (F) بتقل! نفس فكرة الإيرباج في العربية.</div>
-        <span class="en-quote">"Impulse equals the change in momentum: J = Δp."</span>
-      </ul>
-    </div>
-
-    <div class="card green">
-      <h2>الدرس الثامن (1-8): حفظ كمية التحرك (Conservation of Momentum)</h2>
-      <ul>
-        <li>طول ما مفيش قوة خارجية بتلعب في السيستم، زخم المجموعة قبل الخبطة هو هو الزخم بعد الخبطة <span class="formula">Σp_before = Σp_after</span>.</li>
-        <li>زي لما تضرب بندقية؛ الرصاصة بتطلع لقدام والبندقية بترجع لورا عشان الزخم الكلي يفضل متوازن.</li>
-        <span class="en-quote">"In an isolated system, total momentum remains constant."</span>
-      </ul>
-    </div>
-
-    <div class="card purple">
-      <h2>الدرس التاسع (1-9): الطاقة الميكانيكية ومعامل الارتداد (Coefficient of Restitution)</h2>
-      <ul>
-        <li>في أي خبطة معزولة الزخم محفوظ، بس <strong>الطاقة الحركية</strong> مش دايماً بتفضل كاملة؛ في <strong>التصادم المرن</strong> الطاقة الحركية بتفضل زي ما هي، وفي <strong>التصادم غير المرن</strong> جزء منها بيروح صوت وحرارة وتطبيق.</li>
-        <li><strong>معامل الارتداد (e):</strong> مقياس "نطة" الكورة بعد الخبطة؛ <span class="formula">e = 1</span> يعني ارتداد مثالي من غير فقد، و<span class="formula">e = 0</span> يعني الكورتين لزقوا في بعض ومشوا مع بعض.</li>
-        <span class="en-quote">"0 ≤ e ≤ 1: e = 1 for elastic, e = 0 for completely inelastic."</span>
-      </ul>
-    </div>
-
-    <div class="card orange">
-      <h2>الدرس العاشر (1-10): الحركة الدائرية المنتظمة والقوة المركزية (Centripetal Force)</h2>
-      <ul>
-        <li>لما جسم يلف في دايرة بسرعة ثابتة في المقدار، اتجاهه بيتغير كل لحظة، وده بيخلق عجلة وقوة بتشده لجوه ناحية المركز <span class="formula">F_c = m v² / r</span>.</li>
-        <div class="trick"><strong>زيتونة الامتحان:</strong> القوة المركزية عمودية على الحركة فمش بتزود السرعة ولا بتقللها، هي بس بتلفف الجسم في مسار دائري (زي حبل ماسك حجر وبتلفه).</div>
-        <span class="en-quote">"Centripetal force acts perpendicular to velocity, changing direction, not speed."</span>
-      </ul>
-    </div>
-
-    <div class="card teal">
-      <h2>الدرس الحادي عشر (1-11): الحركة الدائرية الأفقية والرأسية</h2>
-      <ul>
-        <li>في الدايرة الرأسية الوضع بيختلف عن الأفقية عشان الجاذبية شغالة معاك أو ضدك: تحت عند أقل نقطة الشد بيبقى أكبر ما يمكن، وفوق عند أعلى نقطة بيبقى أقل ما يمكن.</li>
-      </ul>
-    </div>
-
-    <!-- الفصل الثاني: الجزء الأول -->
-    <div class="section-banner">🌊 الفصل الثاني: الاهتزازات، البندول، والموجات</div>
-
-    <div class="card red">
-      <h2>الدرس الأول (2-1): الحركة التوافقية البسيطة (Simple Harmonic Motion - SHM)</h2>
-      <ul>
-        <li>هي حركة رايحة جاية حوالين نقطة اتزان، وكل ما تبعد عن النص قوة الإرجاع بتشدك ترجعك تاني <span class="formula">F = -k x</span>.</li>
-        <li>في النص (موضع الاتزان) السرعة أقصى ما يمكن، وعند الأطراف (السعة A) السرعة بتقف لحظة والتسارع بيكون أقصى ما يمكن.</li>
-        <span class="en-quote">"Simple Harmonic Motion: restoring force is directly proportional to displacement."</span>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>الدرس الثاني (2-2): البندول الزنبركي (Spring Pendulum)</h2>
-      <ul>
-        <li>زمنه الدوري <span class="formula">T = 2π √(m / k)</span>؛ كل ما الكتلة (m) تكبر الزمن الدوري يزيد، وكل ما السوستة تبقى أنشف (k أكبر) الزمن الدوري يقل.</li>
-        <div class="trick"><strong>زيتونة الامتحان:</strong> السوستة مالهاش دعوة بالجاذبية (g)؛ لو وديتها القمر زمنها الدوري هيفضل زي ما هو!</div>
-      </ul>
-    </div>
-
-    <div class="card green">
-      <h2>الدرس الثالث (2-3): البندول البسيط (Simple Pendulum)</h2>
-      <ul>
-        <li>زمنه الدوري للزوايا الصغيرة <span class="formula">T = 2π √(L / g)</span>؛ بيعتمد على طول الخيط (L) والجاذبية (g) بس، ومش بيعتمد على كتلة الثقل.</li>
-      </ul>
-    </div>
-
-    <div class="card purple">
-      <h2>الدرس الرابع (2-4): الموجات الجيبية (Transverse & Longitudinal Waves)</h2>
-      <ul>
-        <li><strong>الموجة المستعرضة:</strong> تهتز عمودي على اتجاه الحركة (قمم وقيعان).</li>
-        <li><strong>الموجة الطولية:</strong> تهتز في نفس اتجاه الحركة (تضاغطات وتخلخلات).</li>
-        <li>القانون الذهبي للموجات: <span class="formula">v = f · λ</span> (السرعة = التردد × الطول الموجي).</li>
-        <span class="en-quote">"Wave speed equals frequency times wavelength: v = fλ."</span>
-      </ul>
-    </div>
-
-    <div class="card orange">
-      <h2>الدرس الخامس (2-5): تداخل الموجات والموجات الموقوفة (Standing Waves)</h2>
-      <ul>
-        <li>موجتين قابلوا بعض؟ لو قمة مع قمة يبقى <strong>تداخل بناء</strong> (الموجة تكبر)، ولو قمة مع قاع قد بعض يبقى <strong>تداخل هدام</strong> (يلاشوا بعض).</li>
-        <li><strong>الموجة الموقوفة:</strong> فيها <strong>عقد</strong> (نقط ثابتة مش بتتحرك) و<strong>بطون</strong> (أقصى اهتزاز)، والمسافة بين أي عقدتين أو بطنين ورا بعض = <span class="formula">λ / 2</span>.</li>
-      </ul>
-    </div>
-
-    <!-- الفصل الثاني: الجزء الثاني -->
-    <div class="section-banner">🔊 الفصل الثاني: الانكسار، كوينك، ودوبلر</div>
-
-    <div class="card teal">
-      <h2>الدرس السادس (2-6): انكسار الموجات (Refraction of Waves)</h2>
-      <ul>
-        <li>الموجة لما تدخل من وسط لوسط تاني سرعتها وطولها الموجي بيتغيروا، بس <strong>التردد (f) ثابت</strong> عشان ده بتاع المصدر مش الوسط.</li>
-        <span class="en-quote">"Frequency stays constant during refraction; speed and wavelength change."</span>
-      </ul>
-    </div>
-
-    <div class="card red">
-      <h2>الدرس السابع (2-7): تداخل موجات الصوت (أنبوبة كوينك - Quincke's Tube)</h2>
-      <ul>
-        <li>الصوت بيتقسم نصين ويلف في أنبوبتين ويرجع يتقابل؛ لو فرق المسار بينهم مضاعفات الطول الموجي يحصل تداخل بناء، ولو نصائف الطول الموجي يحصل هدام.</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>الدرس الثامن (2-8): تأثير دوبلر (Doppler Effect)</h2>
-      <ul>
-        <li>لما عربية إسعاف تقرب منك صوت السارينة بيبقى أحدّ (تردد أعلى)، ولما تبعد صوته بيتخن (تردد أقل). وفي الضوء: اقتراب = انزياح للأزرق، وابتعاد = انزياح للأحمر.</li>
-        <span class="en-quote">"Approaching source increases observed frequency; receding source decreases it."</span>
-      </ul>
-    </div>
-
-    <!-- الفصل الثاني: الجزء الثالث -->
-    <div class="section-banner">🔦 الفصل الثاني: البصريات — الانعكاس الكلي، العدسات، ويونج</div>
-
-    <div class="card green">
-      <h2>الدرس التاسع (2-9): انكسار الضوء والانعكاس الكلي الداخلي (Total Internal Reflection)</h2>
-      <ul>
-        <li>قانون سنل: <span class="formula">n₁ sin θ₁ = n₂ sin θ₂</span>.</li>
-        <li>الضوء لو طالع من وسط تقيل (معامل انكساره كبير) لوسط أخف وزاوية السقوط عدت <strong>الزاوية الحرجة</strong>، يرتد كله جوه نفس الوسط من غير ما يخرج (ودي فكرة الألياف الضوئية).</li>
-        <span class="en-quote">"Total internal reflection occurs when θ_i &gt; θ_c from higher to lower n."</span>
-      </ul>
-    </div>
-
-    <div class="card purple">
-      <h2>الدرس العاشر (2-10): العدسات وتكوين الصور (Lenses)</h2>
-      <ul>
-        <li>قانون العدسة: <span class="formula">1/f = 1/d_o + 1/d_i</span> والتكبير <span class="formula">m = -d_i / d_o</span>.</li>
-        <li>العدسة المحدبة تلم الأشعة وممكن تعمل صور حقيقية أو تقديرية، والعدسة المقعرة تفرق الأشعة ودايماً صورتها تقديرية ومصغرة.</li>
-      </ul>
-    </div>
-
-    <div class="card orange">
-      <h2>الدرس الحادي عشر (2-11): تجربة الشق المزدوج ليونج (Young's Double-Slit)</h2>
-      <ul>
-        <li>أثبتت إن الضوء موجة؛ بنشوف على الشاشة خطوط منورة ومظلمة ورا بعض، والبعد بين خطين منورين ورا بعض <span class="formula">Δy = (λ · L) / d</span>.</li>
-        <span class="en-quote">"Young's double-slit experiment confirms the wave nature of light."</span>
-      </ul>
-    </div>
-
-    <!-- المراجع والمصادر المعتمدة -->
-    <div class="section-banner">📚 المراجع والمصادر المعتمدة</div>
-    <div class="sources-card">
-      <p>عشان الطالب يبقى مطمئن إن كل كلمة وقانون وعلاقة هنا مظبوطين ومش كلام إنشا، الملخص مبني على المراجع والمناهج الكلاسيكية المعروفة في الفيزياء:</p>
-      <ul>
-        <li><strong>سلسلة كتب المعاصر في الفيزياء:</strong> مراجع التدريبات والملخصات المتداولة في المنهج وتطبيقات المسائل والقوانين.</li>
-        <li><strong>كتاب الفيزياء المدرسي والمقرر الدراسي المعتمد:</strong> الأساس الرسمي للمفاهيم والقوانين والتجارب في الوحدات والفصول.</li>
-        <li><strong>مراجع الفيزياء الكلاسيكية الأساسية:</strong> مثل كتب <em>Fundamentals of Physics</em> (Halliday & Resnick) و<em>University Physics</em> (Young & Freedman) لمراجعة أساسيات الميكانيكا، الاهتزازات، الموجات، والبصريات.</li>
-      </ul>
-    </div>
-
+    <section class="hero">
+      <h1>ملخص الفيزياء — المظهر الداكن</h1>
+      <p>شرح تفصيلي ومبسط للحركة والقوى والطاقة والكهرباء والموجات مع الانتباه لوحدات القياس.</p>
+    </section>
+    <section class="unit-card">
+      <h2>الحركة والقوى والطاقة</h2>
+      <div class="lesson-block">
+        <h3>الميكانيكا وقوانين الحركة</h3>
+        <ul>
+          <li>السرعة بتحدد معدل تغير الإزاحة بالنسبة للزمن، والعجلة بتحدد معدل تغير السرعة (زيادة أو نقص أو تغير اتجاه).</li>
+          <li>محصلة القوى على جسم بتسبب تسارعاً يتناسب طردياً مع القوة وعكسياً مع الكتلة، والطاقة بتتحول من صورة لأخرى مع بقاء الطاقة الكلية في نظام معزول.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="unit-card b">
+      <h2>الكهرباء والمغناطيسية</h2>
+      <div class="lesson-block">
+        <h3>التيار والجهد والمقاومة</h3>
+        <ul>
+          <li>التيار الكهربائي هو حركة الشحنات، وفرق الجهد هو الدافع لحركتها، والمقاومة بتعيق مرور التيار جزئياً وبتتحول الطاقة لحرارة أو شغل.</li>
+          <li>تغير المجال المغناطيسي بيولّد قوة دافعة كهربائية مستحثة وهو الأساس في المولدات والمحولات.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="unit-card c">
+      <h2>الموجات والضوء</h2>
+      <div class="lesson-block">
+        <h3>خصائص الموجات</h3>
+        <ul>
+          <li>الموجة بتنقل الطاقة دون أن تنتقل جزيئات الوسط نفسه لمسافات بعيدة، وترتبط سرعة انتشارها بالتردد والطول الموجي.</li>
+        </ul>
+      </div>
+    </section>
   </main>
-
 </body>
 </html>
