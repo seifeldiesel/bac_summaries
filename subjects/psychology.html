@@ -3,199 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ملخص مادة علم النفس - تانية باكالوريا</title>
+  <title>علم النفس — ملخصات تانية باكالوريا</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background-color: #f1f5f9;
-      color: #1e293b;
-      line-height: 1.85;
-      padding-bottom: 45px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.85; padding-bottom: 60px;
+      background-color: #070b14;
+      background-image: radial-gradient(circle at 14% 16%, rgba(168, 85, 247, 0.24), transparent 44%), radial-gradient(circle at 86% 20%, rgba(16, 185, 129, 0.2), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
+      -webkit-user-select: none; user-select: none;
     }
-
-    header {
-      background-color: #1e293b;
-      color: #ffffff;
-      text-align: center;
-      padding: 28px 16px;
-      margin-bottom: 24px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-    }
-
-    header h1 {
-      font-size: 1.65rem;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      font-size: 0.95rem;
-      color: #cbd5e1;
-      margin-bottom: 14px;
-    }
-
-    .back-btn {
-      display: inline-block;
-      background-color: #2563eb;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 8px 18px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: bold;
-    }
-
-    .back-btn:hover {
-      background-color: #1d4ed8;
-    }
-
-    .container {
-      max-width: 880px;
-      margin: 0 auto;
-      padding: 0 14px;
-    }
-
-    .section-banner {
-      background-color: #1e293b;
-      color: #ffffff;
-      padding: 14px 18px;
-      border-radius: 12px;
-      margin: 26px 0 14px;
-      font-size: 1.15rem;
-      font-weight: bold;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    }
-
-    .card {
-      background-color: #ffffff;
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 14px;
-      border-right: 5px solid #2563eb;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-    }
-
-    .card.green {
-      border-right-color: #16a34a;
-    }
-
-    .card.purple {
-      border-right-color: #7c3aed;
-    }
-
-    .card.orange {
-      border-right-color: #ea580c;
-    }
-
-    .card.teal {
-      border-right-color: #0d9488;
-    }
-
-    .card h2 {
-      font-size: 1.12rem;
-      color: #0f172a;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      margin-bottom: 10px;
-      color: #334155;
-      font-size: 0.96rem;
-    }
-
-    .card ul {
-      padding-right: 20px;
-    }
-
-    .card li {
-      margin-bottom: 10px;
-      font-size: 0.96rem;
-      color: #334155;
-    }
-
-    .card li strong {
-      color: #0f172a;
-    }
-
-    .tip-box {
-      background-color: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-top: 10px;
-      font-size: 0.93rem;
-      color: #1e3a8a;
-    }
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
+    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
+    .back-btn { text-decoration: none; background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
+    .hero { background: linear-gradient(145deg, rgba(76, 29, 149, 0.42), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(192, 132, 252, 0.32); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
+    .hero p { color: #cbd5e1; font-size: 0.92rem; }
+    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid #a855f7; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    .unit-card.b { border-right-color: #10b981; }
+    .unit-card.c { border-right-color: #f97316; }
+    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
+    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
+    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
+    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.9rem; }
+    .lesson-block li { margin-bottom: 5px; }
   </style>
 </head>
-<body>
-
-  <header>
-    <h1>🧠 ملخص مادة علم النفس</h1>
-    <p>تانية باكالوريا — المراهقة والتكيف النفسي، الفروق الفردية، الذكاءات المتعددة، والذكاء الرقمي</p>
-    <a href="../index.html" class="back-btn">⬅ العودة للرئيسية</a>
+<body oncontextmenu="return false;">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-sub">علم النفس — تانية باكالوريا</div>
+      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
+    </div>
   </header>
-
   <main class="container">
-
-    <!-- الوحدة الثالثة -->
-    <div class="section-banner">📌 الوحدة الثالثة: النمو الاجتماعي والتكيف النفسي</div>
-
-    <div class="card">
-      <h2>النمو الاجتماعي وتكوين شخصية المراهق</h2>
-      <p>في مرحلة المراهقة، بتبدأ دائرة علاقاتك تكبر وتخرج بره نطاق البيت بس؛ رأي أصحابك ومكانتك في المجتمع بيكون ليهم دور كبير في تفكيرك. في نفس الوقت بتبدأ تكون <strong>هويتك وشخصيتك المستقلة</strong>، يعني تعرف إنت بتحب إيه، قيمك إيه، وعايز تحقق إيه في مستقبلك.</p>
-    </div>
-
-    <div class="card green">
-      <h2>التكيف النفسي والمهارات الحياتية</h2>
-      <ul>
-        <li><strong>استيعاب المشاعر:</strong> يعني تفهم إنت حاسس بإيه (قلق، غضب، حزن، أو توتر) وتتعامل مع المشاعر دي بوعي بدل ما تكتمها أو تاخد قرارات متسرعة وقت العصبية.</li>
-        <li><strong>مواجهة الضغوط:</strong> باستخدام مهارات زي تنظيم الوقت، التفكير الهادئ، وطلب المساعدة من حد موثوق لما تحس إن الحمل زاد عليك.</li>
-        <li><strong>التكيف مع البيئة المحيطة:</strong> القدرة على التأقلم بمرونة مع أي تغيرات في الدراسة أو البيت أو التعامل مع الناس من غير ما تنهار أو تنعزل.</li>
-      </ul>
-      <div class="tip-box">
-        <strong>الخلاصة بالعامية:</strong> التكيف النفسي مش معناه إن مفيش مشاكل، معناه إنك تعرف تتعامل مع المشاكل والضغوط بذكاء وهدوء وتطلع منها أقوى.
+    <section class="hero">
+      <h1>ملخص علم النفس — المظهر الداكن</h1>
+      <p>شرح تفصيلي ومبسط للإدراك، الانتباه، الذاكرة، التعلم، الدوافع، والانفعالات والصحة النفسية.</p>
+    </section>
+    <section class="unit-card">
+      <h2>العمليات المعرفية: الانتباه والإدراك والذاكرة</h2>
+      <div class="lesson-block">
+        <h3>كيف نستقبل المعلومات ونفهمها ونحتفظ بها؟</h3>
+        <ul>
+          <li><strong>الانتباه:</strong> تركيز الشعور والذهن في مثير معين دون غيره، وهو بوابة مهمة للإدراك والتعلم.</li>
+          <li><strong>الإدراك:</strong> إعطاء معنى وتفسير للمثيرات الحسية بناءً على الخبرة السابقة والسياق.</li>
+          <li><strong>الذاكرة:</strong> تشفير المعلومات وتخزينها واسترجاعها، والفهم والربط والتركيز بيقوّوا الاسترجاع أكتر من الحفظ الميكانيكي.</li>
+        </ul>
       </div>
-    </div>
-
-    <!-- الوحدة الرابعة -->
-    <div class="section-banner">💡 الوحدة الرابعة: الفروق الفردية والذكاءات</div>
-
-    <div class="card purple">
-      <h2>مفهوم الفروق الفردية</h2>
-      <p>الفروق الفردية معناها ببساطة إن <strong>مفيش اتنين بشر زي بعض بالظبط</strong>؛ كل واحد فينا عنده قدرات عقلية وصفات نفسية وميول ومواهب مختلفة عن غيره.</p>
-      <ul>
-        <li><strong>أسباب الفروق الفردية:</strong> بترجع لسببين أساسيين: <strong>الوراثة</strong> (الصفات اللي بنورثها من الأهل)، و<strong>البيئة</strong> (التربية، المدرسة، الأصحاب، والخبرات اللي بنمر بيها في حياتنا).</li>
-      </ul>
-    </div>
-
-    <div class="card orange">
-      <h2>الذكاءات المتعددة (Multiple Intelligences)</h2>
-      <p>الذكاء مش نوع واحد بس مربوط بالحفظ أو درجات الامتحانات! فيه أنواع كتير من الذكاء، وكل شخص بيكون مميز في نوع أو أكتر:</p>
-      <ul>
-        <li><strong>الذكاء اللغوي:</strong> شاطر في الكلام، الكتابة، التعبير عن الأفكار، والإقناع.</li>
-        <li><strong>الذكاء المنطقي الرياضي:</strong> شاطر في الحسابات، التفكير المنطقي، وتحليل المشكلات.</li>
-        <li><strong>الذكاء الاجتماعي:</strong> شاطر في فهم مشاعر الناس، التواصل معاهم، وتكوين علاقات ناجحة.</li>
-        <li><strong>إزاي ننميها؟</strong> بالممارسة والتدريب المستمر، القراءة، حل الألغاز، والتعامل مع ناس مختلفة وتجربة مهارات جديدة.</li>
-      </ul>
-    </div>
-
-    <div class="card teal">
-      <h2>الذكاء الرقمي (Digital Intelligence)</h2>
-      <p>في عصر الموبايل والإنترنت، بقى مهم يكون عندك <strong>ذكاء رقمي</strong> عشان تتعامل بوعي وأمان مع العالم الحديث:</p>
-      <ul>
-        <li>حماية بياناتك وخصوصيتك على الإنترنت وعدم مشاركة معلوماتك الحساسة.</li>
-        <li>التفكير النقدي والتمييز بين المعلومات الحقيقية والشائعات على السوشيال ميديا.</li>
-        <li>تنظيم وقتك قدام الشاشات واستخدام التكنولوجيا للتعلم والتطوير بدل تضييع الوقت.</li>
-      </ul>
-    </div>
-
+    </section>
+    <section class="unit-card b">
+      <h2>التعلم والدوافع والانفعالات</h2>
+      <div class="lesson-block">
+        <h3>ما الذي يحرك السلوك ويستمر به؟</h3>
+        <ul>
+          <li><strong>التعلم:</strong> تغير شبه دائم في السلوك أو الخبرة نتيجة الممارسة أو الملاحظة أو الفهم.</li>
+          <li><strong>الدوافع:</strong> قوى داخلية (فطرية أو مكتسبة) بتحرّك السلوك وتوجّهه نحو هدف معين.</li>
+          <li><strong>الانفعالات:</strong> حالات وجدانية مصحوبة بتغيرات فسيولوجية وتعبيرات سلوكية، وضبطها وتنظيمها بيساعد على التفكير السليم.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="unit-card c">
+      <h2>الشخصية والتوافق النفسي</h2>
+      <div class="lesson-block">
+        <h3>التوازن والمرونة</h3>
+        <ul>
+          <li>الشخصية المتوازنة بتجمع بين وضوح الهدف، والمرونة في مواجهة الضغوط، والقدرة على التكيف الإيجابي مع الواقع.</li>
+        </ul>
+      </div>
+    </section>
   </main>
-
 </body>
 </html>
