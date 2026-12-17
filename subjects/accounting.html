@@ -7,72 +7,103 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.85; padding-bottom: 60px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.85;
+      padding-bottom: 60px;
       background-color: #070b14;
-      background-image: radial-gradient(circle at 14% 16%, rgba(249, 115, 22, 0.24), transparent 44%), radial-gradient(circle at 86% 20%, rgba(16, 185, 129, 0.2), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      -webkit-user-select: none; user-select: none;
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(249, 115, 22, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(16, 185, 129, 0.2), transparent 46%),
+        linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
-    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 15, 28, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-    .back-btn { text-decoration: none; background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
-    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
-    .hero { background: linear-gradient(145deg, rgba(124, 45, 18, 0.44), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(251, 146, 60, 0.34); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
-    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
+    .back-btn {
+      text-decoration: none;
+      background: #ea580c;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: bold;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 22px 14px 0; }
+    .hero {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 1.4rem; color: #ffffff; margin-bottom: 6px; }
     .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid #f97316; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    .unit-card.b { border-right-color: #10b981; }
-    .unit-card.c { border-right-color: #3b82f6; }
-    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
-    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
-    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.9rem; }
-    .lesson-block li { margin-bottom: 5px; }
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-right: 4px solid #f97316;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card.g { border-right-color: #10b981; }
+    .card.b { border-right-color: #3b82f6; }
+    .card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
+    .card ul { padding-right: 20px; color: #e2e8f0; font-size: 0.92rem; }
+    .card li { margin-bottom: 6px; }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">المحاسبة — تانية باكالوريا</div>
-      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
+      <div class="brand-sub">المحاسبة — شرح تفصيلي ومبسط</div>
+      <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
+
   <main class="container">
     <section class="hero">
       <h1>ملخص المحاسبة — المظهر الداكن</h1>
-      <p>شرح تفصيلي ومبسط للمعادلة المحاسبية، الأصول والخصوم وحقوق الملكية، الإيرادات والمصروفات، والقوائم المالية.</p>
+      <p>شرح واضح للمعادلة المحاسبية والأصول والخصوم وحقوق الملكية والإيرادات والمصروفات والقوائم المالية.</p>
     </section>
-    <section class="unit-card">
-      <h2>المعادلة المحاسبية وعناصر المركز المالي</h2>
-      <div class="lesson-block">
-        <h3>الأصول = الالتزامات + حقوق الملكية</h3>
-        <ul>
-          <li><strong>الأصول:</strong> الموارد الاقتصادية التي تسيطر عليها المنشأة ويتوقع أن تحقق منفعة مستقبلية (نقدية، مخزون، معدات، مباني).</li>
-          <li><strong>الالتزامات (الخصوم):</strong> ديون أو التزامات على المنشأة تجاه الغير نتيجة أحداث سابقة.</li>
-          <li><strong>حقوق الملكية:</strong> صافي حق أصحاب المنشأة بعد خصم الالتزامات من الأصول.</li>
-        </ul>
-      </div>
+
+    <section class="card">
+      <h2>المعادلة المحاسبية والمركز المالي</h2>
+      <ul>
+        <li>المعادلة المحاسبية الأساسية: <strong>الأصول = الالتزامات + حقوق الملكية</strong>.</li>
+        <li>الأصول هي الموارد التي تسيطر عليها المنشأة ويتوقع أن تحقق منفعة مستقبلية، والالتزامات ديون أو التزامات على المنشأة للغير، وحقوق الملكية هي صافي حق الملاك بعد خصم الالتزامات من الأصول.</li>
+      </ul>
     </section>
-    <section class="unit-card b">
-      <h2>الإيرادات والمصروفات وصافي الربح أو الخسارة</h2>
-      <div class="lesson-block">
-        <h3>كيف يُقاس الأداء المالي؟</h3>
-        <ul>
-          <li><strong>الإيرادات:</strong> التدفقات الداخلة أو الزيادة في الأصول/نقص الالتزامات الناتجة عن النشاط الأساسي، وبتزوّد حقوق الملكية.</li>
-          <li><strong>المصروفات:</strong> التكاليف المستنفدة لتحقيق الإيرادات أو تشغيل النشاط، وبتقلّل حقوق الملكية.</li>
-          <li>لو الإيرادات أكبر من المصروفات يكون في صافي ربح، ولو المصروفات أكبر يكون في صافي خسارة.</li>
-        </ul>
-      </div>
+
+    <section class="card g">
+      <h2>الإيرادات والمصروفات والنتيجة</h2>
+      <ul>
+        <li>الإيرادات تزيد حقوق الملكية نتيجة النشاط، والمصروفات تقلل حقوق الملكية نتيجة تشغيل النشاط.</li>
+        <li>الفرق بين الإيرادات والمصروفات يحدد صافي الربح (إذا زادت الإيرادات) أو صافي الخسارة (إذا زادت المصروفات).</li>
+      </ul>
     </section>
-    <section class="unit-card c">
-      <h2>الدورة المحاسبية والقوائم المالية</h2>
-      <div class="lesson-block">
-        <h3>من المستند للقرار</h3>
-        <ul>
-          <li>تبدأ العملية بتسجيل العمليات المالية المؤيدة بمستندات، ثم الترحيل والتلخيص، وإعداد القوائم المالية (قائمة الدخل وقائمة المركز المالي) لمساعدة الإدارة في اتخاذ القرار.</li>
-        </ul>
-      </div>
+
+    <section class="card b">
+      <h2>القوائم المالية</h2>
+      <ul>
+        <li>تُعد القوائم المالية (مثل قائمة الدخل وقائمة المركز المالي) لتلخيص الأداء والوضع المالي ومساعدة الإدارة في اتخاذ القرار.</li>
+      </ul>
     </section>
   </main>
 </body>
