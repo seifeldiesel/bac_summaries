@@ -7,70 +7,103 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.85; padding-bottom: 60px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.85;
+      padding-bottom: 60px;
       background-color: #070b14;
-      background-image: radial-gradient(circle at 14% 16%, rgba(56, 189, 248, 0.22), transparent 44%), radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      -webkit-user-select: none; user-select: none;
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(56, 189, 248, 0.22), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%),
+        linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
-    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 15, 28, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-    .back-btn { text-decoration: none; background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
-    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
-    .hero { background: linear-gradient(145deg, rgba(12, 74, 110, 0.44), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
-    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
+    .back-btn {
+      text-decoration: none;
+      background: #0284c7;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: bold;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 22px 14px 0; }
+    .hero {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 1.4rem; color: #ffffff; margin-bottom: 6px; }
     .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid #38bdf8; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    .unit-card.b { border-right-color: #f97316; }
-    .unit-card.c { border-right-color: #10b981; }
-    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
-    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
-    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.9rem; }
-    .lesson-block li { margin-bottom: 5px; }
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-right: 4px solid #38bdf8;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card.o { border-right-color: #f97316; }
+    .card.g { border-right-color: #10b981; }
+    .card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
+    .card ul { padding-right: 20px; color: #e2e8f0; font-size: 0.92rem; }
+    .card li { margin-bottom: 6px; }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">الفيزياء — تانية باكالوريا</div>
-      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
+      <div class="brand-sub">الفيزياء — شرح تفصيلي ومبسط</div>
+      <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
+
   <main class="container">
     <section class="hero">
       <h1>ملخص الفيزياء — المظهر الداكن</h1>
-      <p>شرح تفصيلي ومبسط للحركة والقوى والطاقة والكهرباء والموجات مع الانتباه لوحدات القياس.</p>
+      <p>شرح واضح للحركة والقوى والطاقة والكهرباء والموجات مع مراعاة وحدات القياس.</p>
     </section>
-    <section class="unit-card">
+
+    <section class="card">
       <h2>الحركة والقوى والطاقة</h2>
-      <div class="lesson-block">
-        <h3>الميكانيكا وقوانين الحركة</h3>
-        <ul>
-          <li>السرعة بتحدد معدل تغير الإزاحة بالنسبة للزمن، والعجلة بتحدد معدل تغير السرعة (زيادة أو نقص أو تغير اتجاه).</li>
-          <li>محصلة القوى على جسم بتسبب تسارعاً يتناسب طردياً مع القوة وعكسياً مع الكتلة، والطاقة بتتحول من صورة لأخرى مع بقاء الطاقة الكلية في نظام معزول.</li>
-        </ul>
-      </div>
+      <ul>
+        <li>السرعة هي معدل تغير الإزاحة بالنسبة للزمن، والعجلة هي معدل تغير السرعة.</li>
+        <li>محصلة القوى المؤثرة على جسم تُكسبه تسارعاً يتناسب طردياً مع القوة وعكسياً مع الكتلة، مع تحول الطاقة وحفظها في النظام المعزول.</li>
+      </ul>
     </section>
-    <section class="unit-card b">
+
+    <section class="card o">
       <h2>الكهرباء والمغناطيسية</h2>
-      <div class="lesson-block">
-        <h3>التيار والجهد والمقاومة</h3>
-        <ul>
-          <li>التيار الكهربائي هو حركة الشحنات، وفرق الجهد هو الدافع لحركتها، والمقاومة بتعيق مرور التيار جزئياً وبتتحول الطاقة لحرارة أو شغل.</li>
-          <li>تغير المجال المغناطيسي بيولّد قوة دافعة كهربائية مستحثة وهو الأساس في المولدات والمحولات.</li>
-        </ul>
-      </div>
+      <ul>
+        <li>التيار الكهربائي حركة للشحنات، وفرق الجهد هو الدافع لحركتها، والمقاومة تعيق مرور التيار وتبدد جزءاً من الطاقة.</li>
+        <li>تغيّر المجال المغناطيسي يولّد قوة دافعة كهربائية مستحثة كما في المولدات والمحولات.</li>
+      </ul>
     </section>
-    <section class="unit-card c">
-      <h2>الموجات والضوء</h2>
-      <div class="lesson-block">
-        <h3>خصائص الموجات</h3>
-        <ul>
-          <li>الموجة بتنقل الطاقة دون أن تنتقل جزيئات الوسط نفسه لمسافات بعيدة، وترتبط سرعة انتشارها بالتردد والطول الموجي.</li>
-        </ul>
-      </div>
+
+    <section class="card g">
+      <h2>الموجات</h2>
+      <ul>
+        <li>الموجة تنقل الطاقة دون انتقال دائم لجزيئات الوسط، وترتبط سرعة انتشارها بالتردد والطول الموجي.</li>
+      </ul>
     </section>
   </main>
 </body>
