@@ -7,391 +7,72 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      color: #f8fafc;
-      min-height: 100vh;
-      line-height: 1.85;
-      padding-bottom: 65px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.85; padding-bottom: 60px;
       background-color: #070b14;
-      background-image:
-        radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.26), transparent 44%),
-        radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%),
-        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 52%),
-        linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      -webkit-user-select: none;
-      user-select: none;
+      background-image: radial-gradient(circle at 14% 16%, rgba(249, 115, 22, 0.24), transparent 44%), radial-gradient(circle at 86% 20%, rgba(37, 99, 235, 0.22), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
+      -webkit-user-select: none; user-select: none;
     }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(10, 15, 28, 0.95);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-      padding: 12px 16px;
-    }
-
-    .topbar-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
+    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-
-    .back-btn {
-      text-decoration: none;
-      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff;
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: bold;
-    }
-
+    .back-btn { text-decoration: none; background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
     .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
-
-    .hero {
-      background: linear-gradient(145deg, rgba(30, 58, 138, 0.42), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(96, 165, 250, 0.32);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 { font-size: 1.45rem; color: #ffffff; margin-bottom: 6px; }
-    .hero p { color: #cbd5e1; font-size: 0.93rem; }
-
-    .quick-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .pill-link {
-      text-decoration: none;
-      background: rgba(30, 41, 59, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      color: #e2e8f0;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: bold;
-    }
-
-    .pill-link:hover { border-color: #fb923c; color: #fed7aa; }
-
-    .unit-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98));
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-right: 4px solid #f97316;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
-    .unit-card.m2 { border-right-color: #3b82f6; }
-    .unit-card.m3 { border-right-color: #10b981; }
-    .unit-card.m4 { border-right-color: #a855f7; }
-
-    .unit-card h2 { font-size: 1.18rem; color: #fdba74; margin-bottom: 12px; }
-
-    .lesson-block {
-      background: rgba(9, 13, 22, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 8px; }
-    .lesson-block p { color: #e2e8f0; font-size: 0.92rem; margin-bottom: 8px; }
-    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.91rem; }
-    .lesson-block li { margin-bottom: 6px; }
-
-    .example-box {
-      background: rgba(30, 58, 138, 0.22);
-      border: 1px solid rgba(96, 165, 250, 0.28);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-top: 8px;
-      font-size: 0.88rem;
-      color: #dbeafe;
-    }
-
-    .quiz-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.99));
-      border: 1px solid rgba(251, 146, 60, 0.38);
-      border-radius: 18px;
-      padding: 20px;
-      margin-top: 22px;
-    }
-
-    .quiz-card h2 { font-size: 1.2rem; color: #ffffff; margin-bottom: 6px; }
-    .quiz-sub { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 16px; }
-
-    .q-item {
-      background: rgba(9, 13, 22, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .q-title { font-weight: bold; color: #f8fafc; margin-bottom: 10px; font-size: 0.96rem; }
-
-    .q-option {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(30, 41, 59, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 10px;
-      padding: 9px 12px;
-      margin-bottom: 7px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      color: #e2e8f0;
-    }
-
-    .q-option input { accent-color: #f97316; }
-
-    .q-explain {
-      display: none;
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.87rem;
-      background: rgba(15, 23, 42, 0.96);
-      border-right: 3px solid #fb923c;
-      color: #cbd5e1;
-    }
-
-    .q-explain.show { display: block; }
-
-    .quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-
-    .submit-quiz-btn {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-      color: #ffffff;
-      border: none;
-      padding: 11px 22px;
-      border-radius: 11px;
-      font-weight: bold;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-
-    .submit-quiz-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .reset-quiz-btn {
-      background: rgba(51, 65, 85, 0.92);
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 11px 18px;
-      border-radius: 11px;
-      font-weight: bold;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .result-box {
-      display: none;
-      margin-top: 16px;
-      padding: 15px;
-      border-radius: 14px;
-      background: rgba(37, 99, 235, 0.16);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      color: #f8fafc;
-    }
-
-    .result-box.show { display: block; }
+    .hero { background: linear-gradient(145deg, rgba(124, 45, 18, 0.42), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(251, 146, 60, 0.34); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
+    .hero p { color: #cbd5e1; font-size: 0.92rem; }
+    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid #f97316; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    .unit-card.b { border-right-color: #3b82f6; }
+    .unit-card.c { border-right-color: #10b981; }
+    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
+    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
+    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
+    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.9rem; }
+    .lesson-block li { margin-bottom: 5px; }
   </style>
 </head>
 <body oncontextmenu="return false;">
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">التاريخ — شرح تفصيلي بلغة بسيطة</div>
+      <div class="brand-sub">التاريخ — تانية باكالوريا</div>
       <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
     </div>
   </header>
-
   <main class="container">
     <section class="hero">
       <h1>ملخص التاريخ — المظهر الداكن</h1>
-      <p>شرح واضح ومفصل لكل نقطة من غير تعقيد ولا حشو، عشان تفهم القصة كاملة وتعرف تحل أي سؤال.</p>
+      <p>شرح تفصيلي ومبسط للأسباب والنتائج وحركات التحرر والتحولات السياسية والمقارنة.</p>
     </section>
-
-    <nav class="quick-nav">
-      <a href="#causeEffect" class="pill-link">الأسباب والنتائج</a>
-      <a href="#liberationMovements" class="pill-link">حركات التحرر والوعي الوطني</a>
-      <a href="#politicalShifts" class="pill-link">التحولات السياسية والاتفاقيات</a>
-      <a href="#examSkills" class="pill-link">طريقة الحل والمقارنة</a>
-      <a href="#historyQuizSection" class="pill-link">اختبار التاريخ</a>
-    </nav>
-
-    <!-- 1. الأسباب والنتائج -->
-    <section class="unit-card" id="causeEffect">
-      <h2>1. إزاي تفهم أي حدث تاريخي؟ (أسباب ← حدث ← نتائج)</h2>
-
+    <section class="unit-card">
+      <h2>الأسباب والنتائج وفهم السياق</h2>
       <div class="lesson-block">
-        <h3>الحدث التاريخي مش بيحصل من فراغ</h3>
-        <p>أي حدث كبير في التاريخ بيكون وراه سلسلة أسباب متراكمة: اقتصادية (فلوس وموارد وضرائب وتجارة)، واجتماعية (أوضاع الناس والطبقات والتعليم)، وسياسية (حكم وسلطة ونفوذ خارجي).</p>
+        <h3>الربط بين الظروف والأحداث والتحولات</h3>
+        <p>أي حدث تاريخي ليه أسباب عميقة (اقتصادية، اجتماعية، وسياسية) وسبب مباشر، وبعده بتظهر نتائج تغيّر الأوضاع أو تفتح مرحلة جديدة.</p>
         <ul>
-          <li><strong>السبب المباشر:</strong> الشرارة أو الموقف الأخير اللي عجّل بانفجار الحدث في وقت معين.</li>
-          <li><strong>الأسباب العميقة:</strong> المشاكل المتراكمة من فترة طويلة واللي لو فضلت زي ما هي بتخلي التغيير حتمي.</li>
-          <li><strong>النتائج:</strong> اللي بيتغير فعلاً بعد الحدث سواء في الحكم أو المجتمع أو علاقة الدولة بالقوى الخارجية.</li>
-        </ul>
-        <div class="example-box">خلاصة: لما تقرأ أي درس، اسأل نفسك: إيه اللي كان مضايق الناس أو مغيّر الموازين قبلها؟ وإيه اللي اتغير بعدها؟</div>
-      </div>
-    </section>
-
-    <!-- 2. حركات التحرر والوعي الوطني -->
-    <section class="unit-card m2" id="liberationMovements">
-      <h2>2. حركات التحرر الوطني وبناء الوعي</h2>
-
-      <div class="lesson-block">
-        <h3>تطور أدوات النضال والوعي الوطني</h3>
-        <p>حركات التحرر في العصر الحديث ما كانتش بتعتمد على شكل واحد بس؛ كانت بتتطور حسب الظروف الداخلية والخارجية، وبتجمع بين الوعي الفكري والعمل السياسي والضغط الشعبي.</p>
-        <ul>
-          <li><strong>الوعي الوطني:</strong> إدراك الناس لقضيتهم ومصلحتهم المشتركة وتجاوز الخلافات الفرعية وقت الأزمات.</li>
-          <li><strong>تنوع الأساليب:</strong> من المطالب السياسية والصحافة والعمل المنظم، إلى المواجهة المباشرة والضغط المستمر لإنهاء التبعية أو التدخل الخارجي.</li>
-          <li><strong>أثر التحولات الدولية:</strong> الحروب والأزمات العالمية وتغير موازين القوى بين الدول الكبرى كانت بتفتح فرص أو تفرض قيود جديدة على حركات التحرر.</li>
+          <li>فرّق دايماً بين السبب اللي أدى للحدث وبين النتيجة اللي حصلت بعده.</li>
+          <li>المقارنة بين مرحلتين بتعتمد على تحديد إيه اللي استمر وإيه اللي اتغير بوضوح.</li>
         </ul>
       </div>
     </section>
-
-    <!-- 3. التحولات السياسية والاتفاقيات -->
-    <section class="unit-card m3" id="politicalShifts">
-      <h2>3. التحولات السياسية والاتفاقيات وموازين القوى</h2>
-
+    <section class="unit-card b">
+      <h2>حركات التحرر والوعي الوطني</h2>
       <div class="lesson-block">
-        <h3>الفرق بين الظاهر والفعلي في المعاهدات والقرارات</h3>
-        <p>في التاريخ السياسي، مش كل اتفاق أو إعلان شكلي بيحل المشكلة من جذورها؛ أحياناً بتكون في بنود أو شروط أو واقع عملي بيخلي السيادة أو الاستقلال منقوصاً في البداية قبل ما يتطور.</p>
+        <h3>تطور النضال وتأثير موازين القوى</h3>
         <ul>
-          <li><strong>الاستقلال الشكلي vs الاستقلال الكامل:</strong> لازم تفرق بين اعتراف أو إعلان محدود وبين السيطرة الفعلية على القرار والأرض والموارد والجيش والعلاقات الخارجية.</li>
-          <li><strong>تغير موازين القوى:</strong> صعود قوى جديدة وتراجع قوى قديمة بيغيّر خريطة التحالفات والنفوذ في المنطقة والعالم.</li>
+          <li>الوعي الوطني والعمل المنظم وتنوع أساليب المطالبة والنضال عوامل أساسية في مسار حركات التحرر.</li>
+          <li>تغير موازين القوى الدولية والأزمات العالمية بيأثر في الفرص والضغوط المحيطة بكل قضية.</li>
         </ul>
       </div>
     </section>
-
-    <!-- 4. طريقة الحل والمقارنة -->
-    <section class="unit-card m4" id="examSkills">
-      <h2>4. إزاي تقارن وتربط بين المراحل من غير ما تتلخبط؟</h2>
-
+    <section class="unit-card c">
+      <h2>الاتفاقيات والسيادة الفعلية</h2>
       <div class="lesson-block">
-        <h3>خطوات سريعة وقت المراجعة والحل</h3>
+        <h3>الفرق بين الشكل الظاهري والواقع الفعلي</h3>
         <ul>
-          <li><strong>ما تحفظش تواريخ صماء بس:</strong> اربط كل مرحلة بالفكرة المحورية والتحول اللي حصل فيها.</li>
-          <li><strong>قارن بين مرحلتين:</strong> حدد إيه اللي استمر وإيه اللي اتغير بين فترتين (مثلاً قبل وبعد أزمة أو اتفاق معين).</li>
-          <li><strong>اقرأ السؤال للآخر:</strong> ركز هل المطلوب «سبب» ولا «نتيجة» ولا «وجه تشابه» ولا «اختلاف».</li>
+          <li>الاستقلال والسيادة الكاملة بتتقاس بالتحكم الفعلي في القرار والأرض والموارد والعلاقات الخارجية مش بالشكل أو النصوص المحدودة بس.</li>
         </ul>
       </div>
-    </section>
-
-    <!-- الكويز -->
-    <section class="quiz-card" id="historyQuizSection">
-      <h2>اختبار تقييم مادة التاريخ</h2>
-      <p class="quiz-sub">اختار إجابتك في كل سؤال وبعدين دوس «تسليم الإجابات» عشان تشوف نتيجتك والشرح تحت كل سؤال.</p>
-
-      <form id="historyQuizForm" onsubmit="gradeHistoryQuiz(event)">
-        <div class="q-item">
-          <div class="q-title">1. أفضل طريقة لفهم أي حدث تاريخي والربط بين أحداثه هي:</div>
-          <label class="q-option"><input type="radio" name="hq1" value="a" /> أ) ربط الأسباب والظروف المحيطة بالنتائج والتحولات التي أعقبته.</label>
-          <label class="q-option"><input type="radio" name="hq1" value="b" /> ب) حفظ الأسماء والتواريخ فقط دون معرفة السياق.</label>
-          <label class="q-option"><input type="radio" name="hq1" value="c" /> ج) فصل الأحداث السياسية عن الجوانب الاقتصادية والاجتماعية.</label>
-          <div class="q-explain" id="hexp1">الصواب (أ) لأن فهم السبب والنتيجة والسياق هو اللي بيخليك تفهم ليه الحدث حصل وإيه اللي اتغير بعده.</div>
-        </div>
-
-        <div class="q-item">
-          <div class="q-title">2. لما نقارن بين قرار أو اتفاق شكلي وبين الاستقلال الفعلي الكامل، بنركز على:</div>
-          <label class="q-option"><input type="radio" name="hq2" value="a" /> أ) السيطرة الحقيقية على القرار والسيادة والموارد لا مجرد الشكل الظاهري.</label>
-          <label class="q-option"><input type="radio" name="hq2" value="b" /> ب) طول نص الاتفاق فقط.</label>
-          <label class="q-option"><input type="radio" name="hq2" value="c" /> ج) تجاهل أثره على الواقع العملي.</label>
-          <div class="q-explain" id="hexp2">الصواب (أ) لأن التقييم التاريخي الدقيق بيقيس الأثر الفعلي في أرض الواقع والسيادة الحقيقية.</div>
-        </div>
-
-        <div class="q-item">
-          <div class="q-title">3. إيه الدور الأساسي لتغير موازين القوى الدولية في حركات التحرر؟</div>
-          <label class="q-option"><input type="radio" name="hq3" value="a" /> أ) بتأثر في مسار الأحداث والضغوط والفرص المتاحة أمام حركات التحرر.</label>
-          <label class="q-option"><input type="radio" name="hq3" value="b" /> ب) مالهاش أي علاقة بأي تطور محلي أو إقليمي.</label>
-          <label class="q-option"><input type="radio" name="hq3" value="c" /> ج) بتمنع أي وعي وطني من الظهور.</label>
-          <div class="q-explain" id="hexp3">الصواب (أ) لأن تغير القوى الدولية بيغيّر ظروف الصراع والضغط وبيفتح أو يغلق مسارات سياسية.</div>
-        </div>
-
-        <div class="q-item">
-          <div class="q-title">4. وقت حل سؤال مقارنة بين مرحلتين تاريخيتين، أول خطوة صح هي:</div>
-          <label class="q-option"><input type="radio" name="hq4" value="a" /> أ) تحديد نقاط التشابه والاختلاف بدقة حسب المطلوب في السؤال.</label>
-          <label class="q-option"><input type="radio" name="hq4" value="b" /> ب) اختيار أول إجابة تلمحها من غير قراءة السؤال.</label>
-          <label class="q-option"><input type="radio" name="hq4" value="c" /> ج) خلط نتائج المرحلة الأولى بالثانية.</label>
-          <div class="q-explain" id="hexp4">الصواب (أ) لأن المقارنة المنظمة بتعتمد على تحديد عناصر التشابه والاختلاف بوضوح.</div>
-        </div>
-
-        <div class="quiz-actions">
-          <button type="submit" class="submit-quiz-btn" id="submitHiBtn">تسليم الإجابات</button>
-          <button type="button" class="reset-quiz-btn" onclick="resetHistoryQuiz()">إعادة الاختبار</button>
-        </div>
-      </form>
-
-      <div class="result-box" id="hiQuizResultBox"></div>
     </section>
   </main>
-
-  <script>
-    var hiAnswerKey = { hq1: 'a', hq2: 'a', hq3: 'a', hq4: 'a' };
-
-    function gradeHistoryQuiz(e) {
-      e.preventDefault();
-      var form = document.getElementById('historyQuizForm');
-      var total = 4;
-      var score = 0;
-      var unanswered = 0;
-
-      for (var i = 1; i <= total; i++) {
-        var key = 'hq' + i;
-        var selected = form.querySelector('input[name="' + key + '"]:checked');
-        var exp = document.getElementById('hexp' + i);
-        if (exp) exp.className = 'q-explain show';
-
-        if (!selected) {
-          unanswered++;
-        } else if (selected.value === hiAnswerKey[key]) {
-          score++;
-        }
-      }
-
-      var pct = Math.round((score / total) * 100);
-      var box = document.getElementById('hiQuizResultBox');
-      box.className = 'result-box show';
-      box.innerHTML =
-        '<div style="font-size:1.08rem; font-weight:bold; color:#86efac;">نتيجتك: ' + score + ' من ' + total + ' (' + pct + '%)</div>' +
-        '<div style="margin-top:6px; font-size:0.9rem; color:#e2e8f0;">' +
-        (unanswered > 0 ? 'تنبيه: في ' + unanswered + ' سؤال/أسئلة ما اخترتلهمش إجابة. ' : '') +
-        'راجع الشرح تحت كل سؤال، ولو عايز تجرب تاني دوس «إعادة الاختبار».' +
-        '</div>';
-
-      document.getElementById('submitHiBtn').disabled = true;
-    }
-
-    function resetHistoryQuiz() {
-      var form = document.getElementById('historyQuizForm');
-      form.reset();
-      document.getElementById('submitHiBtn').disabled = false;
-      var box = document.getElementById('hiQuizResultBox');
-      box.className = 'result-box';
-      box.innerHTML = '';
-
-      for (var i = 1; i <= 4; i++) {
-        var exp = document.getElementById('hexp' + i);
-        if (exp) exp.className = 'q-explain';
-      }
-    }
-  </script>
 </body>
 </html>
