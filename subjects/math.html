@@ -7,71 +7,104 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.85; padding-bottom: 60px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.85;
+      padding-bottom: 60px;
       background-color: #070b14;
-      background-image: radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.25), transparent 44%), radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.2), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      -webkit-user-select: none; user-select: none;
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.25), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.2), transparent 46%),
+        linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
-    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 15, 28, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-    .back-btn { text-decoration: none; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
-    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
-    .hero { background: linear-gradient(145deg, rgba(30, 58, 138, 0.42), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(96, 165, 250, 0.32); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
-    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
+    .back-btn {
+      text-decoration: none;
+      background: #2563eb;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: bold;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 22px 14px 0; }
+    .hero {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 1.4rem; color: #ffffff; margin-bottom: 6px; }
     .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid #3b82f6; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    .unit-card.b { border-right-color: #a855f7; }
-    .unit-card.c { border-right-color: #10b981; }
-    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
-    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
-    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.9rem; }
-    .lesson-block li { margin-bottom: 5px; }
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-right: 4px solid #3b82f6;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card.p { border-right-color: #a855f7; }
+    .card.g { border-right-color: #10b981; }
+    .card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
+    .card ul { padding-right: 20px; color: #e2e8f0; font-size: 0.92rem; }
+    .card li { margin-bottom: 6px; }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">الرياضيات — تانية باكالوريا</div>
-      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
+      <div class="brand-sub">الرياضيات — شرح تفصيلي ومبسط</div>
+      <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
+
   <main class="container">
     <section class="hero">
       <h1>ملخص الرياضيات — المظهر الداكن</h1>
-      <p>شرح تفصيلي ومبسط للدوال، النهايات، الاشتقاق، التكامل، والاحتمالات خطوة بخطوة.</p>
+      <p>شرح تفصيلي ومبسط للدوال والنهايات والاشتقاق والتكامل والاحتمالات.</p>
     </section>
-    <section class="unit-card">
+
+    <section class="card">
       <h2>الدوال والنهايات والاتصال</h2>
-      <div class="lesson-block">
-        <h3>فهم سلوك الدالة عند النقاط واللانهاية</h3>
-        <ul>
-          <li>المجال (النطاق) هو كل القيم المسموح تعويضها في الدالة، والمدى هو مجموعة القيم الناتجة فعلياً.</li>
-          <li>النهاية بتوضح سلوك الدالة لما المتغير يقترب من قيمة معينة أو يروح للمالانهاية، وبتفيد في تحليل عدم التعيين والاتصال.</li>
-        </ul>
-      </div>
+      <ul>
+        <li>المجال هو قيم المتغير المسموح تعويضها في الدالة، والمدى هو مجموعة القيم الناتجة فعلياً.</li>
+        <li>النهاية توضح سلوك الدالة عند الاقتراب من قيمة معينة أو عند اللانهاية، وتساعد في دراسة الاتصال وحالات عدم التعيين.</li>
+      </ul>
     </section>
-    <section class="unit-card b">
-      <h2>التفاضل والاشتقاق والتطبيقات</h2>
-      <div class="lesson-block">
-        <h3>معدل التغير والتزايد والتناقص</h3>
-        <ul>
-          <li>المشتقة الأولى بتعبّر عن معدل التغير اللحظي وميل المماس للمنحنى، وإشارتها بتحدد فترات التزايد والتناقص والقيم العظمى والصغرى.</li>
-          <li>المشتقة الثانية بتوضح التقعر لأعلى أو لأسفل ونقاط الانقلاب.</li>
-        </ul>
-      </div>
+
+    <section class="card p">
+      <h2>التفاضل والاشتقاق</h2>
+      <ul>
+        <li>المشتقة الأولى تعبّر عن معدل التغير اللحظي وميل المماس للمنحنى، وتُستخدم في تحديد التزايد والتناقص والقيم العظمى والصغرى.</li>
+        <li>المشتقة الثانية توضح التقعر ونقاط الانقلاب.</li>
+      </ul>
     </section>
-    <section class="unit-card c">
-      <h2>التكامل والإحصاء والاحتمالات</h2>
-      <div class="lesson-block">
-        <h3>المساحات والاحتمال</h3>
-        <ul>
-          <li>التكامل هو العملية العكسية للتفاضل وبيُستخدم في حساب المساحات وتراكم الكميات.</li>
-          <li>في الاحتمالات، احتمال أي حدث بيكون بين 0 و1، وبيساوي عدد الحالات المواتية على إجمالي الحالات المتساوية الفرصة.</li>
-        </ul>
-      </div>
+
+    <section class="card g">
+      <h2>التكامل والاحتمالات</h2>
+      <ul>
+        <li>التكامل عملية عكسية للتفاضل ويُستخدم في حساب المساحات وتراكم الكميات.</li>
+        <li>احتمال أي حدث يقع بين 0 و1، ويساوي عدد الحالات المواتية على إجمالي الحالات المتساوية الفرصة.</li>
+      </ul>
     </section>
   </main>
 </body>
