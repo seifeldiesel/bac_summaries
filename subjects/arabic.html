@@ -10,114 +10,455 @@
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       color: #f8fafc;
       min-height: 100vh;
-      line-height: 1.75;
-      padding-bottom: 50px;
+      line-height: 1.85;
+      padding-bottom: 65px;
       background-color: #070b14;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.25), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.2), transparent 45%),
+        radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.26), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 52%),
         linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
       -webkit-user-select: none;
       user-select: none;
     }
+
     .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(10, 15, 28, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 15, 28, 0.95);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       padding: 12px 16px;
     }
+
     .topbar-inner {
-      max-width: 960px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
+
+    .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
+
     .back-btn {
       text-decoration: none;
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      color: #ffffff; padding: 7px 14px; border-radius: 10px;
-      font-size: 0.86rem; font-weight: bold;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: bold;
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 22px 14px 0; }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
+
     .hero {
-      background: linear-gradient(145deg, rgba(30, 58, 138, 0.4), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(96, 165, 250, 0.3);
-      border-radius: 18px; padding: 20px; margin-bottom: 18px;
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.42), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
     }
-    .hero h1 { font-size: 1.4rem; color: #ffffff; margin-bottom: 6px; }
-    .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
+
+    .hero h1 { font-size: 1.45rem; color: #ffffff; margin-bottom: 6px; }
+    .hero p { color: #cbd5e1; font-size: 0.93rem; }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill-link {
+      text-decoration: none;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+
+    .pill-link:hover { border-color: #fb923c; color: #fed7aa; }
+
+    .unit-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98));
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-right: 4px solid #3b82f6;
-      border-radius: 16px; padding: 18px; margin-bottom: 16px;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
     }
-    .card h2 { font-size: 1.12rem; color: #fdba74; margin-bottom: 10px; }
-    .card ul { padding-right: 20px; color: #e2e8f0; }
-    .card li { margin-bottom: 8px; }
-    .quiz-box {
-      background: rgba(9, 13, 22, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 14px; padding: 14px; margin-top: 10px;
+
+    .unit-card.u2 { border-right-color: #10b981; }
+    .unit-card.u3 { border-right-color: #a855f7; }
+    .unit-card.grammar { border-right-color: #f59e0b; }
+    .unit-card.lit { border-right-color: #f97316; }
+
+    .unit-card h2 { font-size: 1.18rem; color: #fdba74; margin-bottom: 12px; }
+
+    .lesson-block {
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
-    .opt-btn {
-      display: block; width: 100%; text-align: right;
-      background: rgba(30, 41, 59, 0.9); color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      padding: 9px 12px; border-radius: 10px; margin-top: 8px;
-      font-size: 0.9rem; cursor: pointer;
+
+    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 8px; }
+    .lesson-block p { color: #e2e8f0; font-size: 0.92rem; margin-bottom: 8px; }
+    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.91rem; }
+    .lesson-block li { margin-bottom: 6px; }
+
+    .example-box {
+      background: rgba(30, 58, 138, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #dbeafe;
     }
-    .opt-btn:hover { border-color: #60a5fa; }
-    .feedback { margin-top: 10px; font-weight: bold; min-height: 22px; }
+
+    /* الكويز المنضبط */
+    .quiz-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.99));
+      border: 1px solid rgba(251, 146, 60, 0.38);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+
+    .quiz-card h2 { font-size: 1.2rem; color: #ffffff; margin-bottom: 6px; }
+    .quiz-sub { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 16px; }
+
+    .q-item {
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .q-title { font-weight: bold; color: #f8fafc; margin-bottom: 10px; font-size: 0.96rem; }
+
+    .q-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .q-option input { accent-color: #3b82f6; }
+
+    .q-explain {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      background: rgba(15, 23, 42, 0.96);
+      border-right: 3px solid #38bdf8;
+      color: #cbd5e1;
+    }
+
+    .q-explain.show { display: block; }
+
+    .quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+    .submit-quiz-btn {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 11px;
+      font-weight: bold;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .submit-quiz-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .reset-quiz-btn {
+      background: rgba(51, 65, 85, 0.92);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 15px;
+      border-radius: 14px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #f8fafc;
+    }
+
+    .result-box.show { display: block; }
   </style>
 </head>
 <body oncontextmenu="return false;">
   <header class="topbar">
     <div class="topbar-inner">
-      <strong>مادة اللغة العربية</strong>
-      <a href="../index.html" class="back-btn">العودة للمنصة</a>
+      <div class="brand-sub">اللغة العربية — شرح تفصيلي كامل</div>
+      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>ملخص اللغة العربية — تانية باكالوريا</h1>
-      <p>نحو، بلاغة، وقراءة تحليلية بتركيز مباشر على القاعدة والتطبيق.</p>
+      <h1>موسوعة ملخصات اللغة العربية — تانية باكالوريا</h1>
+      <p>شرح مفصل لكل تفصيلة في الوحدات الثلاث، دروس النحو، وروائع الأدب والبلاغة، متبوعاً باختبار تقييمي يُصحح بعد التسليم فقط.</p>
     </section>
 
-    <section class="card">
-      <h2>النحو والهمزات والظواهر الإعرابية</h2>
-      <ul>
-        <li><strong>الهمزة المتوسطة:</strong> تُرسم حسب حركة الهمزة وحركة الحرف الذي قبلها، والأقوى يغلب (الكسرة، الضمة، الفتحة، السكون).</li>
-        <li><strong>الأسماء الخمسة (أبو، أخو، حمو، فو، ذو):</strong> تُرفع بالواو، وتُنصب بالألف، وتُجر بالياء بشروطها (مضافة لغير ياء المتكلم، مفردة، مكبرة).</li>
-        <li><strong>إنّ وأخواتها:</strong> تنصب الاسم وترفع الخبر، وقد يأتي الخبر جملة فعلية فعلها مضارع أو اسماً صريحاً.</li>
-      </ul>
-    </section>
+    <nav class="quick-nav">
+      <a href="#unit1" class="pill-link">الوحدة الأولى</a>
+      <a href="#unit2" class="pill-link">الوحدة الثانية</a>
+      <a href="#unit3" class="pill-link">الوحدة الثالثة</a>
+      <a href="#grammarSection" class="pill-link">دروس النحو</a>
+      <a href="#literatureSection" class="pill-link">روائع الأدب والبلاغة</a>
+      <a href="#arabicQuizSection" class="pill-link">الاختبار التقييمي</a>
+    </nav>
 
-    <section class="card">
-      <h2>البلاغة والربط الفكري</h2>
-      <ul>
-        <li><strong>الأسلوب الإنشائي والخبري:</strong> الاستفهام قد يخرج عن معناه الحقيقي ليفيد النفي أو التقرير أو التعجب بحسب السياق.</li>
-        <li><strong>الصورة البيانية:</strong> التشبيه يوضح المعنى ويقربه، والاستعارة تكثف الدلالة وتمنح المعنى حيوية.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2>تدريب سريع</h2>
-      <div class="quiz-box">
-        <p><strong>اختر الصواب:</strong> أيّ الكلمات التالية رُسمت همزتها المتوسطة بشكل صحيح بعد ضم ما قبلها؟</p>
-        <button type="button" class="opt-btn" onclick="checkAr(false, this)">أ) سؤالك</button>
-        <button type="button" class="opt-btn" onclick="checkAr(true, this)">ب) رؤيته (إذا كانت مضمومة وما قبلها مضموم في رسمها الشائع)</button>
-        <button type="button" class="opt-btn" onclick="checkAr(false, this)">ج) مسؤل</button>
-        <div class="feedback" id="arFeedback"></div>
+    <!-- الوحدة الأولى -->
+    <section class="unit-card" id="unit1">
+      <h2>الوحدة الأولى: الذوق والتهذيب وبناء الشخصية</h2>
+      <div class="lesson-block">
+        <h3>1. طبيعة الذوق وأثره التربوي والاجتماعي</h3>
+        <p>الذوق ليس مجرد تذوق شكلي للأشياء، بل ملكة نفسية وفكرية تهذّب السلوك، وتقوّم الانفعالات، وتربط الجمال الحسي بالقيمة الأخلاقية والعملية في حياة الإنسان.</p>
+        <ul>
+          <li><strong>النتائج الشاملة للذوق:</strong> يرقّق الحس، ويضبط الانفعال، ويمنع الفجاجة في القول والفعل، ويوجّه الطاقة نحو البناء لا الهدم.</li>
+          <li><strong>الفرق بين الإنسان المهذّب الذوق والمنحطّ الحس:</strong> صاحب الذوق يراعي أثر كلمته وسلوكه على غيره ويتوازن في حكمه، بينما يغلب على فاقد الحس الاندفاع أو الأنانية أو غياب الميزان.</li>
+          <li><strong>إزالة الفوارق الظاهرية بالذوق والعمل:</strong> القيمة الحقيقية للإنسان تُقاس بعقله وأخلاقه وإنتاجه، لا بالمظاهر الشكلية أو التفاخر الفارغ.</li>
+        </ul>
+        <div class="example-box">مثال تطبيقي: النقد البنّاء والاعتراض بأدب وحجة يُظهر ذوقاً رفيعاً يحفظ العلاقة ويصلح الفكرة، بعكس السخرية أو التجريح.</div>
       </div>
+
+      <div class="lesson-block">
+        <h3>2. تكامل العقل والذوق في العمران والتقدم</h3>
+        <p>العقل وحده قد يبتكر الوسائل التقنية أو التنظيمية، لكن الذوق والقيم هي التي تمنح هذه الوسائل إنسانيتها وجمالها وتوازنها داخل المجتمع.</p>
+        <ul>
+          <li>العمران الحقيقي يجمع بين دقة التخطيط العقلي وجمال التنظيم والاحترام المتبادل.</li>
+          <li>إهمال أحد الجانبين يؤدي إلى خلل: فالعقل بلا تهذيب قد يصبح قاسياً أو جامداً، والذوق بلا عقل قد يصبح عاطفياً بلا رؤية.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- الوحدة الثانية -->
+    <section class="unit-card u2" id="unit2">
+      <h2>الوحدة الثانية: الواجب والحقوق والضمير والمجتمع</h2>
+      <div class="lesson-block">
+        <h3>1. الواجب النابع من الداخل لا من الخوف أو الرقابة</h3>
+        <p>السلوك الثابت هو الذي يصدر عن اقتناع داخلي وضمير حيّ، لا عن خوف من عقوبة أو انتظار لمراقب؛ لأن الرقابة الخارجية تزول بغياب الرقيب بينما يظل الضمير حاضراً.</p>
+        <ul>
+          <li>غرس معنى الواجب في النفس يجعل الالتزام عادة أصيلة لا عبئاً ثقيلاً.</li>
+          <li>تلازم الحقوق والواجبات يحفظ استقرار المجتمع؛ فمن يطالب بحقه دون أداء واجبه يخلّ بالتوازن العام.</li>
+        </ul>
+        <div class="example-box">ربط فكري: كلما زاد وعي الفرد بواجبه، قلّت الحاجة إلى الإكراه والفرض الخارجي.</div>
+      </div>
+
+      <div class="lesson-block">
+        <h3>2. مواجهة الظلم وإبراز قبحه بالتعبير</h3>
+        <p>الأساليب البيانية والإنشائية والنفي أحياناً تُستخدم لإبراز قبح الظلم أو تناقض السلوك الفاسد مع الفطرة السليمة، فيشعر المتلقي بثقل الظلم من تلقاء نفسه.</p>
+      </div>
+    </section>
+
+    <!-- الوحدة الثالثة -->
+    <section class="unit-card u3" id="unit3">
+      <h2>الوحدة الثالثة: الحضارة والانفتاح الثقافي والقيمة الإنسانية</h2>
+      <div class="lesson-block">
+        <h3>1. الانفتاح الواعي والموازنة بين الأصالة والمعاصرة</h3>
+        <p>الانفتاح الحضاري الصحيح يقوم على الاستفادة من النافع لدى الآخرين مع الحفاظ على الهوية والقيم الأصيلة، دون ذوبان كامل ولا انغلاق متعصب.</p>
+        <ul>
+          <li><strong>الانغلاق والجمود:</strong> يحرم العقل من التجدد ويقطع صلة الفرد بتطورات عصره.</li>
+          <li><strong>التقليد الأعمى:</strong> يفقد الشخصية تميزها ويجعلها تابعة بلا وعي أو نقد.</li>
+          <li><strong>الاستيعاب والتمحيص:</strong> الأخذ بما يوافق العقل والقيم والواقع، ورفض ما يضر أو يزيّف الوعي.</li>
+        </ul>
+      </div>
+
+      <div class="lesson-block">
+        <h3>2. مقياس الحضارة الحقيقي: الإنسان وسعادته</h3>
+        <p>كثرة الأدوات والمخترعات المادية لا تكفي وحدها للحكم على رقيّ حضارة ما؛ فالمعيار الأعمق هو أثر التقدم في سعادة الإنسان وكرامته وطمأنينته النفسية والاجتماعية.</p>
+        <ul>
+          <li>وفرة المقتنيات المادية قد تعجز عن منح الطمأنينة إذا غابت القيم والرضا الداخلي والروابط الإنسانية.</li>
+          <li>التفاعل الثقافي المنتج يشبه الصهر والتهذيب الذي يخرج منه ما هو أنفع وأصفى.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- دروس النحو -->
+    <section class="unit-card grammar" id="grammarSection">
+      <h2>دروس النحو والقواعد الإعرابية والإملائية</h2>
+
+      <div class="lesson-block">
+        <h3>1. الهمزة المتوسطة والهمزة المتطرفة</h3>
+        <p>قاعدة الهمزة المتوسطة مبنية على مقارنة حركة الهمزة وحركة الحرف الذي يسبقها، وتُكتب على الحرف الذي يناسب الحركة الأقوى. ترتيب قوة الحركات: <strong>الكسرة</strong> (تناسبها الياء/النبرة) &gt; <strong>الضمة</strong> (تناسبها الواو) &gt; <strong>الفتحة</strong> (تناسبها الألف) &gt; <strong>السكون</strong> (أضعف الحركات).</p>
+        <ul>
+          <li>إذا كانت الهمزة مضمومة وما قبلها مضموم تُرسم على الواو في الحالات القياسية (مثل: <em>رؤيته</em> عند الضم).</li>
+          <li>إذا كانت الهمزة مضمومة بعد واو مد ساكنة أو حرف ساكن، تختلف بعض الصور الإملائية بحسب القاعدة المقررة (مثل: <em>نجباؤنا</em> في حالة الرفع حيث الهمزة مضمومة بعد ألف مد ساكنة فتُكتب على واو).</li>
+          <li>الهمزة المتطرفة تتبع حركة الحرف الذي قبلها فقط دون النظر لحركتها هي: فتحة ← ألف، ضمة ← واو، كسرة ← ياء، سكون ← على السطر (مثل: <em>سماء، شيء، جزء</em>).</li>
+        </ul>
+      </div>
+
+      <div class="lesson-block">
+        <h3>2. الأسماء الخمسة وشروط إعرابها بالحروف</h3>
+        <p>الأسماء الخمسة هي: <strong>أبو، أخو، حمو، فو، ذو</strong>. تُعرب بالحروف نيابة عن الحركات إذا تحققت شروطها:</p>
+        <ul>
+          <li><strong>الرفع بالواو:</strong> مثال: <em>ذو</em> العلم محترم (ذو: مبتدأ مرفوع وعلامة رفعه الواو لأنه من الأسماء الخمسة).</li>
+          <li><strong>النصب بالألف:</strong> مثال: احترم <em>أباك</em> (أباك: مفعول به منصوب وعلامة نصبه الألف، والكاف ضمير متصل مبني في محل جر مضاف إليه).</li>
+          <li><strong>الجر بالياء:</strong> مثال: اقتدِ بـ <em>أخيك</em> (أخيك: اسم مجرور بحرف الجر وعلامة جره الياء).</li>
+          <li><strong>شروط أساسية:</strong> ألا تكون مثناة ولا مجموعة جمع تكسير/مذكر، وألا تُضاف إلى ياء المتكلم (فلو أُضيفت لياء المتكلم مثل <em>أبي / أخي</em> تُعرب بحركات مقدرة منع من ظهورها اشتغال المحل بحركة المناسبة)، وأن تكون «فو» خالية من الميم، و«ذو» بمعنى صاحب ومضافة لاسم ظاهر.</li>
+        </ul>
+      </div>
+
+      <div class="lesson-block">
+        <h3>3. إنّ وأخواتها وأنواع الخبر وإعراب الاسم المتصل بالضمير</h3>
+        <p>حروف ناسخة تدخل على الجملة الاسمية فتنصب الاسم ويُسمّى اسمها، وترفع الخبر ويُسمّى خبرها، وهي: <strong>إنّ، أنّ، كأنّ، لكنّ، ليت، لعلّ</strong>.</p>
+        <ul>
+          <li><strong>أنواع الخبر:</strong> مفرد (اسم واحد غير جملة ولا شبه جملة)، أو جملة (اسمية أو فعلية وفعلها مضارع غالباً مثل: <em>إنّ الطالبَ يجتهدُ</em> ← جملة «يجتهد» الفعلية في محل رفع خبر إنّ)، أو شبه جملة (ظرف أو جار ومجرور).</li>
+          <li><strong>الاسم الظاهر المتصل بضمير:</strong> أي ضمير يتصل بالاسم يعرب غالباً <strong>ضميراً متصلاً مبنياً في محل جر مضاف إليه</strong> (مثل: <em>كتابُه، رأيُهم</em>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- روائع الأدب والبلاغة -->
+    <section class="unit-card lit" id="literatureSection">
+      <h2>روائع الأدب والبلاغة والأساليب</h2>
+
+      <div class="lesson-block">
+        <h3>1. الصور البيانية (التشبيه والاستعارة والكناية)</h3>
+        <ul>
+          <li><strong>التشبيه:</strong> عقد مماثلة بين شيئين (المشبه والمشبه به) بجامع صفة مشتركة، وأركانه الأربعة: المشبه، المشبه به، أداة التشبيه، وجه الشبه.</li>
+          <li><strong>الاستعارة:</strong> تشبيه حُذف أحد طرفيه؛ فهي استعارة تصريحية إذا صُرّح بلفظ المشبه به وحُذف المشبه، واستعارة مكنية إذا حُذف المشبه به وبقي ما يدل عليه أو يرمز إليه.</li>
+          <li><strong>الكناية:</strong> تعبير يُطلق ويُراد به لازم معناه مع جواز إرادة المعنى الأصلي، وتُبرز المعنى مصحوباً بالدليل في إيجاز.</li>
+        </ul>
+      </div>
+
+      <div class="lesson-block">
+        <h3>2. المحسنات البديعية والأساليب الخبرية والإنشائية</h3>
+        <ul>
+          <li><strong>الطباق والمقابلة:</strong> الطباق جمع بين الكلمة وضدها لتوضيح المعنى وتقويته، والمقابلة مقابلة معنيين أو أكثر بما يضادها.</li>
+          <li><strong>الجناس والسجع:</strong> الجناس تشابه أو تقارب لفظين في الحروف مع اختلاف المعنى، والسجع توافق الفواصل في الحرف الأخير في النثر دون تكلف.</li>
+          <li><strong>الخبر والإنشاء:</strong> الأسلوب الخبري يحتمل الصدق أو الكذب لذاته، وقد يخرج لأغراض بلاغية؛ والأسلوب الإنشائي (أمر، نهي، استفهام، تمنٍ، نداء) لا يوصف بصدق أو كذب، والاستفهام البلاغي قد يفيد النفي أو الإنكار أو التقرير بحسب السياق.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- الكويز النهائي -->
+    <section class="quiz-card" id="arabicQuizSection">
+      <h2>اختبار تقييم اللغة العربية</h2>
+      <p class="quiz-sub">اختر إجابتك لكل سؤال ثم اضغط «تسليم الإجابات» لمعرفة درجتك والشرح التفصيلي لكل سؤال.</p>
+
+      <form id="arabicQuizForm" onsubmit="gradeArabicQuiz(event)">
+        <div class="q-item">
+          <div class="q-title">1. أيّ الجمل التالية تشتمل على اسم من الأسماء الخمسة معرباً بالحروف؟</div>
+          <label class="q-option"><input type="radio" name="q1" value="a" /> أ) أخي يراجع دروسه يومياً.</label>
+          <label class="q-option"><input type="radio" name="q1" value="b" /> ب) إنّ ذا العلم محترم بين الناس.</label>
+          <label class="q-option"><input type="radio" name="q1" value="c" /> ج) هؤلاء آباء مخلصون.</label>
+          <div class="q-explain" id="exp1">الصواب (ب) لأن «ذا» من الأسماء الخمسة بمعنى صاحب وجاءت اسم «إنّ» منصوباً وعلامة نصبه الألف، بينما «أخي» مضافة لياء المتكلم و«آباء» جمع تكسير.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title">2. ما الشرط الأساسي لاعتبار السلوك نابعاً من الضمير لا من الرقابة الخارجية؟</div>
+          <label class="q-option"><input type="radio" name="q2" value="a" /> أ) وجود مراقب دائم يتابع كل خطوة.</label>
+          <label class="q-option"><input type="radio" name="q2" value="b" /> ب) استمرار الالتزام والاقتناع الداخلي حتى في غياب الرقيب.</label>
+          <label class="q-option"><input type="radio" name="q2" value="c" /> ج) انتظار المكافأة المادية الفورية فقط.</label>
+          <div class="q-explain" id="exp2">الصواب (ب) لأن الضمير الحيّ والواجب الداخلي يظلان دافعاً ثابتاً حتى لو غابت الرقابة أو الجزاء الخارجي.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title">3. ما الضابط الأساسي في رسم الهمزة المتوسطة؟</div>
+          <label class="q-option"><input type="radio" name="q3" value="a" /> أ) حركة الهمزة وحركة الحرف الذي قبلها وتغليب الحركة الأقوى.</label>
+          <label class="q-option"><input type="radio" name="q3" value="b" /> ب) طول الكلمة وعدد حروفها فقط.</label>
+          <label class="q-option"><input type="radio" name="q3" value="c" /> ج) رسمها دائماً على السطر في وسط الكلمة.</label>
+          <div class="q-explain" id="exp3">الصواب (أ) لأن الهمزة المتوسطة تُرسم بحسب مقارنة حركتها بحركة ما قبلها وتغليب أقوى الحركتين.</div>
+        </div>
+
+        <div class="q-item">
+          <div class="q-title">4. أيّ عبارة تمثل المقياس الأعمق للحضارة الإنسانية؟</div>
+          <label class="q-option"><input type="radio" name="q4" value="a" /> أ) أثر التقدم في رقيّ الإنسان وسعادته وكرامته وتوازنه القيمي.</label>
+          <label class="q-option"><input type="radio" name="q4" value="b" /> ب) كثرة الأدوات فقط دون النظر إلى أثرها في الإنسان.</label>
+          <label class="q-option"><input type="radio" name="q4" value="c" /> ج) الانغلاق الكامل ورفض أي تواصل مع الآخرين.</label>
+          <div class="q-explain" id="exp4">الصواب (أ) لأن القيمة الحقيقية للحضارة تظهر في خدمة الإنسان وسعادته وبناء مجتمع متوازن.</div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="submit" class="submit-quiz-btn" id="submitArBtn">تسليم الإجابات</button>
+          <button type="button" class="reset-quiz-btn" onclick="resetArabicQuiz()">إعادة الاختبار</button>
+        </div>
+      </form>
+
+      <div class="result-box" id="quizResultBox"></div>
     </section>
   </main>
 
   <script>
-    function checkAr(isCorrect, btn) {
-      var fb = document.getElementById('arFeedback');
-      fb.style.color = isCorrect ? '#86efac' : '#fca5a5';
-      fb.textContent = isCorrect ? 'إجابة موفقة، راجع حركة الهمزة وما قبلها دائماً.' : 'راجع قاعدة حركة الهمزة وحركة ما قبلها ثم جرّب مرة ثانية.';
+    var answerKey = { q1: 'b', q2: 'b', q3: 'a', q4: 'a' };
+
+    function gradeArabicQuiz(e) {
+      e.preventDefault();
+      var form = document.getElementById('arabicQuizForm');
+      var total = 4;
+      var score = 0;
+      var unanswered = 0;
+
+      for (var i = 1; i <= total; i++) {
+        var keyName = 'q' + i;
+        var selected = form.querySelector('input[name="' + keyName + '"]:checked');
+        var expBox = document.getElementById('exp' + i);
+        if (expBox) expBox.className = 'q-explain show';
+
+        if (!selected) {
+          unanswered++;
+        } else if (selected.value === answerKey[keyName]) {
+          score++;
+        }
+      }
+
+      var pct = Math.round((score / total) * 100);
+      var resBox = document.getElementById('quizResultBox');
+      resBox.className = 'result-box show';
+      resBox.innerHTML =
+        '<div style="font-size:1.08rem; font-weight:bold; color:#86efac;">نتيجتك: ' + score + ' من ' + total + ' (' + pct + '%)</div>' +
+        '<div style="margin-top:6px; font-size:0.9rem; color:#e2e8f0;">' +
+        (unanswered > 0 ? 'ملاحظة: هناك ' + unanswered + ' سؤال/أسئلة لم يتم اختيار إجابة لها. ' : '') +
+        'راجع الشرح أسفل كل سؤال، ويمكنك الضغط على «إعادة الاختبار» للمحاولة من جديد.' +
+        '</div>';
+
+      document.getElementById('submitArBtn').disabled = true;
+    }
+
+    function resetArabicQuiz() {
+      var form = document.getElementById('arabicQuizForm');
+      form.reset();
+      document.getElementById('submitArBtn').disabled = false;
+      var resBox = document.getElementById('quizResultBox');
+      resBox.className = 'result-box';
+      resBox.innerHTML = '';
+
+      for (var i = 1; i <= 4; i++) {
+        var expBox = document.getElementById('exp' + i);
+        if (expBox) expBox.className = 'q-explain';
+      }
     }
   </script>
 </body>
