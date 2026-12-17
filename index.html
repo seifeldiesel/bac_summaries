@@ -2,13 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ملخصات تانية باكالوريا — شغفك مكمل</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     body {
@@ -25,6 +27,57 @@
         linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
       position: relative;
       overflow-x: hidden;
+      transition: filter 0.15s ease;
+    }
+
+    body.screen-shield-blur .page-wrap {
+      filter: blur(18px) brightness(0.35);
+    }
+
+    .shield-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.96);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .shield-overlay.active {
+      display: flex;
+    }
+
+    .shield-card {
+      max-width: 440px;
+      background: #0f172a;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      border-radius: 18px;
+      padding: 24px 18px;
+    }
+
+    .shield-card h2 {
+      color: #fca5a5;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .shield-card p {
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .shield-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
     .bg-orb {
@@ -89,7 +142,7 @@
     }
 
     .container {
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 0 14px;
     }
@@ -351,13 +404,13 @@
 
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 14px;
     }
 
     .game-card {
-      background: rgba(9, 13, 22, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(9, 13, 22, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 16px;
       padding: 15px;
       display: flex;
@@ -367,8 +420,8 @@
     }
 
     .game-card.featured {
-      border-color: rgba(250, 204, 21, 0.55);
-      background: linear-gradient(160deg, rgba(49, 46, 129, 0.35), rgba(9, 13, 22, 0.88));
+      border-color: rgba(248, 113, 113, 0.65);
+      background: linear-gradient(160deg, rgba(127, 29, 29, 0.34), rgba(9, 13, 22, 0.9));
     }
 
     .game-top {
@@ -413,7 +466,7 @@
     }
 
     .game-card.featured .launch-game-btn {
-      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      background: linear-gradient(135deg, #ef4444 0%, #f59e0b 100%);
       color: #090d16;
     }
 
@@ -422,7 +475,6 @@
       cursor: not-allowed;
     }
 
-    /* قسم التقييم مثل جوجل بلاي */
     .review-section {
       margin-top: 26px;
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
@@ -461,6 +513,7 @@
       align-items: center;
       gap: 8px;
       margin: 10px 0 12px;
+      flex-wrap: wrap;
     }
 
     .star-btn {
@@ -472,20 +525,17 @@
       padding: 6px 10px;
       border-radius: 10px;
       cursor: pointer;
-      transition: transform 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
 
     .star-btn.active {
       color: #facc15;
       border-color: rgba(250, 204, 21, 0.7);
-      transform: scale(1.05);
     }
 
     .rating-label {
       font-size: 0.88rem;
       color: #cbd5e1;
       font-weight: bold;
-      margin-right: 4px;
     }
 
     .low-rating-prompt {
@@ -516,10 +566,13 @@
       resize: vertical;
       outline: none;
       margin-bottom: 12px;
+      -webkit-user-select: text;
+      user-select: text;
     }
 
-    .review-textarea:focus {
-      border-color: #38bdf8;
+    .name-box input, .review-textarea {
+      -webkit-user-select: text;
+      user-select: text;
     }
 
     .submit-review-btn {
@@ -573,7 +626,6 @@
     .review-stars-display {
       color: #facc15;
       font-size: 0.95rem;
-      letter-spacing: 1px;
     }
 
     .review-text-body {
@@ -586,9 +638,9 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.92);
+      background: rgba(2, 6, 23, 0.94);
       z-index: 60;
-      padding: 14px 10px;
+      padding: 12px 8px;
       overflow-y: auto;
     }
 
@@ -600,13 +652,13 @@
 
     .arcade-box {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       background: #0b1120;
-      border: 1px solid rgba(168, 85, 247, 0.45);
+      border: 1px solid rgba(168, 85, 247, 0.5);
       border-radius: 18px;
-      padding: 18px 15px;
-      margin: 12px auto;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
+      padding: 16px 14px;
+      margin: 10px auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
     }
 
     .arcade-top-bar {
@@ -614,14 +666,14 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.18);
     }
 
     .arcade-title {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: #ffffff;
       font-weight: bold;
     }
@@ -632,7 +684,7 @@
       color: #6ee7b7;
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: bold;
     }
 
@@ -642,23 +694,23 @@
       color: #fecaca;
       padding: 6px 12px;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: bold;
       cursor: pointer;
     }
 
     .stage-wrap {
       background: #050811;
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 14px;
-      padding: 12px;
+      padding: 10px;
       text-align: center;
     }
 
     .stage-hud {
       display: flex;
       justify-content: space-between;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: #7dd3fc;
       margin-bottom: 8px;
       font-weight: bold;
@@ -666,43 +718,47 @@
 
     canvas#playCanvas {
       width: 100%;
-      max-width: 540px;
-      height: 260px;
+      max-width: 640px;
+      height: 290px;
       border-radius: 12px;
       display: block;
       margin: 0 auto 10px;
       touch-action: none;
-      background: #090d16;
+      background: #070b14;
     }
 
     .controls-row {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 8px;
+      gap: 10px;
+      margin-top: 6px;
     }
 
     .pad-btn {
       background: #1e293b;
       color: #ffffff;
       border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: bold;
       cursor: pointer;
       user-select: none;
     }
 
+    .pad-btn.jump-btn {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+    }
+
     .pad-btn.fight-hit {
       background: linear-gradient(135deg, #dc2626, #991b1b);
-      border-color: rgba(248, 113, 113, 0.6);
+      border-color: rgba(248, 113, 113, 0.65);
     }
 
     .stage-note {
-      margin-top: 10px;
-      font-size: 0.88rem;
+      margin-top: 8px;
+      font-size: 0.86rem;
       color: #fde047;
       min-height: 22px;
     }
@@ -711,7 +767,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.88);
+      background: rgba(2, 6, 23, 0.9);
       z-index: 50;
       padding: 16px 12px;
       overflow-y: auto;
@@ -725,7 +781,7 @@
 
     .quiz-box {
       width: 100%;
-      max-width: 680px;
+      max-width: 700px;
       background: #0f172a;
       border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 18px;
@@ -743,7 +799,7 @@
     }
 
     .quiz-header h2 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: #ffffff;
     }
 
@@ -758,8 +814,8 @@
     }
 
     .q-item {
-      background: rgba(30, 41, 59, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 12px;
@@ -774,10 +830,11 @@
 
     .q-opt {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: #cbd5e1;
       margin-bottom: 6px;
       cursor: pointer;
+      line-height: 1.5;
     }
 
     .q-opt input {
@@ -835,15 +892,23 @@
     }
   </style>
 </head>
-<body>
+<body oncontextmenu="return false;">
+  <div class="shield-overlay" id="shieldOverlay">
+    <div class="shield-card">
+      <h2>🛡️ حماية المحتوى والكويزات</h2>
+      <p>تم إخفاء المحتوى مؤقتاً لأنك غادرت الصفحة أو ضغطت مفتاح تصوير/فحص. اضغط متابعة للرجوع للمذاكرة.</p>
+      <button type="button" class="shield-btn" onclick="dismissShieldOverlay()">متابعة داخل الموقع</button>
+    </div>
+  </div>
+
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
 
   <div class="page-wrap">
     <header>
       <h1>📚 ملخصات تانية باكالوريا</h1>
-      <p>اكتب اسمك، ذاكر مسارك، عدي الكويز (7/10) وخد +25 بوينت، والعب في الترفيه!</p>
-      <div class="motivation-banner">🔥 الكويز بـ 25 بوينت — وأقصى وقت لعب متواصل 25 دقيقة عشان شغفك في المذاكرة يفضل مكمل!</div>
+      <p>ذاكر، عدي الكويزات الرخمة (7/10 = +25 بوينت)، وادخل ألعاب الترابس والقتال!</p>
+      <div class="motivation-banner">⚔️ أسئلة 4 اختيارات متقاربة + ألعاب بوابات وترابس وقتال سكاكين — حد أقصى للعب 25 دقيقة!</div>
     </header>
 
     <main class="container">
@@ -899,7 +964,7 @@
 
         <div class="subject-card" data-sub="physics">
           <h3>⚛️ الفيزياء</h3>
-          <p>شرح بالعامية البحت ومقولات بالإنجليزي ومراجع: الدفع والزخم، الحركة الدائرية، الاهتزازات، الموجات، والبصريات.</p>
+          <p>الدفع والزخم، الحركة الدائرية، الاهتزازات، الموجات، والبصريات.</p>
           <div class="card-actions">
             <a href="subjects/physics.html" class="sub-btn btn-sky">افتح مادة الفيزياء</a>
             <button type="button" class="finish-btn" onclick="openQuizForSubject('physics', 'الفيزياء')">قفلت المادة (+25)</button>
@@ -908,7 +973,7 @@
 
         <div class="subject-card" data-sub="math">
           <h3>📐 مادة الرياضة</h3>
-          <p>البراهين الجبرية، المتتابعات، الأعداد المركبة والمعادلات، والهندسة والمعادلات — مشروحة رياضة بالعربي.</p>
+          <p>البراهين الجبرية، المتتابعات، الأعداد المركبة والمعادلات، والهندسة.</p>
           <div class="card-actions">
             <a href="subjects/math.html" class="sub-btn btn-teal">افتح مادة الرياضة</a>
             <button type="button" class="finish-btn" onclick="openQuizForSubject('math', 'الرياضة')">قفلت المادة (+25)</button>
@@ -926,7 +991,7 @@
 
         <div class="subject-card" data-sub="english">
           <h3>🇬🇧 اللغة الإنجليزية</h3>
-          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
+          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If.</p>
           <div class="card-actions">
             <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
             <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة (+25)</button>
@@ -956,7 +1021,7 @@
 
         <div class="subject-card" data-sub="chemistry">
           <h3>⚗️ الكيمياء</h3>
-          <p>شرح تفصيلي وبهاريز الامتحان: حالات المادة والغازات والمحاليل والغرويات، الكيمياء الحرارية والكهربية، سرعة التفاعل، والاتزان.</p>
+          <p>حالات المادة والغازات والمحاليل، الكيمياء الحرارية والكهربية، سرعة التفاعل، والاتزان.</p>
           <div class="card-actions">
             <a href="subjects/chemistry.html" class="sub-btn btn-teal">افتح مادة الكيمياء</a>
             <button type="button" class="finish-btn" onclick="openQuizForSubject('chemistry', 'الكيمياء')">قفلت المادة (+25)</button>
@@ -983,7 +1048,7 @@
 
         <div class="subject-card" data-sub="english">
           <h3>🇬🇧 اللغة الإنجليزية</h3>
-          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
+          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If.</p>
           <div class="card-actions">
             <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
             <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة (+25)</button>
@@ -1016,7 +1081,7 @@
 
         <div class="subject-card" data-sub="english">
           <h3>🇬🇧 اللغة الإنجليزية</h3>
-          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
+          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If.</p>
           <div class="card-actions">
             <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
             <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة (+25)</button>
@@ -1058,7 +1123,7 @@
 
         <div class="subject-card" data-sub="english">
           <h3>🇬🇧 اللغة الإنجليزية</h3>
-          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
+          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If.</p>
           <div class="card-actions">
             <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
             <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة (+25)</button>
@@ -1076,37 +1141,37 @@
 
         <div class="subject-card">
           <h3>📊 مواد مسار الأعمال التخصصية</h3>
-          <p>جاهز لإضافة المواد التخصصية فور إرسالها.</p>
+          <p>جاهز لإضافة باقي مواد المسار فور إرسالها.</p>
           <span class="soon-badge">قريباً</span>
         </div>
       </div>
 
-      <!-- قسم الترفيه (6 ألعاب) -->
+      <!-- قسم الترفيه (6 ألعاب بمشاهد أوضح وترابس وبوابات وقتال سكاكين) -->
       <section class="entertainment-section" id="entertainmentSection">
-        <h2>🕹️ الترفيه — ألعاب الشغف والتحدي (حد أقصى 25 دقيقة)</h2>
-        <p class="entertainment-sub">كل كويز بتعديه بيديك <strong>+25 بوينت</strong>. اختار لعبتك حسب بوينتاتك، وكل جلسة لعب آخرها <strong>25 دقيقة</strong> عشان ترجع تذاكر وتكمل.</p>
+        <h2>🕹️ الترفيه — بوابات وترابس وقتال سكاكين (حد أقصى 25 دقيقة)</h2>
+        <p class="entertainment-sub">كل كويز بتعديه بيديك <strong>+25 بوينت</strong>. جمع بوينتاتك وادخل الترابس والبوابات المتحركة أو قتال السكاكين!</p>
 
         <div class="games-grid">
+          <div class="game-card">
+            <div>
+              <div class="game-top">
+                <h3>🚪 عداء الترابس والبوابات</h3>
+                <span class="cost-pill">30 بوينت</span>
+              </div>
+              <p class="game-desc">شخصية بتجري وسط حفر وترابس ومصايد، والبوابتين في الآخر ساعات بتتحرك وتفتح وتقفل بتوقيت!</p>
+            </div>
+            <button type="button" class="launch-game-btn" data-game-cost="30" onclick="launchGame('trap_portal', 30, '🚪 عداء الترابس والبوابات')">العب (30 بوينت)</button>
+          </div>
+
           <div class="game-card">
             <div>
               <div class="game-top">
                 <h3>🏍️ تشالنج العربيات والموتوسيكلات</h3>
                 <span class="cost-pill">30 بوينت</span>
               </div>
-              <p class="game-desc">عدي الحارات، تفادى المركبات، واجمع نقاط السرعة في تحدي طريق سهل وممتع.</p>
+              <p class="game-desc">موتوسيكل وسيارات بتفاصيل وشمعات وأسفلت متحرك وتفادي زحمة الطريق بأعلى سرعة.</p>
             </div>
             <button type="button" class="launch-game-btn" data-game-cost="30" onclick="launchGame('moto_car', 30, '🏍️ تشالنج العربيات والموتوسيكلات')">العب (30 بوينت)</button>
-          </div>
-
-          <div class="game-card">
-            <div>
-              <div class="game-top">
-                <h3>🥊 حلبة الفايت السريعة</h3>
-                <span class="cost-pill">25 بوينت</span>
-              </div>
-              <p class="game-desc">مواجهة سريعة وبسيطة: اتحرك، تفادى هجمات الخصم، ووجّه ضرباتك لتفوز بالجولة.</p>
-            </div>
-            <button type="button" class="launch-game-btn" data-game-cost="25" onclick="launchGame('fight', 25, '🥊 حلبة الفايت السريعة')">العب (25 بوينت)</button>
           </div>
 
           <div class="game-card">
@@ -1115,7 +1180,7 @@
                 <h3>⭐ صيد النجوم السريعة</h3>
                 <span class="cost-pill">10 بوينت</span>
               </div>
-              <p class="game-desc">لعبة خفيفة وسريعة: اجمع النجوم الذهبية وابعد عن الشهب الحمراء.</p>
+              <p class="game-desc">جولة خفيفة وسريعة لجمع النجوم المتوهجة وتفادي الشهب المشتعلة.</p>
             </div>
             <button type="button" class="launch-game-btn" data-game-cost="10" onclick="launchGame('stars', 10, '⭐ صيد النجوم السريعة')">العب (10 بوينت)</button>
           </div>
@@ -1126,7 +1191,7 @@
                 <h3>⚡ لمسة التركيز</h3>
                 <span class="cost-pill">10 بوينت</span>
               </div>
-              <p class="game-desc">اضغط أو المس الهدف المضيء قبل ما يتنقل لمكان تاني وسجل أعلى ردود فعل.</p>
+              <p class="game-desc">اختبر سرعة رد فعلك واضغط على الأهداف المتوهجة قبل اختفائها.</p>
             </div>
             <button type="button" class="launch-game-btn" data-game-cost="10" onclick="launchGame('reflex', 10, '⚡ لمسة التركيز')">العب (10 بوينت)</button>
           </div>
@@ -1135,34 +1200,34 @@
             <div>
               <div class="game-top">
                 <h3>🌌 مطاردة النيون</h3>
-                <span class="cost-pill">30 بوينت</span>
+                <span class="cost-pill">25 بوينت</span>
               </div>
-              <p class="game-desc">تحدي رشاقة وتفادي عوائق متحركة بسرعة متصاعدة على مسار مضيء.</p>
+              <p class="game-desc">تحدي حواجز وترابس متحركة على مسار نيون متصاعد السرعة.</p>
             </div>
-            <button type="button" class="launch-game-btn" data-game-cost="30" onclick="launchGame('neon_dash', 30, '🌌 مطاردة النيون')">العب (30 بوينت)</button>
+            <button type="button" class="launch-game-btn" data-game-cost="25" onclick="launchGame('neon_dash', 25, '🌌 مطاردة النيون')">العب (25 بوينت)</button>
           </div>
 
           <div class="game-card featured">
             <div>
               <div class="game-top">
-                <h3>👑 بطولة التحدي الكبرى</h3>
+                <h3>🗡️ مواجهة السكاكين الكبرى (الماكس)</h3>
                 <span class="cost-pill">50 بوينت</span>
               </div>
-              <p class="game-desc">اللعبة الأقوى والأمتع: إضاءة نيون متوهجة، شرارات وجسيمات، ومستويات حماس متصاعدة.</p>
+              <p class="game-desc">اللعبة الأقوى: قتال سكاكين وحركة وتفادي وضربات سريعة مع شرارات وحماس عالي!</p>
             </div>
-            <button type="button" class="launch-game-btn" data-game-cost="50" onclick="launchGame('grand_arena', 50, '👑 بطولة التحدي الكبرى')">العب (50 بوينت)</button>
+            <button type="button" class="launch-game-btn" data-game-cost="50" onclick="launchGame('knife_duel', 50, '🗡️ مواجهة السكاكين الكبرى')">العب (50 بوينت)</button>
           </div>
         </div>
       </section>
 
-      <!-- قسم تقييم الموقع مثل جوجل بلاي -->
+      <!-- قسم تقييم الموقع -->
       <section class="review-section" id="reviewSection">
         <div class="review-header-row">
           <h2>⭐ قيّم الموقع واكتب رأيك</h2>
           <span class="avg-rating-pill" id="avgRatingBadge">المتوسط: 0.0 / 5 (0 تقييم)</span>
         </div>
 
-        <p style="font-size: 0.88rem; color: #cbd5e1;">اختار عدد النجوم من 1 لـ 5 واحكي تجربتك مع الملخصات والكويزات والألعاب.</p>
+        <p style="font-size: 0.88rem; color: #cbd5e1;">اختار عدد النجوم من 1 لـ 5 واحكي تجربتك بأسلوب محترم.</p>
 
         <div class="stars-picker" id="starsPicker">
           <button type="button" class="star-btn" data-star="1" onclick="selectRating(1)" aria-label="نجمة واحدة">★</button>
@@ -1174,13 +1239,13 @@
         </div>
 
         <div class="low-rating-prompt" id="lowRatingPrompt">
-          ⚠️ واجهتك مشكلة أو حاجة مش عاجباك؟ اكتب تحت في رأيك <strong>ليه التقييم قليل</strong> وإيه اللي نحسّنه عشان نصلّحه!
+          ⚠️ بما إن تقييمك قليل، وضح في رأيك <strong>إيه المشكلة أو إيه اللي محتاج يتصلّح</strong> عشان نطوّر الموقع.
         </div>
 
         <textarea
           id="reviewInput"
           class="review-textarea"
-          placeholder="اكتب رأيك في الموقع هنا... ولو تقييمك قليل، وضح السبب عشان نطوّره."
+          placeholder="اكتب رأيك في الموقع هنا..."
           maxlength="400"
         ></textarea>
 
@@ -1205,11 +1270,11 @@
       <div class="stage-wrap">
         <div class="stage-hud">
           <span id="hudLeft">⭐ النقاط: 0</span>
-          <span id="hudRight">⏱️ الجولة: 25ث</span>
+          <span id="hudRight">⏱️ الجولة: 30ث</span>
         </div>
-        <canvas id="playCanvas" width="540" height="260"></canvas>
+        <canvas id="playCanvas" width="640" height="290"></canvas>
         <div class="controls-row" id="controlsRow"></div>
-        <div class="stage-note" id="stageNote">استمتع باللعب — وافتكر إن أقصى وقت لعب 25 دقيقة عشان ترجع تذاكر!</div>
+        <div class="stage-note" id="stageNote">استمتع باللعب — أقصى وقت لعب متواصل 25 دقيقة!</div>
       </div>
     </div>
   </div>
@@ -1218,7 +1283,7 @@
   <div class="quiz-modal" id="quizModal">
     <div class="quiz-box">
       <div class="quiz-header">
-        <h2 id="quizTitle">📝 كويز المادة (10 أسئلة — النجاح من 7)</h2>
+        <h2 id="quizTitle">📝 كويز المادة (10 أسئلة — 4 اختيارات متقاربة)</h2>
         <button type="button" class="close-quiz" onclick="closeQuizModal()">إغلاق</button>
       </div>
 
@@ -1233,6 +1298,51 @@
   </div>
 
   <script>
+    /* حماية قدر الإمكان ضد السكرين شوت والنسخ وفحص العناصر */
+    function triggerScreenShield() {
+      document.body.classList.add('screen-shield-blur');
+      var ov = document.getElementById('shieldOverlay');
+      if (ov) ov.classList.add('active');
+    }
+
+    function dismissShieldOverlay() {
+      document.body.classList.remove('screen-shield-blur');
+      var ov = document.getElementById('shieldOverlay');
+      if (ov) ov.classList.remove('active');
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        triggerScreenShield();
+      }
+    });
+
+    window.addEventListener('blur', function () {
+      var quizOpen = document.getElementById('quizModal').classList.contains('active');
+      if (quizOpen) {
+        triggerScreenShield();
+      }
+    });
+
+    window.addEventListener('keyup', function (e) {
+      if (e.key === 'PrintScreen' || e.keyCode === 44) {
+        triggerScreenShield();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (
+        e.key === 'PrintScreen' ||
+        e.keyCode === 44 ||
+        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c' || e.key === 'S' || e.key === 's')) ||
+        (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S' || e.key === 'p' || e.key === 'P')) ||
+        e.key === 'F12'
+      ) {
+        e.preventDefault();
+        triggerScreenShield();
+      }
+    });
+
     function openTrack(viewId) {
       var home = document.getElementById('tracks-home');
       var target = document.getElementById(viewId);
@@ -1255,6 +1365,8 @@
       window.scrollTo(0, 0);
     }
 
+    try { localStorage.removeItem('bac_reviews_final_v1'); } catch (e) {}
+
     var VIP_MATCHES = ['سيف الديزل', 'سيف/الديزل'];
     var VIP_MILLION_POINTS = 1000000;
     var QUIZ_REWARD_POINTS = 25;
@@ -1263,9 +1375,39 @@
     var NAME_KEY = 'bac_user_name_final_v1';
     var PTS_KEY = 'bac_pts_final_v1';
     var PASSED_KEY = 'bac_passed_final_v1';
-    var REVIEWS_KEY = 'bac_reviews_final_v1';
+    var REVIEWS_KEY = 'bac_reviews_final_v2';
+
+    var BLOCKED_TERMS = [
+      'متناك', 'منيك', 'شرموط', 'خول', 'عرص', 'معرص', 'كس', 'طيز', 'زب',
+      'قحبة', 'لبوة', 'كلب', 'حيوان', 'غبي', 'تافه', 'احا', 'يلعن', 'لعنة',
+      'fuck', 'shit', 'bitch', 'asshole', 'bastard', 'dick', 'whore'
+    ];
+
+    function containsProfanity(text) {
+      var normalized = String(text || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[إأآا]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه');
+
+      for (var i = 0; i < BLOCKED_TERMS.length; i++) {
+        var term = BLOCKED_TERMS[i]
+          .toLowerCase()
+          .replace(/[إأآا]/g, 'ا')
+          .replace(/ى/g, 'ي')
+          .replace(/ة/g, 'ه');
+        if (normalized.indexOf(term) !== -1) return true;
+      }
+      return false;
+    }
 
     var studentName = localStorage.getItem(NAME_KEY) || '';
+    if (containsProfanity(studentName)) {
+      studentName = '';
+      try { localStorage.removeItem(NAME_KEY); } catch (e) {}
+    }
+
     var points = Number(localStorage.getItem(PTS_KEY) || 0);
     var passedSubjects = [];
     try {
@@ -1277,16 +1419,20 @@
 
     var reviewsList = [];
     try {
-      reviewsList = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
-      if (!Array.isArray(reviewsList)) reviewsList = [];
+      var rawReviews = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+      if (Array.isArray(rawReviews)) {
+        reviewsList = rawReviews.filter(function (item) {
+          return item && !containsProfanity(item.comment) && !containsProfanity(item.author);
+        });
+      }
     } catch (e) {
       reviewsList = [];
     }
 
     var selectedStars = 0;
     var RATING_TEXTS = {
-      1: '1 من 5 — سيئ جداً',
-      2: '2 من 5 — محتاج تحسين كبير',
+      1: '1 من 5 — محتاج تحسين كبير',
+      2: '2 من 5 — أقل من المتوقع',
       3: '3 من 5 — مقبول',
       4: '4 من 5 — ممتاز جداً',
       5: '5 من 5 — أسطوري!'
@@ -1376,16 +1522,14 @@
         if (val <= num) btns[i].classList.add('active');
         else btns[i].classList.remove('active');
       }
-
       var lbl = document.getElementById('ratingLabel');
       if (lbl) lbl.textContent = RATING_TEXTS[num] || (num + ' من 5');
-
       var lowBox = document.getElementById('lowRatingPrompt');
       var txtArea = document.getElementById('reviewInput');
       if (lowBox) {
         if (num <= 3) {
           lowBox.classList.add('show');
-          if (txtArea) txtArea.placeholder = 'اكتب هنا ليه التقييم قليل وإيه اللي محتاج يتصلّح أو يتطوّر...';
+          if (txtArea) txtArea.placeholder = 'اكتب هنا ليه التقييم قليل وإيه اللي محتاج يتصلّح...';
         } else {
           lowBox.classList.remove('show');
           if (txtArea) txtArea.placeholder = 'اكتب رأيك في الموقع هنا...';
@@ -1450,10 +1594,18 @@
         return;
       }
 
+      if (containsProfanity(comment)) {
+        if (feedbackEl) {
+          feedbackEl.style.color = '#fca5a5';
+          feedbackEl.textContent = '🚫 تم رفض التقييم لاحتوائه على ألفاظ غير لائقة.';
+        }
+        return;
+      }
+
       if (selectedStars <= 3 && comment.length < 6) {
         if (feedbackEl) {
           feedbackEl.style.color = '#fca5a5';
-          feedbackEl.textContent = 'بما إن التقييم قليل، اكتب سبب واضح يوضح إيه اللي مش عاجبك أو محتاج يتظبط.';
+          feedbackEl.textContent = 'بما إن التقييم قليل، اكتب سبب واضح يوضح إيه اللي محتاج يتصلّح.';
         }
         return;
       }
@@ -1485,7 +1637,7 @@
 
       if (feedbackEl) {
         feedbackEl.style.color = '#6ee7b7';
-        feedbackEl.textContent = '✅ تم حفظ تقييمك بنجاح! شكراً لمشاركتك.';
+        feedbackEl.textContent = '✅ تم حفظ تقييمك بنجاح!';
       }
     });
 
@@ -1496,73 +1648,429 @@
         alert('اكتب الاسم الأول.');
         return;
       }
+      if (containsProfanity(val)) {
+        alert('الاسم يحتوي على ألفاظ غير لائقة.');
+        return;
+      }
       studentName = val;
       enforceVipMillion();
       saveState();
       refreshHeaderAndCards();
     });
 
+    /* أسئلة 4 اختيارات متقاربة ومربكة — الإجابة الأدق والأصح هي المطلوبة */
     var activeQuizSub = null;
     var activeQuizSubName = '';
     var currentRoundQuestions = [];
 
-    var QUESTION_BANKS = {
-      math: [
-        { q: 'في مفكوك ذات الحدين للأس (ن)، عدد الحدود يساوي:', opts: ['ن + 1', 'ن', 'ن - 1'], correct: 'ن + 1' },
-        { q: 'إذا كان باقي قسمة كثير حدود على مقدار يساوي صفراً فهذا يعني أن المقدار:', opts: ['عامل من عوامل كثير الحدود', 'دائماً يساوي واحداً', 'غير معرف'], correct: 'عامل من عوامل كثير الحدود' },
-        { q: 'في المتتابعة الحسابية، الفرق بين أي حد والحد السابق له مباشرة:', opts: ['ثابت ويسمى الأساس', 'يتغير في كل خطوة', 'يساوي صفراً دائماً'], correct: 'ثابت ويسمى الأساس' },
-        { q: 'في المتتابعة الهندسية، ينتج كل حد بـ:', opts: ['ضرب الحد السابق في عدد ثابت', 'جمع عدد ثابت فقط', 'طرح 2 دائماً'], correct: 'ضرب الحد السابق في عدد ثابت' },
-        { q: 'في المتباينات، عند الضرب أو القسمة في عدد سالب يجب:', opts: ['عكس اتجاه علامة التباين', 'إهمال الإشارة السالبة', 'حذف الطرف الأيسر'], correct: 'عكس اتجاه علامة التباين' },
-        { q: 'مربع الوحدة التخيلية في الأعداد المركبة يساوي:', opts: ['-1', '1', '0'], correct: '-1' },
-        { q: 'مرافق العدد المركب ينتج بتغيير إشارة:', opts: ['الجزء التخيلي فقط', 'الجزء الحقيقي فقط', 'كلا الجزأين معاً'], correct: 'الجزء التخيلي فقط' },
-        { q: 'المستقيمان المتوازيان في المستوى يكون لهما:', opts: ['الميل نفسه', 'حاصل ضرب ميليهما -1', 'نقطة تقاطع واحدة دائماً'], correct: 'الميل نفسه' },
-        { q: 'إذا كان البعد بين مركزي دائرتين يساوي مجموع نصفي قطريهما فالدائرتان:', opts: ['متماستان من الخارج', 'متداخلتان', 'متحدتا المركز'], correct: 'متماستان من الخارج' },
-        { q: 'لتمثيل دائرة حقيقية يجب أن يكون نصف القطر:', opts: ['أكبر من الصفر', 'أقل من الصفر', 'يساوي صفراً دائماً'], correct: 'أكبر من الصفر' }
-      ],
+    var TRICKY_BANKS = {
       physics: [
-        { q: 'الدفع (Impulse) يساوي:', opts: ['التغير في كمية التحرك Δp', 'الكتلة فقط', 'الطاقة الكامنة'], correct: 'التغير في كمية التحرك Δp' },
-        { q: 'إطالة زمن التصادم عند ثبات التغير في الزخم يؤدي إلى:', opts: ['نقص متوسط القوة المؤثرة', 'زيادة متوسط القوة دائماً', 'انعدام الكتلة'], correct: 'نقص متوسط القوة المؤثرة' },
-        { q: 'في النظام المعزول، كمية التحرك الكلية:', opts: ['محفوظة قبل وبعد التصادم', 'تزيد دائماً بعد التصادم', 'تساوي صفراً دائماً'], correct: 'محفوظة قبل وبعد التصادم' },
-        { q: 'معامل الارتداد (e) في التصادم المرن التام يساوي:', opts: ['1', '0', 'أكبر من 5'], correct: '1' },
-        { q: 'معامل الارتداد (e) عندما يلتحم جسمان بعد التصادم يساوي:', opts: ['0', '1', '2'], correct: '0' },
-        { q: 'في الحركة الدائرية المنتظمة، القوة المركزية تكون:', opts: ['عمودية على اتجاه السرعة اللحظية', 'موازية للسرعة دائماً', 'مساوية للوزن دائماً'], correct: 'عمودية على اتجاه السرعة اللحظية' },
-        { q: 'في الحركة الدائرية الرأسية، أين يكون الشد أكبر غالباً؟', opts: ['عند أدنى نقطة في المسار', 'عند أعلى نقطة فقط', 'ثابت في كل النقط'], correct: 'عند أدنى نقطة في المسار' },
-        { q: 'في الحركة التوافقية البسيطة، عند أقصى إزاحة (السعة A) تكون السرعة:', opts: ['مساوية للصفر لحظياً', 'أقصى ما يمكن', 'ثابتة لا تتغير'], correct: 'مساوية للصفر لحظياً' },
-        { q: 'الزمن الدوري للبندول الزنبركي T = 2π√(m/k) لا يعتمد على:', opts: ['تسارع الجاذبية g', 'كتلة الثقل m', 'ثابت الزنبرك k'], correct: 'تسارع الجاذبية g' },
-        { q: 'الزمن الدوري للبندول البسيط للسعات الصغيرة يعتمد على:', opts: ['طول الخيط وتسارع الجاذبية', 'كتلة الثقل فقط', 'سعة الاهتزاز فقط'], correct: 'طول الخيط وتسارع الجاذبية' },
-        { q: 'علاقة سرعة الموجة بالتردد والطول الموجي هي:', opts: ['v = f · λ', 'v = f / λ', 'v = λ / f'], correct: 'v = f · λ' },
-        { q: 'المسافة بين عقدتين متتاليتين في موجة موقوفة تساوي:', opts: ['λ / 2', 'λ', '2λ'], correct: 'λ / 2' },
-        { q: 'عند انتقال موجة بين وسطين مختلفين، يظل ثابتاً:', opts: ['التردد f', 'الطول الموجي λ', 'السرعة v'], correct: 'التردد f' },
-        { q: 'يحدث الانعكاس الكلي الداخلي للضوء عندما ينتقل من وسط:', opts: ['أكبر معامل انكسار إلى أقل بزاوية أكبر من الحرجة', 'أقل معامل انكسار إلى أكبر', 'هواء إلى زجاج بزاوية صفر'], correct: 'أكبر معامل انكسار إلى أقل بزاوية أكبر من الحرجة' },
-        { q: 'تجربة الشق المزدوج ليونج تثبت:', opts: ['الطبيعة الموجية للضوء', 'انعدام تداخل الضوء', 'عدم وجود أهداب'], correct: 'الطبيعة الموجية للضوء' }
+        {
+          q: 'تصادم اصطدم فيه جسمان متساويان في الكتلة، أحدهما ساكن والآخر متحرك، والتحما معاً. أي عبارة هي الأدق؟',
+          opts: [
+            'الزخم الخطي الكلي محفوظ، بينما الطاقة الحركية تتناقص وتحول جزء منها لحرارة وصوت',
+            'الزخم الخطي والطاقة الحركية معاً يظلان ثابتين لأن النظام معزول',
+            'الزخم الخطي ينعدم بعد الالتحام لأن السرعة النهائية تقل للنصف',
+            'الطاقة الحركية محفوظة لأن الجسمين أصبحا كتلة واحدة متحركة'
+          ],
+          correct: 'الزخم الخطي الكلي محفوظ، بينما الطاقة الحركية تتناقص وتحول جزء منها لحرارة وصوت'
+        },
+        {
+          q: 'جسم يتحرك في مسار دائري أفقي بسرعة ثابتة المقدار (v). ما العبارة الأدق حول حالته؟',
+          opts: [
+            'يمتلك تسارعاً مركزياً متغيراً في الاتجاه باستمرار رغم ثبات مقدار سرعته الخطية',
+            'متزن ميكانيكياً لأن مقدار سرعته لا يتغير بمرور الزمن',
+            'تسارعه يساوي صفراً لأن القوة المركزية عمودية فلا تبذل شغلاً',
+            'قوته المركزية تدفعه للخارج بعيداً عن مركز المسار الدائري'
+          ],
+          correct: 'يمتلك تسارعاً مركزياً متغيراً في الاتجاه باستمرار رغم ثبات مقدار سرعته الخطية'
+        },
+        {
+          q: 'انتقلت موجة صوتية من الهواء إلى الماء. ما الوصف الأدق لما يحدث لخصائصها؟',
+          opts: [
+            'يثبت التردد لأنه مرتبط بالمصدر، وتزداد السرعة فيزداد الطول الموجي تبعاً لذلك',
+            'تزداد السرعة والتردد معاً لأن الماء أكثر كثافة وترابطاً من الهواء',
+            'يقل الطول الموجي لأن سرعة الموجة في السوائل أقل من الغازات',
+            'تتغير السرعة ويظل الطول الموجي ثابتاً لعدم تغير المصدر'
+          ],
+          correct: 'يثبت التردد لأنه مرتبط بالمصدر، وتزداد السرعة فيزداد الطول الموجي تبعاً لذلك'
+        },
+        {
+          q: 'بندول بسيط يهتز بسعة صغيرة ثم أضفنا ثِقلاً أكبر بنفس الطول. أي اختيار أدق؟',
+          opts: [
+            'يظل الزمن الدوري ثابتاً لأن زمن الاهتزاز للسعات الصغيرة يعتمد على الطول والجاذبية فقط',
+            'يزداد الزمن الدوري لأن زيادة الكتلة تزيد القصور الذاتي فتبطئ الحركة',
+            'يقل الزمن الدوري لأن الجذب نحو الاتزان يصبح أقوى',
+            'يتغير التردد للضعف لأن الكتلة تضاعفت'
+          ],
+          correct: 'يظل الزمن الدوري ثابتاً لأن زمن الاهتزاز للسعات الصغيرة يعتمد على الطول والجاذبية فقط'
+        },
+        {
+          q: 'عند أي موضع في الحركة التوافقية البسيطة يكون مقدار التسارع أكبر ما يمكن مع انعدام السرعة لحظياً؟',
+          opts: [
+            'عند أقصى إزاحة عن موضع الاتزان (نقاط الانعكاس)',
+            'عند موضع الاتزان الأصلي تماماً',
+            'في منتصف المسافة بين الاتزان وأقصى إزاحة',
+            'لا يوجد موضع تنعدم فيه السرعة إلا عند توقف الجسم نهائياً'
+          ],
+          correct: 'عند أقصى إزاحة عن موضع الاتزان (نقاط الانعكاس)'
+        },
+        {
+          q: 'شعاع ضوئي ينتقل من زجاج (معامل انكساره أعلى) إلى ماء (معامل انكساره أقل). متى يحدث انعكاس كلي داخلي؟',
+          opts: [
+            'عندما تكون زاوية السقوط في الزجاج أكبر من الزاوية الحرجة بين الزجاج والماء',
+            'دائماً ما دام الشعاع قادماً من وسط أكبر معامل انكسار لأقل',
+            'عندما تكون زاوية السقوط في الماء أكبر من الزاوية الحرجة',
+            'عندما يسقط عمودياً على السطح الفاصل بين الوسطين'
+          ],
+          correct: 'عندما تكون زاوية السقوط في الزجاج أكبر من الزاوية الحرجة بين الزجاج والماء'
+        },
+        {
+          q: 'لماذا تُصمم الوسائد الهوائية في السيارات لتنفخ وتفرغ الهواء تدريجياً عند التصادم؟',
+          opts: [
+            'لإطالة زمن توقف الراكب فتقل القوة المتوسطة المؤثرة عليه لنفس التغير في الزخم',
+            'لزيادة التغير في كمية التحرك فتقل سرعة السيارة أسرع',
+            'لجعل التصادم مرناً تماماً فلا يفقد الراكب أي طاقة حركية',
+            'لإلغاء أثر القصور الذاتي للراكب تماماً'
+          ],
+          correct: 'لإطالة زمن توقف الراكب فتقل القوة المتوسطة المؤثرة عليه لنفس التغير في الزخم'
+        },
+        {
+          q: 'في موجة موقوفة على وتر مشدود، ما المسافة بين بطن متتالي وعقدة متتالية تليه مباشرة؟',
+          opts: [
+            'ربع الطول الموجي (λ / 4)',
+            'نصف الطول الموجي (λ / 2)',
+            'طول موجي كامل (λ)',
+            'ثلاثة أرباع الطول الموجي (3λ / 4)'
+          ],
+          correct: 'ربع الطول الموجي (λ / 4)'
+        },
+        {
+          q: 'إذا زادت سرعة جسم متحرك إلى الضعف مع ثبات كتلته، ما النتيجة الأدق؟',
+          opts: [
+            'يتضاعف زخمه الخطي للضعف وتزداد طاقته الحركية إلى أربعة أمثالها',
+            'يتضاعف زخمه وطاقته الحركية معاً إلى الضعف',
+            'تتضاعف طاقته الحركية أربع مرات ويبقى زخمه ثابتاً',
+            'يزداد زخمه إلى أربعة أمثاله ويتضاعف سرعته'
+          ],
+          correct: 'يتضاعف زخمه الخطي للضعف وتزداد طاقته الحركية إلى أربعة أمثالها'
+        },
+        {
+          q: 'أي مما يلي يمثل الفارق الأدق بين الدفع (J) والقوة المحصلة (F)؟',
+          opts: [
+            'الدفع يساوي حاصل ضرب القوة المتوسطة في زمن تأثيرها ويساوي التغير في الزخم',
+            'الدفع هو القوة نفسها عندما تكون ثابتة الاتجاه فقط',
+            'الدفع كمية قياسية بينما القوة كمية متجهة',
+            'الدفع يظهر فقط في التصادمات غير المرنة'
+          ],
+          correct: 'الدفع يساوي حاصل ضرب القوة المتوسطة في زمن تأثيرها ويساوي التغير في الزخم'
+        }
+      ],
+      math: [
+        {
+          q: 'في المتتابعة الهندسية، إذا كان الحد الأول (أ1) ومجموع حدودها اللانهائية موجوداً، فما الشرط الأدق؟',
+          opts: [
+            'أن تكون القيمة المطلقة للأساس أقل من الواحد (|ر| < 1)',
+            'أن يكون الأساس موجباً دائماً حتى لو كان أكبر من 1',
+            'أن يكون الأساس يساوي صفراً',
+            'أن تكون المتتابعة متزايدة بلا حدود'
+          ],
+          correct: 'أن تكون القيمة المطلقة للأساس أقل من الواحد (|ر| < 1)'
+        },
+        {
+          q: 'مرافق العدد المركب (ع = أ + ب ت) هو (أ - ب ت). أي عبارة أدق حول علاقتهما؟',
+          opts: [
+            'مجموعهما حقيقي صرف وحاصل ضربهما يساوي (أ² + ب²) وهو عدد حقيقي غير سالب',
+            'حاصل ضربهما يساوي (أ² - ب²) دائماً',
+            'مجموعهما يساوي 2 ب ت دائماً',
+            'لهما السعة نفسها والاتجاه نفسه في المستوى المركب'
+          ],
+          correct: 'مجموعهما حقيقي صرف وحاصل ضربهما يساوي (أ² + ب²) وهو عدد حقيقي غير سالب'
+        },
+        {
+          q: 'مستقيمان في المستوى الإحداثي حاصل ضرب ميليهما يساوي (-1). ما الاستنتاج الأدق؟',
+          opts: [
+            'المستقيمان متعامدان بشرط ألا يكون أحدهما أفقياً والآخر رأسياً',
+            'المستقيمان متوازيان ومتطابقان',
+            'المستقيمان متقاطعان بزاوية حادة فقط',
+            'أحدهما يمر بنقطة الأصل بالضرورة'
+          ],
+          correct: 'المستقيمان متعامدان بشرط ألا يكون أحدهما أفقياً والآخر رأسياً'
+        },
+        {
+          q: 'في مفكوك (س + ص)ⁿ حيث ن عدد صحيح موجب، ماذا يمثل مجموع معاملات الحدود؟',
+          opts: [
+            'يساوي 2ⁿ ويمكن إيجاده بالتعويض عن س = 1 و ص = 1',
+            'يساوي ن² دائماً',
+            'يساوي ن! مضروباً في 2',
+            'يعتمد على قيمة س و ص المعطاة في السؤال'
+          ],
+          correct: 'يساوي 2ⁿ ويمكن إيجاده بالتعويض عن س = 1 و ص = 1'
+        },
+        {
+          q: 'إذا كان باقي قسمة د(س) على (س - 3) يساوي صفراً، فما العبارة الأدق؟',
+          opts: [
+            '(س - 3) عامل من عوامل د(س) و د(3) = 0',
+            'د(س) تقبل القسمة على (س + 3) بباقي صفر',
+            'المقدار د(3) يساوي 3 دائماً',
+            'كثيرة الحدود ليس لها جذور حقيقية'
+          ],
+          correct: '(س - 3) عامل من عوامل د(س) و د(3) = 0'
+        },
+        {
+          q: 'عند ضرب طرفي متباينة حقيقية في عدد سالب، لماذا نعكس رمز التباين؟',
+          opts: [
+            'لأن الترتيب العددي للأعداد ينعكس على خط الأعداد عند ضربه في سالب',
+            'لأن العدد السالب يغير إشارة المتغير فقط دون الأعداد',
+            'لتجنب ظهور كسور في الطرف الأيمن',
+            'قاعدة شكلية لا ترتبط بقيمة الأعداد'
+          ],
+          correct: 'لأن الترتيب العددي للأعداد ينعكس على خط الأعداد عند ضربه في سالب'
+        },
+        {
+          q: 'معادلة دائرة صورتها القياسية (س - 2)² + (ص + 5)² = 9. ما الوصف الأدق؟',
+          opts: [
+            'مركزها (2 ، -5) ونصف قطرها يساوي 3 وحدات',
+            'مركزها (-2 ، 5) ونصف قطرها يساوي 9 وحدات',
+            'مركزها (2 ، 5) ونصف قطرها يساوي 3 وحدات',
+            'مركزها (-2 ، -5) ونصف قطرها يساوي 81 وحدة'
+          ],
+          correct: 'مركزها (2 ، -5) ونصف قطرها يساوي 3 وحدات'
+        },
+        {
+          q: 'في المتتابعة الحسابية، الحد النوني هو حₙ = أ + (ن - 1)د. ما الذي يحدد تزايدها؟',
+          opts: [
+            'أن يكون الأساس موجباً (د > 0) بغض النظر عن إشارة الحد الأول',
+            'أن يكون الحد الأول موجباً فقط',
+            'أن يكون (ن - 1) عدداً زوجياً',
+            'أن يكون الأساس أصغر من الحد الأول'
+          ],
+          correct: 'أن يكون الأساس موجباً (د > 0) بغض النظر عن إشارة الحد الأول'
+        },
+        {
+          q: 'قيمة ت⁴ في مجموعة الأعداد المركبة تساوي:',
+          opts: [
+            '1 لأن ت² = -1 وبتربيع الطرفين ينتج (-1)² = 1',
+            '-1 لأن الأس زوجي',
+            'ت لأنها دورة رابعة',
+            '-ت لأنها سالبة'
+          ],
+          correct: '1 لأن ت² = -1 وبتربيع الطرفين ينتج (-1)² = 1'
+        },
+        {
+          q: 'إذا كان البعد بين مركزي دائرتين يساوي الفرق المطلق بين نصفي قطريهما، فهما:',
+          opts: [
+            'متماستان من الداخل في نقطة واحدة',
+            'متماستان من الخارج في نقطة واحدة',
+            'متقاطعتان في نقطتين',
+            'متباعدتان تماماً'
+          ],
+          correct: 'متماستان من الداخل في نقطة واحدة'
+        }
       ],
       chemistry: [
-        { q: 'التحويل من الدرجة السيليزية إلى كلفن يتم عبر:', opts: ['T(K) = t(°C) + 273', 'T(K) = t(°C) - 273', 'T(K) = 273 / t'], correct: 'T(K) = t(°C) + 273' },
-        { q: 'يحدث اتزان السائل والبخار في:', opts: ['إناء مغلق عند تساوي سرعة التبخر والتكاثف', 'إناء مفتوح دائماً', 'حالة التجمد فقط'], correct: 'إناء مغلق عند تساوي سرعة التبخر والتكاثف' },
-        { q: 'ينحرف الغاز الحقيقي عن السلوك المثالي بوضوح عند:', opts: ['الضغط العالي والحرارة المنخفضة', 'الضغط المنخفض والحرارة العالية', 'انعدام الحجم تماماً'], correct: 'الضغط العالي والحرارة المنخفضة' },
-        { q: 'قانون هنري يربط ذائبية الغاز في السائل بـ:', opts: ['ضغط الغاز فوق السائل', 'لون المذيب', 'حجم الإناء'], correct: 'ضغط الغاز فوق السائل' },
-        { q: 'ارتفاع درجة الغليان وانخفاض التجمد من الخواص التي تعتمد على:', opts: ['عدد جسيمات المذاب لا نوعها', 'لون المحلول فقط', 'شكل الكأس'], correct: 'عدد جسيمات المذاب لا نوعها' },
-        { q: 'في التفاعل الطارد للحرارة تكون قيمة ΔH:', opts: ['سالبة (ΔH < 0)', 'موجبة دائماً', 'تساوي صفراً دائماً'], correct: 'سالبة (ΔH < 0)' },
-        { q: 'قلب المعادلة الكيميائية الحرارية يؤدي إلى:', opts: ['عكس إشارة ΔH', 'مضاعفة ΔH دائماً', 'جعل ΔH صفراً'], correct: 'عكس إشارة ΔH' },
-        { q: 'ينص قانون هس على أن التغير في الإنثالبي:', opts: ['ثابت سواء تم في خطوة واحدة أو عدة خطوات', 'يتغير حسب شكل الوعاء', 'يساوي صفراً دائماً'], correct: 'ثابت سواء تم في خطوة واحدة أو عدة خطوات' },
-        { q: 'في أي خلية كهروكيميائية تحدث الأكسدة عند:', opts: ['الأنود', 'الكاثود', 'القطب المحايد'], correct: 'الأنود' },
-        { q: 'في تنقية الفلزات بالتحليل الكهربي، يوضع الفلز غير النقي عند:', opts: ['الأنود', 'الكاثود', 'المحلول فقط'], correct: 'الأنود' },
-        { q: 'العامل الحفاز في التفاعل الكيميائي يعمل على:', opts: ['خفض طاقة التنشيط وزيادة سرعة التفاعل', 'تغيير قيمة ΔH للتفاعل', 'استهلاكه بالكامل'], correct: 'خفض طاقة التنشيط وزيادة سرعة التفاعل' },
-        { q: 'ثابت حاصل الإذابة (K_sp) للأملاح شحيحة الذوبان يعتمد أساساً على:', opts: ['درجة الحرارة', 'لون الملح', 'حجم الماء المضاف'], correct: 'درجة الحرارة' }
+        {
+          q: 'لماذا ينحرف الغاز الحقيقي عن سلوك الغاز المثالي عند الضغط المرتفع والحرارة المنخفضة؟',
+          opts: [
+            'لتقارب الجسيمات فتصبح قوى التجاذب وحجم الجسيمات مؤثرين مقارنة بالمسافات',
+            'لأن كتلة الجسيمات تتضاعف بزيادة الضغط',
+            'لأن الغاز يتحول فوراً إلى مادة صلبة مثالية',
+            'لأن قانون الغاز المثالي لا يعمل إلا في درجات الحرارة السالبة'
+          ],
+          correct: 'لتقارب الجسيمات فتصبح قوى التجاذب وحجم الجسيمات مؤثرين مقارنة بالمسافات'
+        },
+        {
+          q: 'في الاتزان الديناميكي بين سائل وبخاره في وعاء مغلق، ما العبارة الأدق؟',
+          opts: [
+            'تتساوى سرعة التبخر وسرعة التكثف وتثبت الخصائص العيانية دون توقف الحركة',
+            'تتوقف عمليتا التبخر والتكاثف تماماً عند الوصول للاتزان',
+            'تصبح كمية البخار دائماً أكبر من كمية السائل',
+            'يحدث الاتزان فقط عند درجة الغليان القياسية للماء'
+          ],
+          correct: 'تتساوى سرعة التبخر وسرعة التكثف وتثبت الخصائص العيانية دون توقف الحركة'
+        },
+        {
+          q: 'ما الفارق الأدق بين الخواص الجامعة للمحاليل والخواص الأخرى؟',
+          opts: [
+            'تعتمد على عدد جسيمات المذاب المتفككة/المذابة في المحلول لا على هويتها الكيميائية',
+            'تعتمد على لون المذاب ورائحته فقط',
+            'تعتمد على حجم الإناء المستخدم في التحضير',
+            'تظهر فقط في المحاليل غير الإلكتروليتية'
+          ],
+          correct: 'تعتمد على عدد جسيمات المذاب المتفككة/المذابة في المحلول لا على هويتها الكيميائية'
+        },
+        {
+          q: 'تفاعل كيميائي حراري قيمة ΔH له سالبة (-120 kJ). ما العبارة الأدق؟',
+          opts: [
+            'التفاعل طارد للحرارة ومحتوى الطاقة للنواتج أقل من المتفاعلات',
+            'التفاعل ماص للحرارة ويحتاج تسخيناً مستمراً لكي يستمر',
+            'التفاعل لا يصاحبه أي تغير في درجة حرارة الوسط',
+            'قيمة ΔH للتفاعل العكسي تساوي -120 kJ أيضاً'
+          ],
+          correct: 'التفاعل طارد للحرارة ومحتوى الطاقة للنواتج أقل من المتفاعلات'
+        },
+        {
+          q: 'ينص قانون هس على أن التغير في الإنثالبي (ΔH) لتفاعل ما:',
+          opts: [
+            'يعتمد على الحالة الابتدائية والنهائية فقط ولا يتأثر بعدد خطوات المسار',
+            'يزداد كلما قسمنا التفاعل إلى خطوات أكثر',
+            'يساوي صفراً في أي دورة تفاعلات مغلقة لا، بل مجموع التغيرات في دورة مغلقة صفر',
+            'يتغير بتغير شكل وعاء التفاعل فقط'
+          ],
+          correct: 'يعتمد على الحالة الابتدائية والنهائية فقط ولا يتأثر بعدد خطوات المسار'
+        },
+        {
+          q: 'في الخلايا الكهروكيميائية (الجلفانية والتحليلية)، أي وصف أدق؟',
+          opts: [
+            'تحدث الأكسدة دائماً عند الأنود والاختزال دائماً عند الكاثود',
+            'الأنود دائماً سالب الشحنة والكاثود دائماً موجب الشحنة في كل الخلايا',
+            'تحدث الأكسدة عند الكاثود في الخلايا الجلفانية فقط',
+            'لا يحدث انتقال للإلكترونات في الخلايا التحليلية'
+          ],
+          correct: 'تحدث الأكسدة دائماً عند الأنود والاختزال دائماً عند الكاثود'
+        },
+        {
+          q: 'ما الدور الأدق للعامل الحفاز في تفاعل متزن؟',
+          opts: [
+            'يزيد سرعة التفاعلين الطردي والعكسي بالمقدار نفسه فيصل للاتزان أسرع دون تغيير موقعه',
+            'يزيح موضع الاتزان نحو النواتج ويزيد قيمة ثابت الاتزان K_eq',
+            'يغير قيمة ΔH للتفاعل ليجعله طارداً للحرارة',
+            'يُستهلك بالكامل مع نهاية التفاعل'
+          ],
+          correct: 'يزيد سرعة التفاعلين الطردي والعكسي بالمقدار نفسه فيصل للاتزان أسرع دون تغيير موقعه'
+        },
+        {
+          q: 'عند إضافة مذاب غير متطاير إلى مذيب نقي، كيف تتغير درجة الغليان والتجمد؟',
+          opts: [
+            'ترتفع درجة الغليان وتنخفض درجة التجمد للمحلول مقارنة بالمذيب النقي',
+            'تنخفض درجة الغليان وترتفع درجة التجمد معاً',
+            'ترتفع كل من درجة الغليان والتجمد معاً',
+            'لا تتغير أي منهما لأن المذاب غير متطاير'
+          ],
+          correct: 'ترتفع درجة الغليان وتنخفض درجة التجمد للمحلول مقارنة بالمذيب النقي'
+        },
+        {
+          q: 'يتناسب تركيز الغاز الذائب في سائل طردياً مع ضغط ذلك الغاز فوق السائل عند ثبات الحرارة. يُعرف هذا بـ:',
+          opts: [
+            'قانون هنري',
+            'قانون بويل',
+            'قانون شارل',
+            'قانون راؤول للضغط الجزئي'
+          ],
+          correct: 'قانون هنري'
+        },
+        {
+          q: 'لتحويل درجة الحرارة من مقياس سلسيوس (°C) إلى كلفن (K) نستخدم العلاقة الأدق:',
+          opts: [
+            'T(K) = t(°C) + 273.15 (أو + 273 في المسائل المبسطة)',
+            'T(K) = t(°C) - 273',
+            'T(K) = (9/5)t + 32',
+            'T(K) = 273 - t(°C)'
+          ],
+          correct: 'T(K) = t(°C) + 273.15 (أو + 273 في المسائل المبسطة)'
+        }
       ],
       arabic: [
-        { q: 'الهدف الأساسي من دراسة النحو في اللغة العربية هو:', opts: ['ضبط أواخر الكلم وفهم المعنى بدقة', 'حفظ الأشعار دون فهم', 'ترجمة النصوص الإنجليزية'], correct: 'ضبط أواخر الكلم وفهم المعنى بدقة' },
-        { q: 'البلاغة تهتم بـ:', opts: ['مطابقة الكلام لمقتضى الحال وجمال الأسلوب', 'إعراب الجمل فقط', 'عد الحروف'], correct: 'مطابقة الكلام لمقتضى الحال وجمال الأسلوب' },
-        { q: 'التشبيه البليغ يجمع بين:', opts: ['المشبه والمشبه به فقط', 'الأداة ووجه الشبه فقط', 'القافية والوزن فقط'], correct: 'المشبه والمشبه به فقط' },
-        { q: 'عند قراءة نص أدبي، يساعد تحديد الفكرة العامة على:', opts: ['فهم السياق والربط بين الفقرات', 'تجاهل المعاني الضمنية', 'حفظ الأبيات خطأً'], correct: 'فهم السياق والربط بين الفقرات' },
-        { q: 'الاستفهام البلاغي قد يفيد:', opts: ['النفي أو التعجب أو التقرير حسب السياق', 'الاستفهام الحقيقي فقط', 'النداء دائماً'], correct: 'النفي أو التعجب أو التقرير حسب السياق' },
-        { q: 'الأسلوب الإنشائي الطلبي يشمل:', opts: ['الأمر والنهي والاستفهام والنداء والتمني', 'الخبر المثبت فقط', 'الجملة الاسمية فقط'], correct: 'الأمر والنهي والاستفهام والنداء والتمني' },
-        { q: 'في التعبير المنظم، تسلسل الأفكار يحقق:', opts: ['وضوح المعنى وسلاسة الانتقال', 'تكرار الجمل بلا هدف', 'غموض الفكرة'], correct: 'وضوح المعنى وسلاسة الانتقال' },
-        { q: 'المقارنة بين المدارس الأدبية تساعد على:', opts: ['التمييز بين السمات الفنية لكل مدرسة', 'إهمال النصوص', 'خلط العصور'], correct: 'التمييز بين السمات الفنية لكل مدرسة' },
-        { q: 'الضبط الصحيح للكلمة في السياق يعتمد على:', opts: ['موقعها الإعرابي ونوع العامل فيها', 'طول الكلمة فقط', 'عدد حروفها'], correct: 'موقعها الإعرابي ونوع العامل فيها' },
-        { q: 'أفضل أسلوب للمراجعة قبل الامتحان هو:', opts: ['الجمع بين فهم القاعدة وحل التدريبات', 'القراءة السطحية السريعة فقط', 'ترك النحو والبلاغة'], correct: 'الجمع بين فهم القاعدة وحل التدريبات' },
-        { q: 'الكناية تعبر عن معنى يمكن إرادة لازمه مع:', opts: ['جواز إرادة المعنى الأصلي', 'استحالة المعنى الأصلي دائماً', 'حذف الموصوف دائماً'], correct: 'جواز إرادة المعنى الأصلي' },
-        { q: 'المحسنات البديعية اللفظية مثل الجناس تعطي:', opts: ['جرساً موسيقياً يجذب الانتباه', 'تغييراً في الإعراب', 'حذفاً للخبر'], correct: 'جرساً موسيقياً يجذب الانتباه' }
+        {
+          q: 'إذا جاء الاستفهام في سياق يفيد إنكار وقوع الفعل واستبعاد حدوثه، فما غرضه البلاغي الأدق؟',
+          opts: [
+            'النفي الضمني المؤكد لعدم صحة ما يُستفهم عنه',
+            'الالتماس والرجاء لأن المخاطب أقل منزلة',
+            'التمني لأن الأمر مستحيل الحدوث',
+            'التخيير بين أمرين متكافئين'
+          ],
+          correct: 'النفي الضمني المؤكد لعدم صحة ما يُستفهم عنه'
+        },
+        {
+          q: 'ما الفارق الأدق بين التشبيه البليغ والاستعارة التصريحية؟',
+          opts: [
+            'في التشبيه البليغ يُذكر المشبه والمشبه به معاً، بينما في التصريحية يُحذف المشبه ويُصرح بالمشبه به',
+            'التشبيه البليغ يعتمد على الخيال فقط والاستعارة تعتمد على الحقيقة',
+            'الاستعارة التصريحية تذكر الأداة ووجه الشبه بينما التشبيه البليغ يحذفهما',
+            'لا فرق بينهما في البلاغة العربية'
+          ],
+          correct: 'في التشبيه البليغ يُذكر المشبه والمشبه به معاً، بينما في التصريحية يُحذف المشبه ويُصرح بالمشبه به'
+        },
+        {
+          q: 'ما القيمة الفنية الأدق للكناية في البلاغة العربية؟',
+          opts: [
+            'تقديم المعنى مصحوباً بدليله في إيجاز وتصوير مع جواز إرادة المعنى الأصلي',
+            'نفي المعنى الأصلي استحالةً كما في المجاز المرسل',
+            'الإكثار من المحسنات اللفظية دون مراعاة للمعنى',
+            'تحويل الجملة الخبرية إلى إنشائية دائماً'
+          ],
+          correct: 'تقديم المعنى مصحوباً بدليله في إيجاز وتصوير مع جواز إرادة المعنى الأصلي'
+        },
+        {
+          q: 'أي مما يلي يُعد من الأساليب الإنشائية غير الطلبية؟',
+          opts: [
+            'أسلوب التعجب والمدح والذم والقسم',
+            'الأمر والنهي والاستفهام والنداء',
+            'الخبر المثبت والخبر المنفي المؤكد بالقسم',
+            'الجملة الاسمية التي خبرها مفرد'
+          ],
+          correct: 'أسلوب التعجب والمدح والذم والقسم'
+        },
+        {
+          q: 'عند ضبط أواخر الكلمات في جملة عربية، يعتمد الإعراب الصحيح بالدرجة الأولى على:',
+          opts: [
+            'الوظيفة النحوية للكلمة داخل التركيب ونوع العامل المؤثر فيها',
+            'عدد حروف الكلمة وما إذا كانت اسم علم أم نكرة فقط',
+            'موقع الكلمة في بداية السطر الطباعي',
+            'وجود حرف مد في وسط الكلمة'
+          ],
+          correct: 'الوظيفة النحوية للكلمة داخل التركيب ونوع العامل المؤثر فيها'
+        },
+        {
+          q: 'ما المعيار الأدق للحكم على جودة نص أدبي من حيث البناء الفكري؟',
+          opts: [
+            'ترابط الأفكار وتدرجها المنطقي ووضوح الفكرة الكلية وخدمتها للعاطفة',
+            'طول الجمل وكثرة المترادفات المتشابهة',
+            'الاعتماد على السجع المتكلف في كل فقرة',
+            'فصل كل فقرة عن الأخرى تماماً لتبدو مستقلة'
+          ],
+          correct: 'ترابط الأفكار وتدرجها المنطقي ووضوح الفكرة الكلية وخدمتها للعاطفة'
+        },
+        {
+          q: 'الجناس التام يحدث عندما تتفق الكلمتان في:',
+          opts: [
+            'نوع الحروف وشكلها وعددها وترتيبها مع اختلاف المعنى',
+            'المعنى فقط مع اختلاف الحروف',
+            'الحرف الأول والأخير فقط دون بقية الحروف',
+            'الوزن الشعري دون اتفاق في الحروف'
+          ],
+          correct: 'نوع الحروف وشكلها وعددها وترتيبها مع اختلاف المعنى'
+        },
+        {
+          q: 'أسلوب القصر يفيد التخصيص والتوكيد. أي صورة من الصور التالية تُعد أسلوب قصر؟',
+          opts: [
+            'النفي بـ (ما) والاستثناء بـ (إلا)، أو تعريف الطرفين، أو التقديم والتأخير',
+            'النداء بـ (يا) متبوعاً بفعل أمر فقط',
+            'الجملة الشرطية غير الجازمة الخالية من أداة حصر',
+            'إسناد الفعل إلى ضمير الجماعة'
+          ],
+          correct: 'النفي بـ (ما) والاستثناء بـ (إلا)، أو تعريف الطرفين، أو التقديم والتأخير'
+        },
+        {
+          q: 'عند تحليل نص معلوماتي أو مقالي، ما الخطوة الأدق لفهم موقف الكاتب؟',
+          opts: [
+            'التمييز بين الحقيقة والادعاء أو الرأي، ومتابعة الأدلة والقرائن التي يوظفها',
+            'حفظ الكلمات الصعبة فقط دون ربطها بالفقرات',
+            'الاعتماد على العنوان وحده دون قراءة الخاتمة',
+            'تجاهل أدوات الربط والتعليل مثل (لأن ونتيجة لذلك)'
+          ],
+          correct: 'التمييز بين الحقيقة والادعاء أو الرأي، ومتابعة الأدلة والقرائن التي يوظفها'
+        },
+        {
+          q: 'أي عبارة تصف العلاقة بين النحو والبلاغة بدقة؟',
+          opts: [
+            'النحو يضبط صحة التركيب وسلامة اللغة، والبلاغة ترتقي بالأسلوب ليطابق مقتضى الحال ويؤثر',
+            'البلاغة تلغي قواعد النحو عند الرغبة في الإيجاز',
+            'النحو يختص بالشعر فقط والبلاغة تختص بالنثر فقط',
+            'كلاهما يبحث في أصل اشتقاق الكلمات في المعاجم فقط'
+          ],
+          correct: 'النحو يضبط صحة التركيب وسلامة اللغة، والبلاغة ترتقي بالأسلوب ليطابق مقتضى الحال ويؤثر'
+        }
       ]
     };
 
@@ -1577,8 +2085,8 @@
       return copy;
     }
 
-    function buildRandomQuiz(sub, subName) {
-      var bank = QUESTION_BANKS[sub] || [];
+    function buildTrickyQuiz(sub, subName) {
+      var bank = TRICKY_BANKS[sub] || [];
       var selected = [];
       var shuffledBank = shuffleArray(bank);
 
@@ -1593,11 +2101,16 @@
 
       var extraIdx = 1;
       while (selected.length < 10) {
-        var corr = 'المفهوم الصحيح رقم ' + extraIdx + ' في ' + subName;
+        var bestOpt = 'التفسير الأدق الذي يربط المفهوم بالشرط العلمي في ' + subName + ' رقم ' + extraIdx;
         selected.push({
-          q: 'سؤال مراجعة إضافي (' + extraIdx + ') في ' + subName + ':',
-          opts: shuffleArray([corr, 'اختيار غير صحيح أ', 'اختيار غير صحيح ب']),
-          correct: corr
+          q: 'سؤال رخم (' + extraIdx + ') في ' + subName + ': أي اختيار يمثل الفهم الأدق؟',
+          opts: shuffleArray([
+            bestOpt,
+            'عبارة تبدو صحيحة جزئياً لكنها تعمم بلا قيد',
+            'عبارة تخلط بين السبب والنتيجة في الحالة نفسها',
+            'عبارة صحيحة في حالة خاصة فقط وتُعمم خطأً'
+          ]),
+          correct: bestOpt
         });
         extraIdx++;
       }
@@ -1642,8 +2155,8 @@
       activeQuizSub = sub;
       activeQuizSubName = subName;
       var titleEl = document.getElementById('quizTitle');
-      if (titleEl) titleEl.textContent = '📝 كويز ' + subName + ' — ' + studentName + ' (النجاح من 7/10 = +25 بوينت)';
-      currentRoundQuestions = buildRandomQuiz(sub, subName);
+      if (titleEl) titleEl.textContent = '📝 كويز ' + subName + ' — اختر الإجابة الأدق (+25 بوينت)';
+      currentRoundQuestions = buildTrickyQuiz(sub, subName);
       renderQuizQuestions();
       var modal = document.getElementById('quizModal');
       if (modal) modal.classList.add('active');
@@ -1651,7 +2164,7 @@
 
     function retryWithNewQuestions() {
       if (!activeQuizSub) return;
-      currentRoundQuestions = buildRandomQuiz(activeQuizSub, activeQuizSubName);
+      currentRoundQuestions = buildTrickyQuiz(activeQuizSub, activeQuizSubName);
       renderQuizQuestions();
       var modal = document.getElementById('quizModal');
       if (modal) modal.scrollTo(0, 0);
@@ -1685,28 +2198,30 @@
           points += QUIZ_REWARD_POINTS;
           saveState();
           refreshHeaderAndCards();
-          if (resBox) resBox.textContent = '🎉 عاش يا ' + studentName + '! جبت ' + score + ' من 10. خدت +' + QUIZ_REWARD_POINTS + ' بوينت!';
+          if (resBox) resBox.textContent = '🎉 عاش يا ' + studentName + '! جبت ' + score + ' من 10 في الأسئلة الرخمة. خدت +' + QUIZ_REWARD_POINTS + ' بوينت!';
         } else {
-          if (resBox) resBox.textContent = '✅ ممتاز يا ' + studentName + '! جبت ' + score + ' من 10. المادة متقفلة ومضاف بوينتسها مسبقاً.';
+          if (resBox) resBox.textContent = '✅ ممتاز يا ' + studentName + '! جبت ' + score + ' من 10.';
         }
         if (retryBtn) retryBtn.style.display = 'none';
       } else {
         if (resBox) {
           resBox.className = 'quiz-result fail';
-          resBox.textContent = '❌ جبت ' + score + ' من 10 يا ' + studentName + ' — النجاح من 7. جرب إعادة المحاولة بأسئلة جديدة!';
+          resBox.textContent = '❌ جبت ' + score + ' من 10 يا ' + studentName + ' — المطلوب 7/10. ركز في الأدق وجرب بأسئلة جديدة!';
         }
         if (retryBtn) retryBtn.style.display = 'block';
       }
     }
 
+    /* محرك الألعاب المحسّن */
     var canvas = document.getElementById('playCanvas');
     var ctx = canvas ? canvas.getContext('2d') : null;
     var activeGameTimer = null;
     var activeSessionTimer = null;
     var remainingSessionSecs = MAX_SESSION_SECONDS;
     var dirX = 0;
+    var jumpRequested = false;
+    var slashRequested = false;
     var reflexTarget = null;
-    var fightCooldown = 0;
     var particles = [];
 
     function formatMinSec(sec) {
@@ -1725,6 +2240,8 @@
         activeSessionTimer = null;
       }
       dirX = 0;
+      jumpRequested = false;
+      slashRequested = false;
       reflexTarget = null;
       particles = [];
     }
@@ -1738,13 +2255,13 @@
     function spawnParticles(x, y, color, count) {
       for (var i = 0; i < count; i++) {
         var ang = Math.random() * Math.PI * 2;
-        var spd = 1.2 + Math.random() * 3.2;
+        var spd = 1.5 + Math.random() * 3.8;
         particles.push({
           x: x,
           y: y,
           vx: Math.cos(ang) * spd,
           vy: Math.sin(ang) * spd,
-          life: 18 + Math.floor(Math.random() * 12),
+          life: 18 + Math.floor(Math.random() * 14),
           color: color
         });
       }
@@ -1756,15 +2273,48 @@
         p.x += p.vx;
         p.y += p.vy;
         p.life--;
-        ctx.globalAlpha = Math.max(0, p.life / 25);
+        ctx.globalAlpha = Math.max(0, p.life / 26);
         ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, 4, 4);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
         if (p.life <= 0) particles.splice(i, 1);
       }
       ctx.globalAlpha = 1;
     }
 
-    function buildControls(mode, onPunch) {
+    function drawRunnerCharacter(x, y, vy, tint) {
+      ctx.save();
+      ctx.translate(x, y);
+      // ظل أرضي
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath();
+      ctx.ellipse(0, 22, 16, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // الجسم
+      ctx.fillStyle = tint || '#38bdf8';
+      ctx.fillRect(-10, -14, 20, 22);
+      // الرأس
+      ctx.beginPath();
+      ctx.arc(0, -22, 9, 0, Math.PI * 2);
+      ctx.fillStyle = '#fde68a';
+      ctx.fill();
+      // عصابة / وشاح حركة
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-9, -26, 18, 4);
+      // أرجل متحركة
+      var legSwing = Math.sin(Date.now() * 0.02) * (vy === 0 ? 7 : 3);
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-4, 8); ctx.lineTo(-4 + legSwing, 21);
+      ctx.moveTo(4, 8); ctx.lineTo(4 - legSwing, 21);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function buildControls(mode) {
       var row = document.getElementById('controlsRow');
       if (!row) return;
       row.innerHTML = '';
@@ -1773,7 +2323,7 @@
         var info = document.createElement('span');
         info.style.color = '#cbd5e1';
         info.style.fontSize = '0.86rem';
-        info.textContent = 'اضغط أو المس الهدف الدائري المضيء داخل اللوحة بسرعة!';
+        info.textContent = 'المس أو اضغط على الهدف المضيء داخل الشاشة بسرعة!';
         row.appendChild(info);
         return;
       }
@@ -1797,13 +2347,22 @@
       row.appendChild(leftB);
       row.appendChild(rightB);
 
-      if (mode === 'fight' && typeof onPunch === 'function') {
-        var hitB = document.createElement('button');
-        hitB.type = 'button';
-        hitB.className = 'pad-btn fight-hit';
-        hitB.textContent = '👊 ضربة';
-        hitB.onclick = onPunch;
-        row.appendChild(hitB);
+      if (mode === 'traps') {
+        var jumpB = document.createElement('button');
+        jumpB.type = 'button';
+        jumpB.className = 'pad-btn jump-btn';
+        jumpB.textContent = '⬆️ قفزة';
+        jumpB.onpointerdown = function () { jumpRequested = true; };
+        row.appendChild(jumpB);
+      }
+
+      if (mode === 'knife') {
+        var atkB = document.createElement('button');
+        atkB.type = 'button';
+        atkB.className = 'pad-btn fight-hit';
+        atkB.textContent = '🗡️ ضربة سكين';
+        atkB.onpointerdown = function () { slashRequested = true; };
+        row.appendChild(atkB);
       }
     }
 
@@ -1828,7 +2387,7 @@
 
       if (titleEl) titleEl.textContent = titleText;
       if (sessionEl) sessionEl.textContent = '⏳ متبقي الجلسة: ' + formatMinSec(remainingSessionSecs);
-      if (noteEl) noteEl.textContent = 'جولة ممتعة! أقصى وقت لعب متواصل 25 دقيقة عشان ترجع تذاكر.';
+      if (noteEl) noteEl.textContent = 'أقصى وقت لعب متواصل 25 دقيقة عشان ترجع تذاكر!';
       if (modal) modal.classList.add('active');
 
       activeSessionTimer = setInterval(function () {
@@ -1841,23 +2400,265 @@
         }
       }, 1000);
 
-      if (gameKey === 'moto_car') runLaneChallenger('moto_car');
-      else if (gameKey === 'neon_dash') runLaneChallenger('neon_dash');
-      else if (gameKey === 'grand_arena') runGrandArena();
-      else if (gameKey === 'fight') runFightArena();
+      if (gameKey === 'trap_portal') runTrapAndPortalGame();
+      else if (gameKey === 'knife_duel') runKnifeDuelGame();
+      else if (gameKey === 'moto_car') runMotoCarGame();
+      else if (gameKey === 'neon_dash') runNeonTrapDash();
       else if (gameKey === 'stars') runStarsCatch();
       else if (gameKey === 'reflex') runReflexTap();
     }
 
-    function runLaneChallenger(variant) {
-      var lanes = [110, 270, 430];
+    /* 1. لعبة عداء الترابس والبوابات المتحركة */
+    function runTrapAndPortalGame() {
+      var groundY = 232;
+      var px = 70;
+      var py = groundY - 22;
+      var vy = 0;
+      var score = 0;
+      var gateCycle = 0;
+      var pits = [
+        { x: 220, w: 56 },
+        { x: 375, w: 64 }
+      ];
+      var spikes = [
+        { x: 165, phase: 0 },
+        { x: 325, phase: 1.5 }
+      ];
+
+      buildControls('traps');
+      var hudL = document.getElementById('hudLeft');
+      var hudR = document.getElementById('hudRight');
+      var noteEl = document.getElementById('stageNote');
+
+      activeGameTimer = setInterval(function () {
+        gateCycle += 0.035;
+        px += dirX * 4.2;
+        px = Math.max(24, Math.min(canvas.width - 24, px));
+
+        if (jumpRequested && py >= groundY - 23) {
+          vy = -9.6;
+        }
+        jumpRequested = false;
+
+        vy += 0.48;
+        py += vy;
+
+        // فحص الحفر (تراب / حفرة)
+        var overPit = false;
+        for (var p = 0; p < pits.length; p++) {
+          if (px > pits[p].x && px < pits[p].x + pits[p].w) {
+            overPit = true;
+            break;
+          }
+        }
+
+        if (!overPit && py >= groundY - 22) {
+          py = groundY - 22;
+          vy = 0;
+        }
+
+        if (py > canvas.height + 20) {
+          spawnParticles(px, canvas.height - 10, '#ef4444', 20);
+          updateAndDrawParticles();
+          clearInterval(activeGameTimer);
+          if (noteEl) noteEl.textContent = '🕳️ وقعت في حفرة! نقاطك: ' + score + ' — اضغط لعب تاني للتجربة.';
+          return;
+        }
+
+        // خلفية وخامات
+        var bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        bg.addColorStop(0, '#0f172a');
+        bg.addColorStop(1, '#050811');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // أرضية مع فتحات الحفر
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(0, groundY, pits[0].x, canvas.height - groundY);
+        ctx.fillRect(pits[0].x + pits[0].w, groundY, pits[1].x - (pits[0].x + pits[0].w), canvas.height - groundY);
+        ctx.fillRect(pits[1].x + pits[1].w, groundY, canvas.width - (pits[1].x + pits[1].w), canvas.height - groundY);
+
+        // رسم الحفر المظلمة
+        for (var k = 0; k < pits.length; k++) {
+          ctx.fillStyle = '#02040a';
+          ctx.fillRect(pits[k].x, groundY, pits[k].w, canvas.height - groundY);
+        }
+
+        // رسم الترابس / الأشواك المتحركة
+        for (var s = 0; s < spikes.length; s++) {
+          var spikeLift = Math.max(0, Math.sin(gateCycle * 2 + spikes[s].phase)) * 14;
+          var sx = spikes[s].x;
+          var sy = groundY - spikeLift;
+          ctx.fillStyle = '#f43f5e';
+          ctx.beginPath();
+          ctx.moveTo(sx - 10, groundY);
+          ctx.lineTo(sx, sy - 10);
+          ctx.lineTo(sx + 10, groundY);
+          ctx.closePath();
+          ctx.fill();
+
+          if (Math.abs(px - sx) < 15 && py > groundY - 28 - spikeLift) {
+            spawnParticles(px, py, '#f43f5e', 20);
+            updateAndDrawParticles();
+            clearInterval(activeGameTimer);
+            if (noteEl) noteEl.textContent = '⚡ لمست التراب! نقاطك: ' + score;
+            return;
+          }
+        }
+
+        // البوابة المتحركة عند نهاية المسار (تتحرك وتفتح وتقفل!)
+        var portalX = 565;
+        var portalY = 145 + Math.sin(gateCycle) * 42;
+        var portalOpen = Math.cos(gateCycle * 1.3) > -0.15;
+
+        ctx.strokeStyle = portalOpen ? '#22c55e' : '#ef4444';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(portalX - 18, portalY - 34, 36, 68);
+        ctx.fillStyle = portalOpen ? 'rgba(34, 197, 94, 0.28)' : 'rgba(239, 68, 68, 0.25)';
+        ctx.fillRect(portalX - 16, portalY - 32, 32, 64);
+
+        if (hudL) hudL.textContent = '⭐ النقاط: ' + score;
+        if (hudR) hudR.textContent = portalOpen ? '🚪 البوابة: مفتوحة' : '🔒 البوابة: مقفولة';
+
+        if (Math.abs(px - portalX) < 26 && Math.abs(py - portalY) < 42) {
+          if (portalOpen) {
+            score += 50;
+            px = 60;
+            py = groundY - 22;
+            vy = 0;
+            spawnParticles(portalX, portalY, '#22c55e', 24);
+            if (hudL) hudL.textContent = '⭐ النقاط: ' + score;
+            if (noteEl) noteEl.textContent = '🎉 عبرت البوابة المتحركة (+50)! استمر لموجة جديدة!';
+          } else {
+            spawnParticles(px, py, '#ef4444', 18);
+            updateAndDrawParticles();
+            clearInterval(activeGameTimer);
+            if (noteEl) noteEl.textContent = '🔒 البوابة كانت مقفولة وقت وصولك! نقاطك: ' + score;
+            return;
+          }
+        }
+
+        drawRunnerCharacter(px, py, vy, '#38bdf8');
+        updateAndDrawParticles();
+      }, 20);
+    }
+
+    /* 2. لعبة مواجهة السكاكين الكبرى (الماكس) */
+    function runKnifeDuelGame() {
+      var groundY = 232;
+      var px = 140;
+      var ex = 470;
+      var eDir = -1;
+      var hp = 100;
+      var enemyHp = 100;
+      var score = 0;
+      var slashTimer = 0;
+      var enemySlashTimer = 0;
+      var hitCooldown = 0;
+
+      buildControls('knife');
+      var hudL = document.getElementById('hudLeft');
+      var hudR = document.getElementById('hudRight');
+      var noteEl = document.getElementById('stageNote');
+
+      var tick = 0;
+      activeGameTimer = setInterval(function () {
+        tick++;
+        if (hitCooldown > 0) hitCooldown--;
+        if (slashTimer > 0) slashTimer--;
+        if (enemySlashTimer > 0) enemySlashTimer--;
+
+        px += dirX * 4.8;
+        px = Math.max(36, Math.min(canvas.width - 36, px));
+
+        if (slashRequested && hitCooldown === 0) {
+          slashRequested = false;
+          slashTimer = 9;
+          hitCooldown = 16;
+          if (Math.abs(px - ex) < 88) {
+            enemyHp = Math.max(0, enemyHp - 20);
+            score += 25;
+            spawnParticles(ex, groundY - 18, '#facc15', 16);
+          }
+        } else {
+          slashRequested = false;
+        }
+
+        // حركة الخصم وهجومه بالسكين
+        if (Math.abs(ex - px) > 65) {
+          ex += (px > ex ? 1 : -1) * 2.9;
+        } else if (tick % 58 === 0) {
+          enemySlashTimer = 10;
+          hp = Math.max(0, hp - 16);
+          spawnParticles(px, groundY - 18, '#ef4444', 14);
+        }
+
+        if (hudL) hudL.textContent = '❤️ صحتك: ' + hp + '% | ⭐ ' + score;
+        if (hudR) hudR.textContent = '🗡️ الخصم: ' + enemyHp + '%';
+
+        var bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        bg.addColorStop(0, '#1e1b4b');
+        bg.addColorStop(1, '#050811');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+        ctx.strokeStyle = 'rgba(248, 113, 113, 0.35)';
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(canvas.width, groundY);
+        ctx.stroke();
+
+        // اللاعب وسكينه
+        drawRunnerCharacter(px, groundY - 22, 0, '#22c55e');
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(px + 10, groundY - 16);
+        ctx.lineTo(px + (slashTimer > 0 ? 38 : 24), groundY - (slashTimer > 0 ? 28 : 16));
+        ctx.stroke();
+
+        if (slashTimer > 0) {
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(px + 22, groundY - 18, 28, -0.7, 0.7);
+          ctx.stroke();
+        }
+
+        // الخصم وسكينه
+        drawRunnerCharacter(ex, groundY - 22, 0, '#ef4444');
+        ctx.strokeStyle = '#fca5a5';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(ex - 10, groundY - 16);
+        ctx.lineTo(ex - (enemySlashTimer > 0 ? 36 : 22), groundY - (enemySlashTimer > 0 ? 26 : 16));
+        ctx.stroke();
+
+        updateAndDrawParticles();
+
+        if (enemyHp <= 0) {
+          clearInterval(activeGameTimer);
+          if (noteEl) noteEl.textContent = '👑 كسبت مواجهة السكاكين يا بطل! مجموع نقاطك: ' + score;
+        } else if (hp <= 0) {
+          clearInterval(activeGameTimer);
+          if (noteEl) noteEl.textContent = '⚔️ الخصم كسب الجولة دي — نقاطك: ' + score + '، جرب تاني!';
+        }
+      }, 20);
+    }
+
+    /* 3. لعبة الموتوسيكلات والعربيات بتفاصيل الطريق */
+    function runMotoCarGame() {
+      var lanes = [140, 320, 500];
       var laneIdx = 1;
-      var playerX = lanes[laneIdx];
-      var playerY = canvas.height - 46;
+      var px = lanes[laneIdx];
+      var py = canvas.height - 52;
       var score = 0;
       var secs = 30;
-      var speed = variant === 'neon_dash' ? 4.4 : 3.6;
-      var obstacles = [];
+      var speed = 4.2;
+      var roadStripeOffset = 0;
+      var traffic = [];
       var moveLock = 0;
 
       buildControls('lanes');
@@ -1865,100 +2666,127 @@
       var hudR = document.getElementById('hudRight');
       var noteEl = document.getElementById('stageNote');
 
-      function spawnObs() {
+      function spawnVehicle() {
         var l = Math.floor(Math.random() * 3);
-        obstacles.push({
+        traffic.push({
           x: lanes[l],
-          y: -30,
-          isMoto: variant === 'moto_car' && Math.random() < 0.45
+          y: -36,
+          isMoto: Math.random() < 0.45
         });
       }
-      spawnObs();
+      spawnVehicle();
 
       var tick = 0;
       activeGameTimer = setInterval(function () {
         tick++;
+        roadStripeOffset = (roadStripeOffset + speed * 1.4) % 40;
+
         if (tick % 50 === 0) {
           secs--;
           if (secs <= 0) {
             clearInterval(activeGameTimer);
             if (hudR) hudR.textContent = '⏱️ الجولة: 0ث';
-            if (noteEl) noteEl.textContent = '🏆 خلصت التحدي وجمعت ' + score + ' نقطة!';
+            if (noteEl) noteEl.textContent = '🏁 خلصت السباق وجمعت ' + score + ' نقطة!';
             return;
           }
           if (hudR) hudR.textContent = '⏱️ الجولة: ' + secs + 'ث';
           speed += 0.08;
         }
-        if (tick % 36 === 0) spawnObs();
+        if (tick % 34 === 0) spawnVehicle();
 
         if (moveLock > 0) moveLock--;
         if (dirX !== 0 && moveLock === 0) {
           laneIdx = Math.max(0, Math.min(2, laneIdx + dirX));
           moveLock = 9;
         }
-        playerX += (lanes[laneIdx] - playerX) * 0.28;
+        px += (lanes[laneIdx] - px) * 0.28;
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = variant === 'neon_dash' ? '#0f172a' : '#111827';
+        ctx.fillStyle = '#0f172a';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.strokeStyle = 'rgba(148,163,184,0.25)';
-        ctx.setLineDash([10, 10]);
+        // حارات الطريق
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(70, 0, canvas.width - 140, canvas.height);
+
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.45)';
+        ctx.setLineDash([18, 22]);
+        ctx.lineDashOffset = -roadStripeOffset;
         ctx.beginPath();
-        ctx.moveTo(190, 0); ctx.lineTo(190, canvas.height);
-        ctx.moveTo(350, 0); ctx.lineTo(350, canvas.height);
+        ctx.moveTo(230, 0); ctx.lineTo(230, canvas.height);
+        ctx.moveTo(410, 0); ctx.lineTo(410, canvas.height);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        ctx.fillStyle = variant === 'neon_dash' ? '#a855f7' : '#38bdf8';
-        ctx.fillRect(playerX - 18, playerY - 14, 36, 28);
+        // سيارة اللاعب + إضاءة أمامية
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(px - 20, py - 24, 40, 48);
+        ctx.fillStyle = '#bae6fd';
+        ctx.fillRect(px - 14, py - 16, 28, 12);
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.22)';
+        ctx.beginPath();
+        ctx.moveTo(px - 14, py - 24);
+        ctx.lineTo(px - 34, py - 78);
+        ctx.lineTo(px + 34, py - 78);
+        ctx.lineTo(px + 14, py - 24);
+        ctx.closePath();
+        ctx.fill();
 
-        for (var i = obstacles.length - 1; i >= 0; i--) {
-          var ob = obstacles[i];
-          ob.y += speed;
-          ctx.fillStyle = ob.isMoto ? '#f97316' : '#ef4444';
-          ctx.fillRect(ob.x - 16, ob.y - 12, 32, 24);
+        for (var i = traffic.length - 1; i >= 0; i--) {
+          var v = traffic[i];
+          v.y += speed;
 
-          if (Math.abs(ob.x - playerX) < 30 && Math.abs(ob.y - playerY) < 22) {
-            spawnParticles(playerX, playerY, '#ef4444', 18);
+          if (v.isMoto) {
+            ctx.fillStyle = '#f97316';
+            ctx.fillRect(v.x - 8, v.y - 18, 16, 36);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(v.x - 10, v.y - 14, 20, 6);
+            ctx.fillRect(v.x - 10, v.y + 8, 20, 6);
+          } else {
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(v.x - 20, v.y - 24, 40, 48);
+            ctx.fillStyle = '#fecaca';
+            ctx.fillRect(v.x - 13, v.y + 4, 26, 10);
+          }
+
+          if (Math.abs(v.x - px) < 28 && Math.abs(v.y - py) < 34) {
+            spawnParticles(px, py, '#ef4444', 20);
             updateAndDrawParticles();
             clearInterval(activeGameTimer);
-            if (noteEl) noteEl.textContent = '💥 خبطة! نتيجتك: ' + score + ' نقطة. جرب جولة تانية!';
+            if (noteEl) noteEl.textContent = '💥 اصطدام على الطريق! نقاطك: ' + score;
             return;
           }
 
-          if (ob.y > canvas.height + 24) {
+          if (v.y > canvas.height + 36) {
             score += 10;
             if (hudL) hudL.textContent = '⭐ النقاط: ' + score;
-            obstacles.splice(i, 1);
+            traffic.splice(i, 1);
           }
         }
         updateAndDrawParticles();
       }, 20);
     }
 
-    function runGrandArena() {
-      var px = canvas.width / 2;
-      var py = canvas.height - 34;
+    function runNeonTrapDash() {
+      var lanes = [140, 320, 500];
+      var laneIdx = 1;
+      var px = lanes[laneIdx];
+      var py = canvas.height - 44;
       var score = 0;
-      var secs = 35;
-      var orbs = [];
+      var secs = 25;
+      var speed = 4.6;
+      var traps = [];
+      var moveLock = 0;
 
       buildControls('lanes');
       var hudL = document.getElementById('hudLeft');
       var hudR = document.getElementById('hudRight');
       var noteEl = document.getElementById('stageNote');
 
-      function spawnOrb() {
-        orbs.push({
-          x: 35 + Math.random() * (canvas.width - 70),
-          y: -15,
-          r: 11,
-          spd: 2.8 + Math.random() * 2.2,
-          bad: Math.random() < 0.34
-        });
+      function spawnTrap() {
+        var l = Math.floor(Math.random() * 3);
+        traps.push({ x: lanes[l], y: -24 });
       }
-      spawnOrb();
+      spawnTrap();
 
       var tick = 0;
       activeGameTimer = setInterval(function () {
@@ -1968,135 +2796,59 @@
           if (secs <= 0) {
             clearInterval(activeGameTimer);
             if (hudR) hudR.textContent = '⏱️ الجولة: 0ث';
-            if (noteEl) noteEl.textContent = '👑 انتهت البطولة الكبرى! مجموع نقاطك: ' + score;
+            if (noteEl) noteEl.textContent = '🌌 خلصت المطاردة وجمعت ' + score + ' نقطة!';
             return;
           }
           if (hudR) hudR.textContent = '⏱️ الجولة: ' + secs + 'ث';
+          speed += 0.1;
         }
-        if (tick % 24 === 0) spawnOrb();
+        if (tick % 32 === 0) spawnTrap();
 
-        px += dirX * 5.6;
-        px = Math.max(26, Math.min(canvas.width - 26, px));
+        if (moveLock > 0) moveLock--;
+        if (dirX !== 0 && moveLock === 0) {
+          laneIdx = Math.max(0, Math.min(2, laneIdx + dirX));
+          moveLock = 9;
+        }
+        px += (lanes[laneIdx] - px) * 0.3;
 
-        var grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        grad.addColorStop(0, '#1e1b4b');
-        grad.addColorStop(1, '#050811');
-        ctx.fillStyle = grad;
+        ctx.fillStyle = '#070b14';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.shadowColor = '#38bdf8';
-        ctx.shadowBlur = 14;
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(px - 22, py - 8, 44, 16);
-        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#a855f7';
+        ctx.fillRect(px - 18, py - 12, 36, 24);
 
-        for (var i = orbs.length - 1; i >= 0; i--) {
-          var o = orbs[i];
-          o.y += o.spd + (35 - secs) * 0.04;
+        for (var i = traps.length - 1; i >= 0; i--) {
+          var t = traps[i];
+          t.y += speed;
+          ctx.fillStyle = '#f43f5e';
           ctx.beginPath();
-          ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
-          ctx.fillStyle = o.bad ? '#f43f5e' : '#facc15';
+          ctx.moveTo(t.x - 16, t.y + 10);
+          ctx.lineTo(t.x, t.y - 12);
+          ctx.lineTo(t.x + 16, t.y + 10);
+          ctx.closePath();
           ctx.fill();
 
-          if (Math.abs(o.x - px) < 28 && Math.abs(o.y - py) < 18) {
-            if (o.bad) {
-              spawnParticles(px, py, '#f43f5e', 22);
-              updateAndDrawParticles();
-              clearInterval(activeGameTimer);
-              if (noteEl) noteEl.textContent = '💥 إصابة في البطولة الكبرى! نتيجتك: ' + score;
-              return;
-            } else {
-              score += 15;
-              spawnParticles(o.x, o.y, '#facc15', 10);
-              if (hudL) hudL.textContent = '⭐ النقاط: ' + score;
-              orbs.splice(i, 1);
-              continue;
-            }
+          if (Math.abs(t.x - px) < 26 && Math.abs(t.y - py) < 20) {
+            spawnParticles(px, py, '#f43f5e', 18);
+            updateAndDrawParticles();
+            clearInterval(activeGameTimer);
+            if (noteEl) noteEl.textContent = '💥 لمست فخ النيون! نقاطك: ' + score;
+            return;
           }
 
-          if (o.y > canvas.height + 20) orbs.splice(i, 1);
+          if (t.y > canvas.height + 24) {
+            score += 10;
+            if (hudL) hudL.textContent = '⭐ النقاط: ' + score;
+            traps.splice(i, 1);
+          }
         }
         updateAndDrawParticles();
-      }, 20);
-    }
-
-    function runFightArena() {
-      var px = 140;
-      var ex = 390;
-      var eDir = -1;
-      var hp = 100;
-      var enemyHp = 100;
-      var score = 0;
-      var punchFlash = 0;
-
-      function doPunch() {
-        if (fightCooldown > 0) return;
-        fightCooldown = 14;
-        punchFlash = 7;
-        if (Math.abs(px - ex) < 85) {
-          enemyHp = Math.max(0, enemyHp - 20);
-          score += 20;
-          spawnParticles(ex, 185, '#facc15', 12);
-        }
-      }
-
-      buildControls('fight', doPunch);
-      var hudL = document.getElementById('hudLeft');
-      var hudR = document.getElementById('hudRight');
-      var noteEl = document.getElementById('stageNote');
-
-      var tick = 0;
-      activeGameTimer = setInterval(function () {
-        tick++;
-        if (fightCooldown > 0) fightCooldown--;
-        if (punchFlash > 0) punchFlash--;
-
-        px += dirX * 5;
-        px = Math.max(30, Math.min(canvas.width - 30, px));
-
-        ex += eDir * 3.1;
-        if (ex < 80) eDir = 1;
-        if (ex > canvas.width - 50) eDir = -1;
-
-        if (tick % 55 === 0 && Math.abs(px - ex) < 70) {
-          hp = Math.max(0, hp - 15);
-          spawnParticles(px, 185, '#ef4444', 10);
-        }
-
-        if (hudL) hudL.textContent = '❤️ صحتك: ' + hp + '% | ⭐ ' + score;
-        if (hudR) hudR.textContent = '👾 الخصم: ' + enemyHp + '%';
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#334155';
-        ctx.fillRect(0, 210, canvas.width, 50);
-
-        ctx.fillStyle = '#22c55e';
-        ctx.fillRect(px - 16, 166, 32, 44);
-        if (punchFlash > 0) {
-          ctx.fillStyle = '#fde047';
-          ctx.fillRect(px + 16, 176, 26, 12);
-        }
-
-        ctx.fillStyle = '#ef4444';
-        ctx.fillRect(ex - 16, 166, 32, 44);
-
-        updateAndDrawParticles();
-
-        if (enemyHp <= 0) {
-          clearInterval(activeGameTimer);
-          if (noteEl) noteEl.textContent = '🏆 كسبت الفايت يا بطل! نقاطك: ' + score;
-        } else if (hp <= 0) {
-          clearInterval(activeGameTimer);
-          if (noteEl) noteEl.textContent = '💫 الخصم كسب الجولة دي، نقاطك: ' + score + ' — جرب تاني!';
-        }
       }, 20);
     }
 
     function runStarsCatch() {
-      var playerX = canvas.width / 2 - 24;
-      var playerY = canvas.height - 28;
+      var px = canvas.width / 2 - 24;
+      var py = canvas.height - 30;
       var score = 0;
       var secs = 20;
       var items = [];
@@ -2108,11 +2860,11 @@
 
       function spawnItem() {
         items.push({
-          x: Math.random() * (canvas.width - 24) + 12,
-          y: -12,
-          r: 9,
-          spd: 2.4 + Math.random() * 1.6,
-          bad: Math.random() < 0.35
+          x: Math.random() * (canvas.width - 30) + 15,
+          y: -14,
+          r: 10,
+          spd: 2.5 + Math.random() * 1.7,
+          bad: Math.random() < 0.34
         });
       }
       spawnItem();
@@ -2130,17 +2882,16 @@
           }
           if (hudR) hudR.textContent = '⏱️ الجولة: ' + secs + 'ث';
         }
-        if (tick % 26 === 0) spawnItem();
+        if (tick % 25 === 0) spawnItem();
 
-        playerX += dirX * 5;
-        playerX = Math.max(0, Math.min(canvas.width - 48, playerX));
+        px += dirX * 5.2;
+        px = Math.max(0, Math.min(canvas.width - 48, px));
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#090d16';
+        ctx.fillStyle = '#070b14';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(playerX, playerY, 48, 14);
+        ctx.fillRect(px, py, 48, 14);
 
         for (var i = items.length - 1; i >= 0; i--) {
           var it = items[i];
@@ -2150,13 +2901,14 @@
           ctx.fillStyle = it.bad ? '#ef4444' : '#facc15';
           ctx.fill();
 
-          if (it.x + it.r > playerX && it.x - it.r < playerX + 48 && it.y + it.r > playerY && it.y - it.r < playerY + 14) {
+          if (it.x + it.r > px && it.x - it.r < px + 48 && it.y + it.r > py && it.y - it.r < py + 14) {
             if (it.bad) {
               clearInterval(activeGameTimer);
               if (noteEl) noteEl.textContent = '💥 خبطت في شهاب! نتيجتك: ' + score;
               return;
             } else {
               score++;
+              spawnParticles(it.x, it.y, '#facc15', 8);
               if (hudL) hudL.textContent = '⭐ النجوم: ' + score;
               items.splice(i, 1);
               continue;
@@ -2164,13 +2916,14 @@
           }
           if (it.y > canvas.height + 15) items.splice(i, 1);
         }
+        updateAndDrawParticles();
       }, 20);
     }
 
     function runReflexTap() {
       var score = 0;
       var secs = 20;
-      reflexTarget = { x: 160, y: 120, r: 22 };
+      reflexTarget = { x: 200, y: 140, r: 22 };
 
       buildControls('reflex');
       var hudL = document.getElementById('hudLeft');
@@ -2181,8 +2934,8 @@
 
       function moveTarget() {
         reflexTarget = {
-          x: 40 + Math.random() * (canvas.width - 80),
-          y: 40 + Math.random() * (canvas.height - 80),
+          x: 45 + Math.random() * (canvas.width - 90),
+          y: 45 + Math.random() * (canvas.height - 90),
           r: 22
         };
       }
@@ -2194,10 +2947,10 @@
         var cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
         var dx = cx - reflexTarget.x;
         var dy = cy - reflexTarget.y;
-        if (dx * dx + dy * dy <= (reflexTarget.r + 10) * (reflexTarget.r + 10)) {
+        if (dx * dx + dy * dy <= (reflexTarget.r + 12) * (reflexTarget.r + 12)) {
           score += 5;
           if (hudL) hudL.textContent = '⭐ النقاط: ' + score;
-          spawnParticles(reflexTarget.x, reflexTarget.y, '#38bdf8', 8);
+          spawnParticles(reflexTarget.x, reflexTarget.y, '#38bdf8', 10);
           moveTarget();
         }
       };
@@ -2218,8 +2971,7 @@
         }
         if (tick % 65 === 0) moveTarget();
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#090d16';
+        ctx.fillStyle = '#070b14';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         if (reflexTarget) {
