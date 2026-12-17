@@ -89,7 +89,7 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       padding: 0 14px;
     }
@@ -328,6 +328,385 @@
       font-weight: bold;
     }
 
+    .entertainment-section {
+      margin-top: 26px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .entertainment-section h2 {
+      font-size: 1.24rem;
+      color: #f3e8ff;
+      margin-bottom: 6px;
+    }
+
+    .entertainment-sub {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .game-card {
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .game-card.featured {
+      border-color: rgba(250, 204, 21, 0.55);
+      background: linear-gradient(160deg, rgba(49, 46, 129, 0.35), rgba(9, 13, 22, 0.88));
+    }
+
+    .game-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .game-card h3 {
+      font-size: 1.02rem;
+      color: #ffffff;
+    }
+
+    .cost-pill {
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .game-desc {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .launch-game-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .game-card.featured .launch-game-btn {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #090d16;
+    }
+
+    .launch-game-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* قسم التقييم مثل جوجل بلاي */
+    .review-section {
+      margin-top: 26px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .review-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .review-section h2 {
+      font-size: 1.2rem;
+      color: #ffffff;
+    }
+
+    .avg-rating-pill {
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      color: #fde047;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .stars-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .star-btn {
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #64748b;
+      font-size: 1.55rem;
+      line-height: 1;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .star-btn.active {
+      color: #facc15;
+      border-color: rgba(250, 204, 21, 0.7);
+      transform: scale(1.05);
+    }
+
+    .rating-label {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      font-weight: bold;
+      margin-right: 4px;
+    }
+
+    .low-rating-prompt {
+      display: none;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+
+    .low-rating-prompt.show {
+      display: block;
+    }
+
+    .review-textarea {
+      width: 100%;
+      min-height: 92px;
+      background: #090d16;
+      color: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .review-textarea:focus {
+      border-color: #38bdf8;
+    }
+
+    .submit-review-btn {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .review-feedback {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: bold;
+      color: #6ee7b7;
+      min-height: 20px;
+    }
+
+    .reviews-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-item {
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .review-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .reviewer-name {
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .review-stars-display {
+      color: #facc15;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .review-text-body {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+    }
+
+    .arcade-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      z-index: 60;
+      padding: 14px 10px;
+      overflow-y: auto;
+    }
+
+    .arcade-modal.active {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .arcade-box {
+      width: 100%;
+      max-width: 680px;
+      background: #0b1120;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 18px;
+      padding: 18px 15px;
+      margin: 12px auto;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75);
+    }
+
+    .arcade-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .arcade-title {
+      font-size: 1.08rem;
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .session-timer {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: bold;
+    }
+
+    .close-arcade-btn {
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .stage-wrap {
+      background: #050811;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stage-hud {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: #7dd3fc;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    canvas#playCanvas {
+      width: 100%;
+      max-width: 540px;
+      height: 260px;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 10px;
+      touch-action: none;
+      background: #090d16;
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .pad-btn {
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pad-btn.fight-hit {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border-color: rgba(248, 113, 113, 0.6);
+    }
+
+    .stage-note {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #fde047;
+      min-height: 22px;
+    }
+
     .quiz-modal {
       display: none;
       position: fixed;
@@ -454,101 +833,6 @@
       border: 1px solid #f87171;
       color: #fecaca;
     }
-
-    .arcade-section {
-      margin-top: 28px;
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(168, 85, 247, 0.4);
-      border-radius: 20px;
-      padding: 20px;
-    }
-
-    .arcade-section h2 {
-      font-size: 1.2rem;
-      color: #f3e8ff;
-      margin-bottom: 6px;
-    }
-
-    .arcade-section p {
-      font-size: 0.89rem;
-      color: #cbd5e1;
-      margin-bottom: 14px;
-    }
-
-    .play-cost-btn {
-      background: linear-gradient(135deg, #9333ea 0%, #2563eb 100%);
-      color: #ffffff;
-      border: none;
-      padding: 11px 22px;
-      border-radius: 12px;
-      font-size: 0.94rem;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .play-cost-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .game-box {
-      display: none;
-      margin-top: 16px;
-      background: #060a13;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .game-box.active {
-      display: block;
-    }
-
-    .game-hud {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      color: #7dd3fc;
-      margin-bottom: 10px;
-      font-weight: bold;
-    }
-
-    canvas#starGame {
-      width: 100%;
-      max-width: 420px;
-      height: 230px;
-      background: radial-gradient(circle at top, #172554, #090d16 80%);
-      border-radius: 12px;
-      display: block;
-      margin: 0 auto 12px;
-      touch-action: none;
-    }
-
-    .mobile-controls {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-    }
-
-    .ctrl-btn {
-      background: #1e293b;
-      color: #ffffff;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: 10px 24px;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .game-msg {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: #fde047;
-      min-height: 22px;
-    }
   </style>
 </head>
 <body>
@@ -558,8 +842,8 @@
   <div class="page-wrap">
     <header>
       <h1>📚 ملخصات تانية باكالوريا</h1>
-      <p>اكتب اسمك، ذاكر مسارك، عدي الكويز (7/10)، وخد 10 بوينتس</p>
-      <div class="motivation-banner">🔥 مفيش طالب يفقد الشغف — كل محاولة بأسئلة متغيرة عشان تفهم مش تحفظ!</div>
+      <p>اكتب اسمك، ذاكر مسارك، عدي الكويز (7/10) وخد +25 بوينت، والعب في الترفيه!</p>
+      <div class="motivation-banner">🔥 الكويز بـ 25 بوينت — وأقصى وقت لعب متواصل 25 دقيقة عشان شغفك في المذاكرة يفضل مكمل!</div>
     </header>
 
     <main class="container">
@@ -618,7 +902,7 @@
           <p>شرح بالعامية البحت ومقولات بالإنجليزي ومراجع: الدفع والزخم، الحركة الدائرية، الاهتزازات، الموجات، والبصريات.</p>
           <div class="card-actions">
             <a href="subjects/physics.html" class="sub-btn btn-sky">افتح مادة الفيزياء</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('physics', 'الفيزياء')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('physics', 'الفيزياء')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -627,7 +911,7 @@
           <p>البراهين الجبرية، المتتابعات، الأعداد المركبة والمعادلات، والهندسة والمعادلات — مشروحة رياضة بالعربي.</p>
           <div class="card-actions">
             <a href="subjects/math.html" class="sub-btn btn-teal">افتح مادة الرياضة</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('math', 'الرياضة')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('math', 'الرياضة')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -636,7 +920,7 @@
           <p>النحو، البلاغة، التعبير، والأدب.</p>
           <div class="card-actions">
             <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -645,7 +929,7 @@
           <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
           <div class="card-actions">
             <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -654,7 +938,7 @@
           <p>ملخصات الوحدات والدروس بشكل منظم.</p>
           <div class="card-actions">
             <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -675,7 +959,7 @@
           <p>شرح تفصيلي وبهاريز الامتحان: حالات المادة والغازات والمحاليل والغرويات، الكيمياء الحرارية والكهربية، سرعة التفاعل، والاتزان.</p>
           <div class="card-actions">
             <a href="subjects/chemistry.html" class="sub-btn btn-teal">افتح مادة الكيمياء</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('chemistry', 'الكيمياء')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('chemistry', 'الكيمياء')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -684,7 +968,7 @@
           <p>تكنولوجيا المعلومات، الأمن السيبراني، تطبيقات الويب، وتصميم الويب.</p>
           <div class="card-actions">
             <a href="subjects/ai-programming.html" class="sub-btn btn-blue">افتح البرمجة والذكاء الاصطناعي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('ai', 'الذكاء الاصطناعي والبرمجة')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('ai', 'الذكاء الاصطناعي والبرمجة')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -693,7 +977,7 @@
           <p>النحو، البلاغة، التعبير، والأدب.</p>
           <div class="card-actions">
             <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -702,7 +986,7 @@
           <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
           <div class="card-actions">
             <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -711,7 +995,7 @@
           <p>ملخصات الوحدات والدروس بشكل منظم.</p>
           <div class="card-actions">
             <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة (+25)</button>
           </div>
         </div>
       </div>
@@ -726,7 +1010,7 @@
           <p>النحو، البلاغة، التعبير، والأدب.</p>
           <div class="card-actions">
             <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -735,7 +1019,7 @@
           <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
           <div class="card-actions">
             <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -744,7 +1028,7 @@
           <p>ملخصات الوحدات والدروس بشكل منظم.</p>
           <div class="card-actions">
             <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -753,7 +1037,7 @@
           <p>المراهقة والتكيف النفسي، الفروق الفردية، الذكاءات المتعددة، والذكاء الرقمي.</p>
           <div class="card-actions">
             <a href="subjects/psychology.html" class="sub-btn btn-purple">افتح مادة علم النفس</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('psychology', 'علم النفس')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('psychology', 'علم النفس')">قفلت المادة (+25)</button>
           </div>
         </div>
       </div>
@@ -768,7 +1052,7 @@
           <p>النحو، البلاغة، التعبير، والأدب.</p>
           <div class="card-actions">
             <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('arabic', 'اللغة العربية')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -777,7 +1061,7 @@
           <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
           <div class="card-actions">
             <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('english', 'اللغة الإنجليزية')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -786,7 +1070,7 @@
           <p>ملخصات الوحدات والدروس بشكل منظم.</p>
           <div class="card-actions">
             <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
-            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة</button>
+            <button type="button" class="finish-btn" onclick="openQuizForSubject('history', 'التاريخ')">قفلت المادة (+25)</button>
           </div>
         </div>
 
@@ -797,28 +1081,140 @@
         </div>
       </div>
 
-      <section class="arcade-section" id="arcadeSection">
-        <h2>🎮 استراحة الشغف — لعبة النجوم (10 بوينتس = جولة)</h2>
-        <p>عدي كويز المادة بـ 7/10 أو أكتر وخد 10 بوينتس، وبعدها العب جولة سريعة على الموبايل!</p>
-        <button type="button" class="play-cost-btn" id="startGameBtn" onclick="startGameRound()">🚀 العب جولة (خصم 10 بوينتس)</button>
+      <!-- قسم الترفيه (6 ألعاب) -->
+      <section class="entertainment-section" id="entertainmentSection">
+        <h2>🕹️ الترفيه — ألعاب الشغف والتحدي (حد أقصى 25 دقيقة)</h2>
+        <p class="entertainment-sub">كل كويز بتعديه بيديك <strong>+25 بوينت</strong>. اختار لعبتك حسب بوينتاتك، وكل جلسة لعب آخرها <strong>25 دقيقة</strong> عشان ترجع تذاكر وتكمل.</p>
 
-        <div class="game-box" id="gameBox">
-          <div class="game-hud">
-            <span>⭐ النجوم: <strong id="scoreText">0</strong></span>
-            <span>⏱️ الوقت: <strong id="timeText">20</strong>ث</span>
+        <div class="games-grid">
+          <div class="game-card">
+            <div>
+              <div class="game-top">
+                <h3>🏍️ تشالنج العربيات والموتوسيكلات</h3>
+                <span class="cost-pill">30 بوينت</span>
+              </div>
+              <p class="game-desc">عدي الحارات، تفادى المركبات، واجمع نقاط السرعة في تحدي طريق سهل وممتع.</p>
+            </div>
+            <button type="button" class="launch-game-btn" data-game-cost="30" onclick="launchGame('moto_car', 30, '🏍️ تشالنج العربيات والموتوسيكلات')">العب (30 بوينت)</button>
           </div>
-          <canvas id="starGame" width="420" height="230"></canvas>
-          <div class="mobile-controls">
-            <button type="button" class="ctrl-btn" onpointerdown="moveDir = -1" onpointerup="moveDir = 0" onpointerleave="moveDir = 0">⬅ يسار</button>
-            <button type="button" class="ctrl-btn" onpointerdown="moveDir = 1" onpointerup="moveDir = 0" onpointerleave="moveDir = 0">يمين ➡</button>
+
+          <div class="game-card">
+            <div>
+              <div class="game-top">
+                <h3>🥊 حلبة الفايت السريعة</h3>
+                <span class="cost-pill">25 بوينت</span>
+              </div>
+              <p class="game-desc">مواجهة سريعة وبسيطة: اتحرك، تفادى هجمات الخصم، ووجّه ضرباتك لتفوز بالجولة.</p>
+            </div>
+            <button type="button" class="launch-game-btn" data-game-cost="25" onclick="launchGame('fight', 25, '🥊 حلبة الفايت السريعة')">العب (25 بوينت)</button>
           </div>
-          <div class="game-msg" id="gameMsg">اجمع النجوم الذهبية وابعد عن الشهب الحمراء!</div>
+
+          <div class="game-card">
+            <div>
+              <div class="game-top">
+                <h3>⭐ صيد النجوم السريعة</h3>
+                <span class="cost-pill">10 بوينت</span>
+              </div>
+              <p class="game-desc">لعبة خفيفة وسريعة: اجمع النجوم الذهبية وابعد عن الشهب الحمراء.</p>
+            </div>
+            <button type="button" class="launch-game-btn" data-game-cost="10" onclick="launchGame('stars', 10, '⭐ صيد النجوم السريعة')">العب (10 بوينت)</button>
+          </div>
+
+          <div class="game-card">
+            <div>
+              <div class="game-top">
+                <h3>⚡ لمسة التركيز</h3>
+                <span class="cost-pill">10 بوينت</span>
+              </div>
+              <p class="game-desc">اضغط أو المس الهدف المضيء قبل ما يتنقل لمكان تاني وسجل أعلى ردود فعل.</p>
+            </div>
+            <button type="button" class="launch-game-btn" data-game-cost="10" onclick="launchGame('reflex', 10, '⚡ لمسة التركيز')">العب (10 بوينت)</button>
+          </div>
+
+          <div class="game-card">
+            <div>
+              <div class="game-top">
+                <h3>🌌 مطاردة النيون</h3>
+                <span class="cost-pill">30 بوينت</span>
+              </div>
+              <p class="game-desc">تحدي رشاقة وتفادي عوائق متحركة بسرعة متصاعدة على مسار مضيء.</p>
+            </div>
+            <button type="button" class="launch-game-btn" data-game-cost="30" onclick="launchGame('neon_dash', 30, '🌌 مطاردة النيون')">العب (30 بوينت)</button>
+          </div>
+
+          <div class="game-card featured">
+            <div>
+              <div class="game-top">
+                <h3>👑 بطولة التحدي الكبرى</h3>
+                <span class="cost-pill">50 بوينت</span>
+              </div>
+              <p class="game-desc">اللعبة الأقوى والأمتع: إضاءة نيون متوهجة، شرارات وجسيمات، ومستويات حماس متصاعدة.</p>
+            </div>
+            <button type="button" class="launch-game-btn" data-game-cost="50" onclick="launchGame('grand_arena', 50, '👑 بطولة التحدي الكبرى')">العب (50 بوينت)</button>
+          </div>
         </div>
+      </section>
+
+      <!-- قسم تقييم الموقع مثل جوجل بلاي -->
+      <section class="review-section" id="reviewSection">
+        <div class="review-header-row">
+          <h2>⭐ قيّم الموقع واكتب رأيك</h2>
+          <span class="avg-rating-pill" id="avgRatingBadge">المتوسط: 0.0 / 5 (0 تقييم)</span>
+        </div>
+
+        <p style="font-size: 0.88rem; color: #cbd5e1;">اختار عدد النجوم من 1 لـ 5 واحكي تجربتك مع الملخصات والكويزات والألعاب.</p>
+
+        <div class="stars-picker" id="starsPicker">
+          <button type="button" class="star-btn" data-star="1" onclick="selectRating(1)" aria-label="نجمة واحدة">★</button>
+          <button type="button" class="star-btn" data-star="2" onclick="selectRating(2)" aria-label="نجمتان">★</button>
+          <button type="button" class="star-btn" data-star="3" onclick="selectRating(3)" aria-label="3 نجوم">★</button>
+          <button type="button" class="star-btn" data-star="4" onclick="selectRating(4)" aria-label="4 نجوم">★</button>
+          <button type="button" class="star-btn" data-star="5" onclick="selectRating(5)" aria-label="5 نجوم">★</button>
+          <span class="rating-label" id="ratingLabel">لم يتم اختيار تقييم بعد</span>
+        </div>
+
+        <div class="low-rating-prompt" id="lowRatingPrompt">
+          ⚠️ واجهتك مشكلة أو حاجة مش عاجباك؟ اكتب تحت في رأيك <strong>ليه التقييم قليل</strong> وإيه اللي نحسّنه عشان نصلّحه!
+        </div>
+
+        <textarea
+          id="reviewInput"
+          class="review-textarea"
+          placeholder="اكتب رأيك في الموقع هنا... ولو تقييمك قليل، وضح السبب عشان نطوّره."
+          maxlength="400"
+        ></textarea>
+
+        <button type="button" class="submit-review-btn" id="submitReviewBtn">إرسال التقييم</button>
+        <div class="review-feedback" id="reviewFeedback"></div>
+
+        <div class="reviews-list" id="reviewsList"></div>
       </section>
 
     </main>
   </div>
 
+  <!-- نافذة تشغيل الألعاب -->
+  <div class="arcade-modal" id="arcadeModal">
+    <div class="arcade-box">
+      <div class="arcade-top-bar">
+        <div class="arcade-title" id="arcadeGameTitle">اللعبة</div>
+        <div class="session-timer" id="sessionTimerText">⏳ متبقي الجلسة: 25:00</div>
+        <button type="button" class="close-arcade-btn" onclick="stopAndCloseArcade()">إنهاء ورجوع</button>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage-hud">
+          <span id="hudLeft">⭐ النقاط: 0</span>
+          <span id="hudRight">⏱️ الجولة: 25ث</span>
+        </div>
+        <canvas id="playCanvas" width="540" height="260"></canvas>
+        <div class="controls-row" id="controlsRow"></div>
+        <div class="stage-note" id="stageNote">استمتع باللعب — وافتكر إن أقصى وقت لعب 25 دقيقة عشان ترجع تذاكر!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة الكويز -->
   <div class="quiz-modal" id="quizModal">
     <div class="quiz-box">
       <div class="quiz-header">
@@ -860,12 +1256,14 @@
     }
 
     var VIP_MATCHES = ['سيف الديزل', 'سيف/الديزل'];
-    var VIP_POINTS = 100;
+    var VIP_MILLION_POINTS = 1000000;
+    var QUIZ_REWARD_POINTS = 25;
+    var MAX_SESSION_SECONDS = 25 * 60;
 
     var NAME_KEY = 'bac_user_name_final_v1';
     var PTS_KEY = 'bac_pts_final_v1';
     var PASSED_KEY = 'bac_passed_final_v1';
-    var VIP_BONUS_KEY = 'bac_vip_bonus_given_v1';
+    var REVIEWS_KEY = 'bac_reviews_final_v1';
 
     var studentName = localStorage.getItem(NAME_KEY) || '';
     var points = Number(localStorage.getItem(PTS_KEY) || 0);
@@ -876,27 +1274,53 @@
     } catch (e) {
       passedSubjects = [];
     }
-    var vipBonusGiven = localStorage.getItem(VIP_BONUS_KEY) === 'true';
 
-    var activeQuizSub = null;
-    var activeQuizSubName = '';
-    var currentRoundQuestions = [];
+    var reviewsList = [];
+    try {
+      reviewsList = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+      if (!Array.isArray(reviewsList)) reviewsList = [];
+    } catch (e) {
+      reviewsList = [];
+    }
+
+    var selectedStars = 0;
+    var RATING_TEXTS = {
+      1: '1 من 5 — سيئ جداً',
+      2: '2 من 5 — محتاج تحسين كبير',
+      3: '3 من 5 — مقبول',
+      4: '4 من 5 — ممتاز جداً',
+      5: '5 من 5 — أسطوري!'
+    };
 
     function isVipUser(name) {
       var trimmed = (name || '').trim();
       return VIP_MATCHES.indexOf(trimmed) !== -1;
     }
 
+    function enforceVipMillion() {
+      if (isVipUser(studentName) && points < VIP_MILLION_POINTS) {
+        points = VIP_MILLION_POINTS;
+      }
+    }
+
     function saveState() {
+      enforceVipMillion();
       try {
         localStorage.setItem(NAME_KEY, studentName);
         localStorage.setItem(PTS_KEY, String(points));
         localStorage.setItem(PASSED_KEY, JSON.stringify(passedSubjects));
-        localStorage.setItem(VIP_BONUS_KEY, vipBonusGiven ? 'true' : 'false');
+      } catch (e) {}
+    }
+
+    function saveReviews() {
+      try {
+        localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviewsList));
       } catch (e) {}
     }
 
     function refreshHeaderAndCards() {
+      enforceVipMillion();
+
       var inputEl = document.getElementById('studentNameInput');
       if (inputEl && studentName) inputEl.value = studentName;
 
@@ -912,10 +1336,17 @@
       }
 
       var ptsEl = document.getElementById('pointsValue');
-      if (ptsEl) ptsEl.textContent = points;
+      if (ptsEl) {
+        ptsEl.textContent = isVipUser(studentName)
+          ? points.toLocaleString('en-US') + ' (∞ VIP)'
+          : String(points);
+      }
 
-      var gameBtn = document.getElementById('startGameBtn');
-      if (gameBtn) gameBtn.disabled = points < 10;
+      var gameBtns = document.querySelectorAll('.launch-game-btn');
+      for (var g = 0; g < gameBtns.length; g++) {
+        var cost = Number(gameBtns[g].getAttribute('data-game-cost') || 0);
+        gameBtns[g].disabled = points < cost;
+      }
 
       var cards = document.querySelectorAll('.subject-card[data-sub]');
       for (var i = 0; i < cards.length; i++) {
@@ -928,14 +1359,135 @@
         if (btn) {
           if (passed) {
             btn.classList.add('passed-btn');
-            btn.textContent = '✅ تم اجتياز الكويز (+10)';
+            btn.textContent = '✅ تم اجتياز الكويز (+25)';
           } else {
             btn.classList.remove('passed-btn');
-            btn.textContent = 'قفلت المادة';
+            btn.textContent = 'قفلت المادة (+25)';
           }
         }
       }
     }
+
+    function selectRating(num) {
+      selectedStars = num;
+      var btns = document.querySelectorAll('.star-btn');
+      for (var i = 0; i < btns.length; i++) {
+        var val = Number(btns[i].getAttribute('data-star'));
+        if (val <= num) btns[i].classList.add('active');
+        else btns[i].classList.remove('active');
+      }
+
+      var lbl = document.getElementById('ratingLabel');
+      if (lbl) lbl.textContent = RATING_TEXTS[num] || (num + ' من 5');
+
+      var lowBox = document.getElementById('lowRatingPrompt');
+      var txtArea = document.getElementById('reviewInput');
+      if (lowBox) {
+        if (num <= 3) {
+          lowBox.classList.add('show');
+          if (txtArea) txtArea.placeholder = 'اكتب هنا ليه التقييم قليل وإيه اللي محتاج يتصلّح أو يتطوّر...';
+        } else {
+          lowBox.classList.remove('show');
+          if (txtArea) txtArea.placeholder = 'اكتب رأيك في الموقع هنا...';
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderReviews() {
+      var listEl = document.getElementById('reviewsList');
+      var avgBadge = document.getElementById('avgRatingBadge');
+
+      if (!reviewsList.length) {
+        if (avgBadge) avgBadge.textContent = 'المتوسط: 0.0 / 5 (0 تقييم)';
+        if (listEl) {
+          listEl.innerHTML = '<div style="font-size:0.86rem;color:#94a3b8;">لا توجد تقييمات محفوظة بعد — كن أول من يقيّم الموقع!</div>';
+        }
+        return;
+      }
+
+      var sum = 0;
+      for (var i = 0; i < reviewsList.length; i++) {
+        sum += Number(reviewsList[i].stars || 0);
+      }
+      var avg = (sum / reviewsList.length).toFixed(1);
+      if (avgBadge) avgBadge.textContent = 'المتوسط: ' + avg + ' / 5 (' + reviewsList.length + ' تقييم)';
+
+      if (listEl) {
+        var html = '';
+        for (var r = reviewsList.length - 1; r >= 0; r--) {
+          var item = reviewsList[r];
+          var filled = '★'.repeat(item.stars) + '☆'.repeat(Math.max(0, 5 - item.stars));
+          html += '<div class="review-item">' +
+            '<div class="review-item-top">' +
+              '<span class="reviewer-name">' + escapeHtml(item.author || 'طالب') + '</span>' +
+              '<span class="review-stars-display">' + filled + ' (' + item.stars + '/5)</span>' +
+            '</div>' +
+            '<div class="review-text-body">' + escapeHtml(item.comment) + '</div>' +
+          '</div>';
+        }
+        listEl.innerHTML = html;
+      }
+    }
+
+    document.getElementById('submitReviewBtn').addEventListener('click', function () {
+      var feedbackEl = document.getElementById('reviewFeedback');
+      var txtArea = document.getElementById('reviewInput');
+      var comment = txtArea ? txtArea.value.trim() : '';
+
+      if (selectedStars < 1 || selectedStars > 5) {
+        if (feedbackEl) {
+          feedbackEl.style.color = '#fca5a5';
+          feedbackEl.textContent = 'من فضلك اختار عدد النجوم الأول (من 1 لـ 5).';
+        }
+        return;
+      }
+
+      if (selectedStars <= 3 && comment.length < 6) {
+        if (feedbackEl) {
+          feedbackEl.style.color = '#fca5a5';
+          feedbackEl.textContent = 'بما إن التقييم قليل، اكتب سبب واضح يوضح إيه اللي مش عاجبك أو محتاج يتظبط.';
+        }
+        return;
+      }
+
+      if (!comment) {
+        if (feedbackEl) {
+          feedbackEl.style.color = '#fca5a5';
+          feedbackEl.textContent = 'اكتب رأيك في الخانة المخصصة قبل الإرسال.';
+        }
+        return;
+      }
+
+      reviewsList.push({
+        author: studentName || 'طالب',
+        stars: selectedStars,
+        comment: comment
+      });
+      saveReviews();
+      renderReviews();
+
+      if (txtArea) txtArea.value = '';
+      selectedStars = 0;
+      var btns = document.querySelectorAll('.star-btn');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      var lbl = document.getElementById('ratingLabel');
+      if (lbl) lbl.textContent = 'لم يتم اختيار تقييم بعد';
+      var lowBox = document.getElementById('lowRatingPrompt');
+      if (lowBox) lowBox.classList.remove('show');
+
+      if (feedbackEl) {
+        feedbackEl.style.color = '#6ee7b7';
+        feedbackEl.textContent = '✅ تم حفظ تقييمك بنجاح! شكراً لمشاركتك.';
+      }
+    });
 
     document.getElementById('saveNameBtn').addEventListener('click', function () {
       var inputEl = document.getElementById('studentNameInput');
@@ -945,13 +1497,14 @@
         return;
       }
       studentName = val;
-      if (isVipUser(studentName) && !vipBonusGiven) {
-        points += VIP_POINTS;
-        vipBonusGiven = true;
-      }
+      enforceVipMillion();
       saveState();
       refreshHeaderAndCards();
     });
+
+    var activeQuizSub = null;
+    var activeQuizSubName = '';
+    var currentRoundQuestions = [];
 
     var QUESTION_BANKS = {
       math: [
@@ -1089,7 +1642,7 @@
       activeQuizSub = sub;
       activeQuizSubName = subName;
       var titleEl = document.getElementById('quizTitle');
-      if (titleEl) titleEl.textContent = '📝 كويز ' + subName + ' — ' + studentName + ' (النجاح من 7/10)';
+      if (titleEl) titleEl.textContent = '📝 كويز ' + subName + ' — ' + studentName + ' (النجاح من 7/10 = +25 بوينت)';
       currentRoundQuestions = buildRandomQuiz(sub, subName);
       renderQuizQuestions();
       var modal = document.getElementById('quizModal');
@@ -1129,12 +1682,12 @@
         if (resBox) resBox.className = 'quiz-result pass';
         if (passedSubjects.indexOf(activeQuizSub) === -1) {
           passedSubjects.push(activeQuizSub);
-          points += 10;
+          points += QUIZ_REWARD_POINTS;
           saveState();
           refreshHeaderAndCards();
-          if (resBox) resBox.textContent = '🎉 عاش يا ' + studentName + '! جبت ' + score + ' من 10 (النجاح من 7). خدت +10 بوينتس!';
+          if (resBox) resBox.textContent = '🎉 عاش يا ' + studentName + '! جبت ' + score + ' من 10. خدت +' + QUIZ_REWARD_POINTS + ' بوينت!';
         } else {
-          if (resBox) resBox.textContent = '✅ ممتاز يا ' + studentName + '! جبت ' + score + ' من 10.';
+          if (resBox) resBox.textContent = '✅ ممتاز يا ' + studentName + '! جبت ' + score + ' من 10. المادة متقفلة ومضاف بوينتسها مسبقاً.';
         }
         if (retryBtn) retryBtn.style.display = 'none';
       } else {
@@ -1146,117 +1699,541 @@
       }
     }
 
-    var canvas = document.getElementById('starGame');
+    var canvas = document.getElementById('playCanvas');
     var ctx = canvas ? canvas.getContext('2d') : null;
-    var moveDir = 0;
-    var gameLoop = null;
-    var timerLoop = null;
+    var activeGameTimer = null;
+    var activeSessionTimer = null;
+    var remainingSessionSecs = MAX_SESSION_SECONDS;
+    var dirX = 0;
+    var reflexTarget = null;
+    var fightCooldown = 0;
+    var particles = [];
 
-    function startGameRound() {
-      if (!canvas || !ctx || points < 10) return;
-      points -= 10;
+    function formatMinSec(sec) {
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      return (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+    }
+
+    function clearAllGameTimers() {
+      if (activeGameTimer) {
+        clearInterval(activeGameTimer);
+        activeGameTimer = null;
+      }
+      if (activeSessionTimer) {
+        clearInterval(activeSessionTimer);
+        activeSessionTimer = null;
+      }
+      dirX = 0;
+      reflexTarget = null;
+      particles = [];
+    }
+
+    function stopAndCloseArcade() {
+      clearAllGameTimers();
+      var modal = document.getElementById('arcadeModal');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function spawnParticles(x, y, color, count) {
+      for (var i = 0; i < count; i++) {
+        var ang = Math.random() * Math.PI * 2;
+        var spd = 1.2 + Math.random() * 3.2;
+        particles.push({
+          x: x,
+          y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 18 + Math.floor(Math.random() * 12),
+          color: color
+        });
+      }
+    }
+
+    function updateAndDrawParticles() {
+      for (var i = particles.length - 1; i >= 0; i--) {
+        var p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+        ctx.globalAlpha = Math.max(0, p.life / 25);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, 4, 4);
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function buildControls(mode, onPunch) {
+      var row = document.getElementById('controlsRow');
+      if (!row) return;
+      row.innerHTML = '';
+
+      if (mode === 'reflex') {
+        var info = document.createElement('span');
+        info.style.color = '#cbd5e1';
+        info.style.fontSize = '0.86rem';
+        info.textContent = 'اضغط أو المس الهدف الدائري المضيء داخل اللوحة بسرعة!';
+        row.appendChild(info);
+        return;
+      }
+
+      var leftB = document.createElement('button');
+      leftB.type = 'button';
+      leftB.className = 'pad-btn';
+      leftB.textContent = '⬅ يسار';
+      leftB.onpointerdown = function () { dirX = -1; };
+      leftB.onpointerup = function () { dirX = 0; };
+      leftB.onpointerleave = function () { dirX = 0; };
+
+      var rightB = document.createElement('button');
+      rightB.type = 'button';
+      rightB.className = 'pad-btn';
+      rightB.textContent = 'يمين ➡';
+      rightB.onpointerdown = function () { dirX = 1; };
+      rightB.onpointerup = function () { dirX = 0; };
+      rightB.onpointerleave = function () { dirX = 0; };
+
+      row.appendChild(leftB);
+      row.appendChild(rightB);
+
+      if (mode === 'fight' && typeof onPunch === 'function') {
+        var hitB = document.createElement('button');
+        hitB.type = 'button';
+        hitB.className = 'pad-btn fight-hit';
+        hitB.textContent = '👊 ضربة';
+        hitB.onclick = onPunch;
+        row.appendChild(hitB);
+      }
+    }
+
+    function launchGame(gameKey, cost, titleText) {
+      if (!canvas || !ctx) return;
+      if (points < cost) {
+        alert('رصيدك الحالي لا يكفي لهذه اللعبة. حل كويز مادة وخد +25 بوينت!');
+        return;
+      }
+
+      points -= cost;
       saveState();
       refreshHeaderAndCards();
 
-      clearInterval(gameLoop);
-      clearInterval(timerLoop);
+      clearAllGameTimers();
+      remainingSessionSecs = MAX_SESSION_SECONDS;
 
-      var box = document.getElementById('gameBox');
-      if (box) box.classList.add('active');
+      var modal = document.getElementById('arcadeModal');
+      var titleEl = document.getElementById('arcadeGameTitle');
+      var sessionEl = document.getElementById('sessionTimerText');
+      var noteEl = document.getElementById('stageNote');
 
-      var playerX = canvas.width / 2 - 22;
-      var playerY = canvas.height - 26;
-      var playerW = 44;
-      var playerH = 14;
-      var score = 0;
-      var timeLeft = 20;
-      var items = [];
+      if (titleEl) titleEl.textContent = titleText;
+      if (sessionEl) sessionEl.textContent = '⏳ متبقي الجلسة: ' + formatMinSec(remainingSessionSecs);
+      if (noteEl) noteEl.textContent = 'جولة ممتعة! أقصى وقت لعب متواصل 25 دقيقة عشان ترجع تذاكر.';
+      if (modal) modal.classList.add('active');
 
-      var scoreEl = document.getElementById('scoreText');
-      var timeEl = document.getElementById('timeText');
-      var msgEl = document.getElementById('gameMsg');
-
-      if (scoreEl) scoreEl.textContent = score;
-      if (timeEl) timeEl.textContent = timeLeft;
-      if (msgEl) msgEl.textContent = 'الجولة بدأت! اجمع النجوم ⭐';
-
-      canvas.ontouchmove = function (e) {
-        var rect = canvas.getBoundingClientRect();
-        var touchX = e.touches[0].clientX - rect.left;
-        var scaledX = (touchX / rect.width) * canvas.width;
-        playerX = Math.max(0, Math.min(canvas.width - playerW, scaledX - playerW / 2));
-      };
-
-      function spawnItem() {
-        items.push({
-          x: Math.random() * (canvas.width - 20) + 10,
-          y: -12,
-          r: 9,
-          speed: 2.3 + Math.random() * 1.8,
-          meteor: Math.random() < 0.35
-        });
-      }
-
-      spawnItem();
-      var tick = 0;
-
-      timerLoop = setInterval(function () {
-        timeLeft--;
-        if (timeEl) timeEl.textContent = timeLeft;
-        if (timeLeft <= 0) {
-          endRound('🎉 خلصت الجولة! جبت ' + score + ' نجمة. شغفك مكمل!');
+      activeSessionTimer = setInterval(function () {
+        remainingSessionSecs--;
+        if (sessionEl) sessionEl.textContent = '⏳ متبقي الجلسة: ' + formatMinSec(Math.max(0, remainingSessionSecs));
+        if (remainingSessionSecs <= 0) {
+          clearAllGameTimers();
+          alert('⏰ خلص وقت اللعب المسموح (25 دقيقة)! ارجع ذاكر كويزاتك وجمع بوينتات جديدة.');
+          stopAndCloseArcade();
         }
       }, 1000);
 
-      gameLoop = setInterval(function () {
-        tick++;
-        if (tick % 26 === 0) spawnItem();
+      if (gameKey === 'moto_car') runLaneChallenger('moto_car');
+      else if (gameKey === 'neon_dash') runLaneChallenger('neon_dash');
+      else if (gameKey === 'grand_arena') runGrandArena();
+      else if (gameKey === 'fight') runFightArena();
+      else if (gameKey === 'stars') runStarsCatch();
+      else if (gameKey === 'reflex') runReflexTap();
+    }
 
-        playerX += moveDir * 5;
-        playerX = Math.max(0, Math.min(canvas.width - playerW, playerX));
+    function runLaneChallenger(variant) {
+      var lanes = [110, 270, 430];
+      var laneIdx = 1;
+      var playerX = lanes[laneIdx];
+      var playerY = canvas.height - 46;
+      var score = 0;
+      var secs = 30;
+      var speed = variant === 'neon_dash' ? 4.4 : 3.6;
+      var obstacles = [];
+      var moveLock = 0;
+
+      buildControls('lanes');
+      var hudL = document.getElementById('hudLeft');
+      var hudR = document.getElementById('hudRight');
+      var noteEl = document.getElementById('stageNote');
+
+      function spawnObs() {
+        var l = Math.floor(Math.random() * 3);
+        obstacles.push({
+          x: lanes[l],
+          y: -30,
+          isMoto: variant === 'moto_car' && Math.random() < 0.45
+        });
+      }
+      spawnObs();
+
+      var tick = 0;
+      activeGameTimer = setInterval(function () {
+        tick++;
+        if (tick % 50 === 0) {
+          secs--;
+          if (secs <= 0) {
+            clearInterval(activeGameTimer);
+            if (hudR) hudR.textContent = '⏱️ الجولة: 0ث';
+            if (noteEl) noteEl.textContent = '🏆 خلصت التحدي وجمعت ' + score + ' نقطة!';
+            return;
+          }
+          if (hudR) hudR.textContent = '⏱️ الجولة: ' + secs + 'ث';
+          speed += 0.08;
+        }
+        if (tick % 36 === 0) spawnObs();
+
+        if (moveLock > 0) moveLock--;
+        if (dirX !== 0 && moveLock === 0) {
+          laneIdx = Math.max(0, Math.min(2, laneIdx + dirX));
+          moveLock = 9;
+        }
+        playerX += (lanes[laneIdx] - playerX) * 0.28;
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = variant === 'neon_dash' ? '#0f172a' : '#111827';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = 'rgba(148,163,184,0.25)';
+        ctx.setLineDash([10, 10]);
+        ctx.beginPath();
+        ctx.moveTo(190, 0); ctx.lineTo(190, canvas.height);
+        ctx.moveTo(350, 0); ctx.lineTo(350, canvas.height);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = variant === 'neon_dash' ? '#a855f7' : '#38bdf8';
+        ctx.fillRect(playerX - 18, playerY - 14, 36, 28);
+
+        for (var i = obstacles.length - 1; i >= 0; i--) {
+          var ob = obstacles[i];
+          ob.y += speed;
+          ctx.fillStyle = ob.isMoto ? '#f97316' : '#ef4444';
+          ctx.fillRect(ob.x - 16, ob.y - 12, 32, 24);
+
+          if (Math.abs(ob.x - playerX) < 30 && Math.abs(ob.y - playerY) < 22) {
+            spawnParticles(playerX, playerY, '#ef4444', 18);
+            updateAndDrawParticles();
+            clearInterval(activeGameTimer);
+            if (noteEl) noteEl.textContent = '💥 خبطة! نتيجتك: ' + score + ' نقطة. جرب جولة تانية!';
+            return;
+          }
+
+          if (ob.y > canvas.height + 24) {
+            score += 10;
+            if (hudL) hudL.textContent = '⭐ النقاط: ' + score;
+            obstacles.splice(i, 1);
+          }
+        }
+        updateAndDrawParticles();
+      }, 20);
+    }
+
+    function runGrandArena() {
+      var px = canvas.width / 2;
+      var py = canvas.height - 34;
+      var score = 0;
+      var secs = 35;
+      var orbs = [];
+
+      buildControls('lanes');
+      var hudL = document.getElementById('hudLeft');
+      var hudR = document.getElementById('hudRight');
+      var noteEl = document.getElementById('stageNote');
+
+      function spawnOrb() {
+        orbs.push({
+          x: 35 + Math.random() * (canvas.width - 70),
+          y: -15,
+          r: 11,
+          spd: 2.8 + Math.random() * 2.2,
+          bad: Math.random() < 0.34
+        });
+      }
+      spawnOrb();
+
+      var tick = 0;
+      activeGameTimer = setInterval(function () {
+        tick++;
+        if (tick % 50 === 0) {
+          secs--;
+          if (secs <= 0) {
+            clearInterval(activeGameTimer);
+            if (hudR) hudR.textContent = '⏱️ الجولة: 0ث';
+            if (noteEl) noteEl.textContent = '👑 انتهت البطولة الكبرى! مجموع نقاطك: ' + score;
+            return;
+          }
+          if (hudR) hudR.textContent = '⏱️ الجولة: ' + secs + 'ث';
+        }
+        if (tick % 24 === 0) spawnOrb();
+
+        px += dirX * 5.6;
+        px = Math.max(26, Math.min(canvas.width - 26, px));
+
+        var grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, '#1e1b4b');
+        grad.addColorStop(1, '#050811');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.shadowColor = '#38bdf8';
+        ctx.shadowBlur = 14;
         ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(playerX, playerY, playerW, playerH);
+        ctx.fillRect(px - 22, py - 8, 44, 16);
+        ctx.shadowBlur = 0;
 
-        for (var i = items.length - 1; i >= 0; i--) {
-          var it = items[i];
-          it.y += it.speed;
-
+        for (var i = orbs.length - 1; i >= 0; i--) {
+          var o = orbs[i];
+          o.y += o.spd + (35 - secs) * 0.04;
           ctx.beginPath();
-          ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
-          ctx.fillStyle = it.meteor ? '#ef4444' : '#facc15';
+          ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          ctx.fillStyle = o.bad ? '#f43f5e' : '#facc15';
           ctx.fill();
 
-          var hitX = it.x + it.r > playerX && it.x - it.r < playerX + playerW;
-          var hitY = it.y + it.r > playerY && it.y - it.r < playerY + playerH;
-
-          if (hitX && hitY) {
-            if (it.meteor) {
-              endRound('💥 خبطت في شهاب! نتيجتك: ' + score + ' نجمة.');
+          if (Math.abs(o.x - px) < 28 && Math.abs(o.y - py) < 18) {
+            if (o.bad) {
+              spawnParticles(px, py, '#f43f5e', 22);
+              updateAndDrawParticles();
+              clearInterval(activeGameTimer);
+              if (noteEl) noteEl.textContent = '💥 إصابة في البطولة الكبرى! نتيجتك: ' + score;
               return;
             } else {
-              score++;
-              if (scoreEl) scoreEl.textContent = score;
-              items.splice(i, 1);
+              score += 15;
+              spawnParticles(o.x, o.y, '#facc15', 10);
+              if (hudL) hudL.textContent = '⭐ النقاط: ' + score;
+              orbs.splice(i, 1);
               continue;
             }
           }
 
-          if (it.y > canvas.height + 15) {
-            items.splice(i, 1);
-          }
+          if (o.y > canvas.height + 20) orbs.splice(i, 1);
+        }
+        updateAndDrawParticles();
+      }, 20);
+    }
+
+    function runFightArena() {
+      var px = 140;
+      var ex = 390;
+      var eDir = -1;
+      var hp = 100;
+      var enemyHp = 100;
+      var score = 0;
+      var punchFlash = 0;
+
+      function doPunch() {
+        if (fightCooldown > 0) return;
+        fightCooldown = 14;
+        punchFlash = 7;
+        if (Math.abs(px - ex) < 85) {
+          enemyHp = Math.max(0, enemyHp - 20);
+          score += 20;
+          spawnParticles(ex, 185, '#facc15', 12);
+        }
+      }
+
+      buildControls('fight', doPunch);
+      var hudL = document.getElementById('hudLeft');
+      var hudR = document.getElementById('hudRight');
+      var noteEl = document.getElementById('stageNote');
+
+      var tick = 0;
+      activeGameTimer = setInterval(function () {
+        tick++;
+        if (fightCooldown > 0) fightCooldown--;
+        if (punchFlash > 0) punchFlash--;
+
+        px += dirX * 5;
+        px = Math.max(30, Math.min(canvas.width - 30, px));
+
+        ex += eDir * 3.1;
+        if (ex < 80) eDir = 1;
+        if (ex > canvas.width - 50) eDir = -1;
+
+        if (tick % 55 === 0 && Math.abs(px - ex) < 70) {
+          hp = Math.max(0, hp - 15);
+          spawnParticles(px, 185, '#ef4444', 10);
+        }
+
+        if (hudL) hudL.textContent = '❤️ صحتك: ' + hp + '% | ⭐ ' + score;
+        if (hudR) hudR.textContent = '👾 الخصم: ' + enemyHp + '%';
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(0, 210, canvas.width, 50);
+
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(px - 16, 166, 32, 44);
+        if (punchFlash > 0) {
+          ctx.fillStyle = '#fde047';
+          ctx.fillRect(px + 16, 176, 26, 12);
+        }
+
+        ctx.fillStyle = '#ef4444';
+        ctx.fillRect(ex - 16, 166, 32, 44);
+
+        updateAndDrawParticles();
+
+        if (enemyHp <= 0) {
+          clearInterval(activeGameTimer);
+          if (noteEl) noteEl.textContent = '🏆 كسبت الفايت يا بطل! نقاطك: ' + score;
+        } else if (hp <= 0) {
+          clearInterval(activeGameTimer);
+          if (noteEl) noteEl.textContent = '💫 الخصم كسب الجولة دي، نقاطك: ' + score + ' — جرب تاني!';
         }
       }, 20);
+    }
 
-      function endRound(msg) {
-        clearInterval(gameLoop);
-        clearInterval(timerLoop);
-        if (msgEl) msgEl.textContent = msg;
+    function runStarsCatch() {
+      var playerX = canvas.width / 2 - 24;
+      var playerY = canvas.height - 28;
+      var score = 0;
+      var secs = 20;
+      var items = [];
+
+      buildControls('lanes');
+      var hudL = document.getElementById('hudLeft');
+      var hudR = document.getElementById('hudRight');
+      var noteEl = document.getElementById('stageNote');
+
+      function spawnItem() {
+        items.push({
+          x: Math.random() * (canvas.width - 24) + 12,
+          y: -12,
+          r: 9,
+          spd: 2.4 + Math.random() * 1.6,
+          bad: Math.random() < 0.35
+        });
       }
+      spawnItem();
+
+      var tick = 0;
+      activeGameTimer = setInterval(function () {
+        tick++;
+        if (tick % 50 === 0) {
+          secs--;
+          if (secs <= 0) {
+            clearInterval(activeGameTimer);
+            if (hudR) hudR.textContent = '⏱️ الجولة: 0ث';
+            if (noteEl) noteEl.textContent = '🎉 خلصت الجولة! جمعت ' + score + ' نجمة.';
+            return;
+          }
+          if (hudR) hudR.textContent = '⏱️ الجولة: ' + secs + 'ث';
+        }
+        if (tick % 26 === 0) spawnItem();
+
+        playerX += dirX * 5;
+        playerX = Math.max(0, Math.min(canvas.width - 48, playerX));
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#090d16';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(playerX, playerY, 48, 14);
+
+        for (var i = items.length - 1; i >= 0; i--) {
+          var it = items[i];
+          it.y += it.spd;
+          ctx.beginPath();
+          ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+          ctx.fillStyle = it.bad ? '#ef4444' : '#facc15';
+          ctx.fill();
+
+          if (it.x + it.r > playerX && it.x - it.r < playerX + 48 && it.y + it.r > playerY && it.y - it.r < playerY + 14) {
+            if (it.bad) {
+              clearInterval(activeGameTimer);
+              if (noteEl) noteEl.textContent = '💥 خبطت في شهاب! نتيجتك: ' + score;
+              return;
+            } else {
+              score++;
+              if (hudL) hudL.textContent = '⭐ النجوم: ' + score;
+              items.splice(i, 1);
+              continue;
+            }
+          }
+          if (it.y > canvas.height + 15) items.splice(i, 1);
+        }
+      }, 20);
+    }
+
+    function runReflexTap() {
+      var score = 0;
+      var secs = 20;
+      reflexTarget = { x: 160, y: 120, r: 22 };
+
+      buildControls('reflex');
+      var hudL = document.getElementById('hudLeft');
+      var hudR = document.getElementById('hudRight');
+      var noteEl = document.getElementById('stageNote');
+      if (hudL) hudL.textContent = '⭐ النقاط: 0';
+      if (hudR) hudR.textContent = '⏱️ الجولة: 20ث';
+
+      function moveTarget() {
+        reflexTarget = {
+          x: 40 + Math.random() * (canvas.width - 80),
+          y: 40 + Math.random() * (canvas.height - 80),
+          r: 22
+        };
+      }
+
+      canvas.onpointerdown = function (e) {
+        if (!reflexTarget) return;
+        var rect = canvas.getBoundingClientRect();
+        var cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
+        var cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
+        var dx = cx - reflexTarget.x;
+        var dy = cy - reflexTarget.y;
+        if (dx * dx + dy * dy <= (reflexTarget.r + 10) * (reflexTarget.r + 10)) {
+          score += 5;
+          if (hudL) hudL.textContent = '⭐ النقاط: ' + score;
+          spawnParticles(reflexTarget.x, reflexTarget.y, '#38bdf8', 8);
+          moveTarget();
+        }
+      };
+
+      var tick = 0;
+      activeGameTimer = setInterval(function () {
+        tick++;
+        if (tick % 50 === 0) {
+          secs--;
+          if (secs <= 0) {
+            clearInterval(activeGameTimer);
+            canvas.onpointerdown = null;
+            if (hudR) hudR.textContent = '⏱️ الجولة: 0ث';
+            if (noteEl) noteEl.textContent = '⚡ خلص التحدي! جمعت ' + score + ' نقطة.';
+            return;
+          }
+          if (hudR) hudR.textContent = '⏱️ الجولة: ' + secs + 'ث';
+        }
+        if (tick % 65 === 0) moveTarget();
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#090d16';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (reflexTarget) {
+          ctx.beginPath();
+          ctx.arc(reflexTarget.x, reflexTarget.y, reflexTarget.r, 0, Math.PI * 2);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fill();
+        }
+        updateAndDrawParticles();
+      }, 20);
     }
 
     refreshHeaderAndCards();
+    renderReviews();
   </script>
 </body>
 </html>
