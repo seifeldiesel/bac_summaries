@@ -38,7 +38,7 @@
 
     .gate-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       background: linear-gradient(155deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98));
       border: 1px solid rgba(251, 146, 60, 0.35);
       border-radius: 22px;
@@ -82,8 +82,7 @@
       margin-bottom: 5px;
     }
 
-    .field-group input,
-    .field-group select {
+    .field-group input {
       width: 100%;
       background: rgba(9, 13, 22, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.3);
@@ -94,8 +93,7 @@
       outline: none;
     }
 
-    .field-group input:focus,
-    .field-group select:focus {
+    .field-group input:focus {
       border-color: #f97316;
     }
 
@@ -172,42 +170,66 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(10, 15, 28, 0.92);
+      z-index: 50;
+      background: rgba(10, 15, 28, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-      padding: 12px 16px;
+      padding: 10px 14px;
     }
 
     .topbar-inner {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .brand-title {
-      font-size: 1.05rem;
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab-btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
       font-weight: bold;
+      cursor: pointer;
+    }
+
+    .nav-tab-btn.active {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .nav-tab-btn.games-tab {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+      border-color: #fb923c;
       color: #ffffff;
     }
 
     .student-hud {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .student-name-pill {
+    .hud-pill {
       background: rgba(30, 41, 59, 0.95);
       border: 1px solid rgba(148, 163, 184, 0.3);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: bold;
       color: #f8fafc;
     }
@@ -218,7 +240,17 @@
       color: #fde047;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .points-pill {
+      background: rgba(234, 88, 12, 0.22);
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      color: #fed7aa;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
       font-weight: bold;
     }
 
@@ -226,9 +258,9 @@
       background: linear-gradient(135deg, rgba(22, 163, 74, 0.25), rgba(21, 128, 61, 0.35));
       border: 1px solid rgba(74, 222, 128, 0.5);
       color: #bbf7d0;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: bold;
       font-variant-numeric: tabular-nums;
     }
@@ -237,16 +269,24 @@
       background: rgba(51, 65, 85, 0.85);
       color: #e2e8f0;
       border: 1px solid rgba(148, 163, 184, 0.28);
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 9px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 20px 14px 0;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
     }
 
     /* العبارات التحفيزية */
@@ -288,7 +328,7 @@
       border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 18px;
       padding: 18px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .attendance-header {
@@ -309,16 +349,16 @@
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #ffffff;
       border: none;
-      padding: 8px 15px;
+      padding: 9px 16px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: bold;
       cursor: pointer;
     }
 
     .month-days-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
       gap: 8px;
     }
 
@@ -329,12 +369,6 @@
       padding: 8px 6px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-
-    .day-cell:hover {
-      transform: translateY(-1px);
-      border-color: rgba(251, 146, 60, 0.5);
     }
 
     .day-cell .day-num {
@@ -364,7 +398,47 @@
       box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.65);
     }
 
-    /* المسارات والمواد */
+    /* بانر "نورت الموقع +10 بوينت" */
+    .welcome-bonus-box {
+      display: none;
+      background: linear-gradient(145deg, rgba(22, 163, 74, 0.24), rgba(15, 23, 42, 0.96));
+      border: 1px solid #4ade80;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .welcome-bonus-box.show {
+      display: block;
+    }
+
+    .welcome-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .welcome-plus {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #86efac;
+      margin-top: 4px;
+    }
+
+    .go-tracks-btn {
+      margin-top: 12px;
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* صفحة المسارات والمواد */
     .section-heading {
       font-size: 1.18rem;
       color: #fdba74;
@@ -375,7 +449,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .track-card {
@@ -387,39 +461,227 @@
     }
 
     .track-card h3 {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       margin-bottom: 6px;
       color: #ffffff;
     }
 
     .track-card p {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: #cbd5e1;
       margin-bottom: 12px;
     }
 
-    .subject-links {
+    .subjects-order-list {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
     }
 
-    .sub-btn {
-      display: inline-block;
+    .subject-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+
+    .subject-row .tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+    }
+
+    .subject-row .tag.extra {
+      background: rgba(249, 115, 22, 0.22);
+      color: #fdba74;
+    }
+
+    .sub-link {
       text-decoration: none;
-      background: rgba(37, 99, 235, 0.22);
-      border: 1px solid rgba(96, 165, 250, 0.5);
-      color: #dbeafe;
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
       font-weight: bold;
     }
 
-    .sub-btn.biz {
-      background: rgba(234, 88, 12, 0.22);
-      border-color: rgba(251, 146, 60, 0.55);
-      color: #ffedd5;
+    .sub-link.biz {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    }
+
+    /* غرفة الألعاب */
+    .games-header-bar {
+      background: linear-gradient(145deg, rgba(124, 45, 18, 0.5), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(251, 146, 60, 0.4);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .game-timer-badge {
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid #fb923c;
+      color: #fed7aa;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .game-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .game-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #fdba74;
+    }
+
+    .game-card p {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .play-game-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .landscape-stage {
+      display: none;
+      background: rgba(9, 13, 22, 0.95);
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .landscape-stage.active {
+      display: block;
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    canvas.game-canvas {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 360px;
+      display: block;
+      background: #0b1120;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .touch-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .ctrl-btn {
+      background: rgba(30, 41, 59, 0.95);
+      color: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 10px 22px;
+      border-radius: 11px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* رسائل انتهاء وقت اللعب والعودة للمذاكرة */
+    .session-end-banner {
+      display: none;
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.98));
+      border: 1px solid #60a5fa;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .session-end-banner.show {
+      display: block;
+    }
+
+    .study-call-alert {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .study-call-alert.red-mode {
+      display: block;
+      background: rgba(220, 38, 38, 0.24);
+      border: 1px solid #f87171;
+      color: #fecaca;
+    }
+
+    .study-call-alert.blue-mode {
+      display: block;
+      background: rgba(37, 99, 235, 0.26);
+      border: 1px solid #60a5fa;
+      color: #dbeafe;
+    }
+
+    .bonus-toast {
+      display: none;
+      background: rgba(22, 163, 74, 0.22);
+      border: 1px solid #4ade80;
+      color: #bbf7d0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .bonus-toast.show {
+      display: block;
     }
 
     /* التقييم */
@@ -482,13 +744,13 @@
 
       <form id="loginForm" onsubmit="handleGateSubmit(event)">
         <div class="field-group">
-          <label for="studentName">اسم الطالب</label>
-          <input type="text" id="studentName" placeholder="اكتب اسمك الكامل أو اسم المستخدم" required />
+          <label for="studentName">اسم الطالب / اسم المستخدم</label>
+          <input type="text" id="studentName" placeholder="اكتب اسمك أو اسم المستخدم" required />
         </div>
 
         <div class="grid-2">
           <div class="field-group">
-            <label for="birthYear">سنة الميلاد (2009 أو 2010 فقط)</label>
+            <label for="birthYear">سنة الميلاد (2009 أو 2010)</label>
             <input type="number" id="birthYear" placeholder="2009 أو 2010" min="1950" max="2026" required />
           </div>
 
@@ -518,14 +780,20 @@
     </div>
   </section>
 
-  <!-- الصفحة الرئيسية بعد الدخول -->
+  <!-- التطبيق الرئيسي بعد الدخول -->
   <div class="app-screen" id="appScreen">
     <header class="topbar">
       <div class="topbar-inner">
-        <div class="brand-title">ملخصات تانية باكالوريا</div>
+        <div class="nav-tabs">
+          <button type="button" class="nav-tab-btn active" id="tabAttendanceBtn" onclick="switchView('attendance')">التسجيل الشهري</button>
+          <button type="button" class="nav-tab-btn" id="tabTracksBtn" onclick="switchView('tracks')">المسارات والمواد</button>
+          <button type="button" class="nav-tab-btn games-tab" id="tabGamesBtn" onclick="switchView('games')">غرفة الألعاب</button>
+        </div>
+
         <div class="student-hud">
-          <span class="student-name-pill" id="hudStudentName">الطالب</span>
+          <span class="hud-pill" id="hudStudentName">الطالب</span>
           <span class="vip-pill" id="hudVipBadge" style="display:none;">VIP</span>
+          <span class="points-pill" id="hudPoints">نقاط: 0</span>
           <span class="study-timer-pill" id="hudStudyTimer">مذاكرة: 00:00:00</span>
           <button type="button" class="logout-btn" onclick="logoutStudent()">خروج</button>
         </div>
@@ -533,6 +801,8 @@
     </header>
 
     <main class="container">
+      <div class="bonus-toast" id="twoHourBonusBanner">مبروك! تخطيت ساعتين مذاكرة وحصلت على +20 بوينت.</div>
+
       <!-- العبارات التحفيزية في الوسط -->
       <section class="quotes-banner">
         <div class="main-quote">«ما تضيعش وقتك»</div>
@@ -544,30 +814,137 @@
         </div>
       </section>
 
-      <!-- تسجيل حضور أيام الشهر كاملاً -->
-      <section class="attendance-card">
-        <div class="attendance-header">
-          <h2 id="monthAttendanceTitle">سجل حضور أيام الشهر</h2>
-          <button type="button" class="today-checkin-btn" onclick="markTodayAttended()">تسجيل حضور اليوم</button>
+      <!-- 1. صفحة التسجيل الشهري لوحدها -->
+      <section class="view-section active" id="attendanceView">
+        <div class="attendance-card">
+          <div class="attendance-header">
+            <h2 id="monthAttendanceTitle">سجل حضور أيام الشهر</h2>
+            <button type="button" class="today-checkin-btn" onclick="recordDailyAttendance()">تسجيل حضور اليوم</button>
+          </div>
+          <div class="month-days-grid" id="monthDaysGrid"></div>
         </div>
-        <div class="month-days-grid" id="monthDaysGrid"></div>
+
+        <div class="welcome-bonus-box" id="welcomeBonusBox">
+          <div class="welcome-title">نورت الموقع</div>
+          <div class="welcome-plus">+10 بوينت</div>
+          <button type="button" class="go-tracks-btn" onclick="switchView('tracks')">الانتقال إلى صفحة المسارات</button>
+        </div>
       </section>
 
-      <!-- المسارات والمواد -->
-      <h2 class="section-heading">المسارات والمواد الدراسية</h2>
-      <div class="tracks-grid">
-        <div class="track-card">
-          <h3>مسار الأعمال</h3>
-          <p>ملخصات وحدات المحاسبة وإدارة الأعمال مع اختبارات سريعة للمراجعة.</p>
-          <div class="subject-links">
-            <a href="subjects/accounting.html" class="sub-btn" onclick="markStudyActivity()">مادة المحاسبة</a>
-            <a href="subjects/business-management.html" class="sub-btn biz" onclick="markStudyActivity()">مادة إدارة الأعمال</a>
+      <!-- 2. صفحة المسارات والمواد بعد التسجيل -->
+      <section class="view-section" id="tracksView">
+        <h2 class="section-heading">المسارات الدراسية وموادها</h2>
+        <div class="tracks-grid">
+          <div class="track-card">
+            <h3>مسار الأعمال</h3>
+            <p>الترتيب الأساسي للمواد يليه المادتان الإضافيتان لتخصص الأعمال.</p>
+            <div class="subjects-order-list">
+              <div class="subject-row">
+                <span>1. اللغة العربية</span>
+                <span class="tag">أساسي</span>
+              </div>
+              <div class="subject-row">
+                <span>2. اللغة الإنجليزية</span>
+                <span class="tag">أساسي</span>
+              </div>
+              <div class="subject-row">
+                <span>3. التاريخ</span>
+                <span class="tag">أساسي</span>
+              </div>
+              <div class="subject-row">
+                <span>4. مادة المحاسبة</span>
+                <a href="subjects/accounting.html" class="sub-link" onclick="resumeStudyNow()">فتح المادة</a>
+              </div>
+              <div class="subject-row">
+                <span>5. مادة إدارة الأعمال</span>
+                <a href="subjects/business-management.html" class="sub-link biz" onclick="resumeStudyNow()">فتح المادة</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="track-card">
+            <h3>مسار العلوم والآداب</h3>
+            <p>ترتيب المواد الأساسية متبوعاً بالمادتين الإضافيتين للمسار.</p>
+            <div class="subjects-order-list">
+              <div class="subject-row">
+                <span>1. اللغة العربية</span>
+                <span class="tag">أساسي</span>
+              </div>
+              <div class="subject-row">
+                <span>2. اللغة الإنجليزية</span>
+                <span class="tag">أساسي</span>
+              </div>
+              <div class="subject-row">
+                <span>3. التاريخ</span>
+                <span class="tag">أساسي</span>
+              </div>
+              <div class="subject-row">
+                <span>4. مادة إضافية (1)</span>
+                <span class="tag extra">إضافي</span>
+              </div>
+              <div class="subject-row">
+                <span>5. مادة إضافية (2)</span>
+                <span class="tag extra">إضافي</span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      <!-- 3. غرفة الألعاب (وضع عرضي + حد أقصى 25 دقيقة) -->
+      <section class="view-section" id="gamesView">
+        <div class="session-end-banner" id="gameExitBanner">
+          <div style="font-size:1.15rem; font-weight:bold; color:#ffffff;">شكراً</div>
+          <div style="color:#fed7aa; margin-top:4px;">يا ريت كان وقت ممتع عليك</div>
+        </div>
+
+        <div class="games-header-bar">
+          <div>
+            <h2 style="font-size:1.15rem; color:#ffffff;">غرفة الألعاب (الوضع العرضي)</h2>
+            <p style="font-size:0.84rem; color:#fed7aa;">الحد الأقصى للعب 25 دقيقة، ووقت اللعب لا يُحسب ضمن وقت المذاكرة.</p>
+          </div>
+          <div class="game-timer-badge" id="gameCountdownBadge">متبقي من حد الـ 25 دقيقة: 25:00</div>
+        </div>
+
+        <div class="games-grid">
+          <div class="game-card">
+            <h3>سباق الطريق السريع (عرضي)</h3>
+            <p>تحكم بالسيارة أو الدراجة بين المسارات بالعرض وتفادى العوائق لجمع النقاط.</p>
+            <button type="button" class="play-game-btn" onclick="startMiniGame('traffic')">تشغيل بالعرض</button>
+          </div>
+
+          <div class="game-card">
+            <h3>مهمة الدبابات والفايتر (عرضي)</h3>
+            <p>مهمة قتالية سريعة بالعرض لتفادي القذائف وإصابة الأهداف الجوية والبرية.</p>
+            <button type="button" class="play-game-btn" onclick="startMiniGame('combat')">تشغيل بالعرض</button>
+          </div>
+
+          <div class="game-card">
+            <h3>تحدي السرعة والتركيز (عرضي)</h3>
+            <p>تحدي رد فعل سريع بالعرض لالتقاط الأهداف الصحيحة قبل انتهاء العد.</p>
+            <button type="button" class="play-game-btn" onclick="startMiniGame('reflex')">تشغيل بالعرض</button>
+          </div>
+        </div>
+
+        <div class="landscape-stage" id="landscapeStage">
+          <div class="stage-top">
+            <strong id="activeGameTitle">اللعبة</strong>
+            <span id="gameScoreLabel" style="color:#86efac; font-weight:bold;">النقاط: 0</span>
+            <button type="button" class="logout-btn" onclick="exitGamesRoom(false)">إنهاء اللعب والعودة للمذاكرة</button>
+          </div>
+          <canvas id="gameCanvas" class="game-canvas" width="800" height="450"></canvas>
+          <div class="touch-controls">
+            <button type="button" class="ctrl-btn" onmousedown="setMoveDir(-1)" onmouseup="setMoveDir(0)" ontouchstart="setMoveDir(-1)" ontouchend="setMoveDir(0)">⬅ يسار / لأعلى</button>
+            <button type="button" class="ctrl-btn" onmousedown="setMoveDir(1)" onmouseup="setMoveDir(0)" ontouchstart="setMoveDir(1)" ontouchend="setMoveDir(0)">يمين / لأسفل ➡</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- رسالة التحفيز للعودة للمذاكرة بالأحمر أو الأزرق -->
+      <div class="study-call-alert" id="studyCallAlert">وقت المذاكرة يا بطل</div>
 
       <!-- التقييم -->
-      <section class="rating-card">
+      <section class="rating-card" style="margin-top: 20px;">
         <h3>إيه رأيك في الموقع؟</h3>
         <div class="rating-actions">
           <button type="button" class="rate-btn good" onclick="submitRating('جامد')">جامد</button>
@@ -609,16 +986,23 @@
       } catch (e) {}
     }
 
-    /* منع نسخ النصوص واختصارات الفحص البسيطة */
+    /* حماية أساسية ضد النسخ واختصارات الفحص */
     document.addEventListener('copy', function (e) { e.preventDefault(); });
     document.addEventListener('cut', function (e) { e.preventDefault(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && e.key === 'u')) {
         e.preventDefault();
       }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') setMoveDir(-1);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') setMoveDir(1);
+    });
+    document.addEventListener('keyup', function (e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        setMoveDir(0);
+      }
     });
 
-    /* التحقق البشري ضد البوتات */
+    /* التحقق البشري */
     var expectedCaptcha = 9;
     function generateCaptcha() {
       var a = Math.floor(Math.random() * 8) + 2;
@@ -630,7 +1014,6 @@
       if (ansEl) ansEl.value = '';
     }
 
-    /* فلتر الألفاظ المحظورة */
     var blockedWords = ['ابن', 'بنت'];
     function containsBlockedWord(text) {
       var normalized = String(text || '').trim().toLowerCase();
@@ -667,47 +1050,65 @@
       var capVal = parseInt(document.getElementById('captchaAnswer').value, 10);
 
       if (!nameVal || containsBlockedWord(nameVal)) {
-        showGateError('يرجى إدخال اسم مناسب بدون ألفاظ غير لائقة.');
+        showGateError('يرجى إدخال اسم مناسب.');
         return;
       }
-
       if (yearVal !== 2009 && yearVal !== 2010) {
-        showGateError('الدخول مقتصر على مواليد 2009 و 2010 فقط.');
+        showGateError('الدخول متاح لمواليد 2009 و 2010 فقط.');
         return;
       }
-
       if (!emailVal || emailVal.indexOf('@') === -1) {
         showGateError('يرجى إدخال بريد إلكتروني صحيح.');
         return;
       }
-
       if (!passVal || passVal.length < 4) {
-        showGateError('يرجى إدخال كلمة سر لا تقل عن 4 أحرف.');
+        showGateError('كلمة السر يجب ألا تقل عن 4 أحرف.');
         return;
       }
-
       if (capVal !== expectedCaptcha) {
-        showGateError('إجابة التحقق غير صحيحة، حاول مرة أخرى.');
+        showGateError('إجابة التحقق غير صحيحة.');
         generateCaptcha();
         return;
       }
 
       var isVip = (nameVal === 'sif_diesel' && passVal === 'sif_diesel');
-      var sessionData = {
-        name: nameVal,
-        year: yearVal,
-        email: emailVal,
-        vip: isVip
-      };
-
+      var sessionData = { name: nameVal, year: yearVal, email: emailVal, vip: isVip };
       writeStore('bac_session', JSON.stringify(sessionData));
       activateApp(sessionData);
     }
 
-    /* عداد وقت المذاكرة الفعلي (يستبعد أوقات الألعاب غير الدراسية) */
+    /* النقاط ومكافأة الساعتين */
+    var pointsBalance = 0;
+    var twoHourBonusClaimed = false;
+
+    function addPoints(amount) {
+      pointsBalance += amount;
+      writeStore('bac_points', pointsBalance);
+      updatePointsDisplay();
+    }
+
+    function updatePointsDisplay() {
+      var el = document.getElementById('hudPoints');
+      if (el) el.textContent = 'نقاط: ' + pointsBalance;
+    }
+
+    function checkTwoHourReward() {
+      if (!twoHourBonusClaimed && studySeconds > 7200) {
+        twoHourBonusClaimed = true;
+        writeStore('bac_2h_bonus', '1');
+        addPoints(20);
+        var banner = document.getElementById('twoHourBonusBanner');
+        if (banner) banner.className = 'bonus-toast show';
+      }
+    }
+
+    /* عداد المذاكرة ومؤقت غرفة الألعاب (25 دقيقة كحد أقصى) */
     var studySeconds = 0;
     var lastStudyTick = Date.now();
     var isGamingMode = false;
+    var gameSecondsUsed = 0;
+    var lastGameTick = Date.now();
+    var MAX_GAME_SECONDS = 25 * 60; // 1500 ثانية = 25 دقيقة
 
     function formatDuration(sec) {
       var hrs = Math.floor(sec / 3600);
@@ -720,34 +1121,131 @@
       );
     }
 
+    function formatGameRemaining() {
+      var rem = Math.max(0, MAX_GAME_SECONDS - gameSecondsUsed);
+      var mins = Math.floor(rem / 60);
+      var secs = rem % 60;
+      return 'متبقي من حد الـ 25 دقيقة: ' + String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+    }
+
     function updateStudyTimerDisplay() {
       var el = document.getElementById('hudStudyTimer');
       if (el) el.textContent = 'مذاكرة: ' + formatDuration(studySeconds);
     }
 
-    function markStudyActivity() {
+    function updateGameTimerDisplay() {
+      var el = document.getElementById('gameCountdownBadge');
+      if (el) el.textContent = formatGameRemaining();
+    }
+
+    function resumeStudyNow() {
       isGamingMode = false;
       lastStudyTick = Date.now();
+    }
+
+    function showStudyCallAlert() {
+      var alertEl = document.getElementById('studyCallAlert');
+      if (!alertEl) return;
+      var colorClass = (studySeconds % 2 === 0) ? 'red-mode' : 'blue-mode';
+      alertEl.className = 'study-call-alert ' + colorClass;
+      alertEl.textContent = 'وقت المذاكرة يا بطل';
     }
 
     setInterval(function () {
       var sessionRaw = readStore('bac_session');
       if (!sessionRaw) return;
-      if (document.hidden || isGamingMode) {
-        lastStudyTick = Date.now();
+      var now = Date.now();
+
+      if (document.hidden) {
+        lastStudyTick = now;
+        lastGameTick = now;
         return;
       }
-      var now = Date.now();
-      var diff = Math.floor((now - lastStudyTick) / 1000);
-      if (diff >= 1) {
-        studySeconds += diff;
+
+      if (!isGamingMode) {
+        var diffStudy = Math.floor((now - lastStudyTick) / 1000);
+        if (diffStudy >= 1) {
+          studySeconds += diffStudy;
+          lastStudyTick = now;
+          writeStore('bac_study_seconds', studySeconds);
+          updateStudyTimerDisplay();
+          checkTwoHourReward();
+        }
+        lastGameTick = now;
+      } else {
         lastStudyTick = now;
-        writeStore('bac_study_seconds', studySeconds);
-        updateStudyTimerDisplay();
+        var diffGame = Math.floor((now - lastGameTick) / 1000);
+        if (diffGame >= 1) {
+          gameSecondsUsed += diffGame;
+          lastGameTick = now;
+          updateGameTimerDisplay();
+          if (gameSecondsUsed >= MAX_GAME_SECONDS) {
+            exitGamesRoom(true);
+          }
+        }
       }
     }, 1000);
 
-    /* تسجيل حضور أيام الشهر كاملاً */
+    /* التنقل بين الصفحات الداخلية */
+    function switchView(viewName) {
+      var attView = document.getElementById('attendanceView');
+      var trkView = document.getElementById('tracksView');
+      var gmeView = document.getElementById('gamesView');
+
+      var bAtt = document.getElementById('tabAttendanceBtn');
+      var bTrk = document.getElementById('tabTracksBtn');
+      var bGme = document.getElementById('tabGamesBtn');
+
+      attView.className = 'view-section';
+      trkView.className = 'view-section';
+      gmeView.className = 'view-section';
+      bAtt.className = 'nav-tab-btn';
+      bTrk.className = 'nav-tab-btn';
+      bGme.className = 'nav-tab-btn games-tab';
+
+      if (viewName === 'games') {
+        if (gameSecondsUsed >= MAX_GAME_SECONDS) {
+          exitGamesRoom(true);
+          return;
+        }
+        gmeView.className = 'view-section active';
+        bGme.className = 'nav-tab-btn games-tab active';
+        isGamingMode = true;
+        lastGameTick = Date.now();
+        updateGameTimerDisplay();
+      } else if (viewName === 'tracks') {
+        stopMiniGameLoop();
+        isGamingMode = false;
+        lastStudyTick = Date.now();
+        trkView.className = 'view-section active';
+        bTrk.className = 'nav-tab-btn active';
+      } else {
+        stopMiniGameLoop();
+        isGamingMode = false;
+        lastStudyTick = Date.now();
+        attView.className = 'view-section active';
+        bAtt.className = 'nav-tab-btn active';
+      }
+    }
+
+    function exitGamesRoom(autoLimitReached) {
+      stopMiniGameLoop();
+      isGamingMode = false;
+      lastStudyTick = Date.now();
+      document.getElementById('landscapeStage').className = 'landscape-stage';
+      document.getElementById('gamesView').className = 'view-section';
+      document.getElementById('tracksView').className = 'view-section active';
+      document.getElementById('tabGamesBtn').className = 'nav-tab-btn games-tab';
+      document.getElementById('tabTracksBtn').className = 'nav-tab-btn active';
+
+      if (autoLimitReached) {
+        var exitBanner = document.getElementById('gameExitBanner');
+        if (exitBanner) exitBanner.className = 'session-end-banner show';
+      }
+      showStudyCallAlert();
+    }
+
+    /* تسجيل الحضور الشهري ورسالة "نورت الموقع +10 بوينت" */
     var arabicWeekdays = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
     var arabicMonths = [
       'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
@@ -763,8 +1261,8 @@
       var raw = readStore(getMonthKey());
       if (!raw) return [];
       try {
-        var parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
+        var p = JSON.parse(raw);
+        return Array.isArray(p) ? p : [];
       } catch (e) {
         return [];
       }
@@ -792,8 +1290,7 @@
       grid.innerHTML = '';
 
       for (var day = 1; day <= daysInMonth; day++) {
-        var wkIndex = new Date(year, month, day).getDay();
-        var wkName = arabicWeekdays[wkIndex];
+        var wkName = arabicWeekdays[new Date(year, month, day).getDay()];
         var isAtt = attended.indexOf(day) !== -1;
         var isToday = (day === todayDate);
 
@@ -801,8 +1298,7 @@
         cell.className = 'day-cell' + (isAtt ? ' attended' : '') + (isToday ? ' is-today' : '');
         cell.setAttribute('data-day', String(day));
         cell.onclick = function () {
-          var clickedDay = parseInt(this.getAttribute('data-day'), 10);
-          toggleDayAttendance(clickedDay);
+          toggleDayForNumber(parseInt(this.getAttribute('data-day'), 10));
         };
 
         cell.innerHTML =
@@ -813,7 +1309,7 @@
       }
     }
 
-    function toggleDayAttendance(dayNum) {
+    function toggleDayForNumber(dayNum) {
       var attended = getAttendedDays();
       var idx = attended.indexOf(dayNum);
       if (idx === -1) {
@@ -823,27 +1319,137 @@
       }
       saveAttendedDays(attended);
       renderMonthCalendar();
-      markStudyActivity();
+      resumeStudyNow();
     }
 
-    function markTodayAttended() {
+    function recordDailyAttendance() {
       var todayDate = new Date().getDate();
       var attended = getAttendedDays();
-      if (attended.indexOf(todayDate) === -1) {
+      var alreadyRecorded = (attended.indexOf(todayDate) !== -1);
+
+      if (!alreadyRecorded) {
         attended.push(todayDate);
         saveAttendedDays(attended);
         renderMonthCalendar();
+        addPoints(10);
       }
-      markStudyActivity();
+
+      var bonusBox = document.getElementById('welcomeBonusBox');
+      if (bonusBox) bonusBox.className = 'welcome-bonus-box show';
+      resumeStudyNow();
+    }
+
+    /* ألعاب بالعرض (Landscape Canvas) */
+    var gameLoopId = null;
+    var currentGameMode = 'traffic';
+    var moveDir = 0;
+    var playerY = 210;
+    var obstacles = [];
+    var gameScore = 0;
+
+    function setMoveDir(dir) {
+      moveDir = dir;
+    }
+
+    function stopMiniGameLoop() {
+      if (gameLoopId !== null) {
+        cancelAnimationFrame(gameLoopId);
+        gameLoopId = null;
+      }
+    }
+
+    function startMiniGame(mode) {
+      if (gameSecondsUsed >= MAX_GAME_SECONDS) {
+        exitGamesRoom(true);
+        return;
+      }
+      isGamingMode = true;
+      lastGameTick = Date.now();
+      currentGameMode = mode;
+      playerY = 210;
+      obstacles = [];
+      gameScore = 0;
+      moveDir = 0;
+
+      var titleMap = {
+        traffic: 'سباق الطريق السريع (عرضي)',
+        combat: 'مهمة الدبابات والفايتر (عرضي)',
+        reflex: 'تحدي السرعة والتركيز (عرضي)'
+      };
+      document.getElementById('activeGameTitle').textContent = titleMap[mode] || 'اللعبة';
+      document.getElementById('gameScoreLabel').textContent = 'النقاط: 0';
+      document.getElementById('landscapeStage').className = 'landscape-stage active';
+
+      stopMiniGameLoop();
+      runGameFrame();
+    }
+
+    function runGameFrame() {
+      var canvas = document.getElementById('gameCanvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w = canvas.width;
+      var h = canvas.height;
+
+      playerY += moveDir * 5;
+      if (playerY < 35) playerY = 35;
+      if (playerY > h - 35) playerY = h - 35;
+
+      if (Math.random() < 0.032) {
+        obstacles.push({
+          x: w + 20,
+          y: 35 + Math.random() * (h - 70),
+          r: 18
+        });
+      }
+
+      ctx.clearRect(0, 0, w, h);
+
+      /* خلفية الطريق / السماء بالعرض */
+      ctx.fillStyle = currentGameMode === 'combat' ? '#172554' : '#111827';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.setLineDash([18, 16]);
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      /* مركبة اللاعب */
+      ctx.fillStyle = currentGameMode === 'traffic' ? '#f97316' : (currentGameMode === 'combat' ? '#22c55e' : '#38bdf8');
+      ctx.fillRect(70, playerY - 16, 46, 32);
+
+      /* العوائق */
+      for (var i = obstacles.length - 1; i >= 0; i--) {
+        var ob = obstacles[i];
+        ob.x -= 5.5;
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.arc(ob.x, ob.y, ob.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        var dx = (93 - ob.x);
+        var dy = (playerY - ob.y);
+        if (Math.sqrt(dx * dx + dy * dy) < ob.r + 18) {
+          obstacles.splice(i, 1);
+          gameScore = Math.max(0, gameScore - 5);
+        } else if (ob.x < -30) {
+          obstacles.splice(i, 1);
+          gameScore += 10;
+        }
+      }
+
+      document.getElementById('gameScoreLabel').textContent = 'النقاط: ' + gameScore;
+      gameLoopId = requestAnimationFrame(runGameFrame);
     }
 
     /* التقييم */
     function submitRating(choice) {
       writeStore('bac_site_rating', choice);
       var thanks = document.getElementById('ratingThanks');
-      if (thanks) {
-        thanks.textContent = 'شكراً على التقييم';
-      }
+      if (thanks) thanks.textContent = 'شكراً على التقييم';
     }
 
     function activateApp(sessionData) {
@@ -858,8 +1464,20 @@
 
       var savedSec = parseInt(readStore('bac_study_seconds') || '0', 10);
       studySeconds = isNaN(savedSec) ? 0 : savedSec;
+
+      var savedPts = parseInt(readStore('bac_points') || '0', 10);
+      pointsBalance = isNaN(savedPts) ? 0 : savedPts;
+
+      twoHourBonusClaimed = (readStore('bac_2h_bonus') === '1');
+      if (twoHourBonusClaimed) {
+        var b2 = document.getElementById('twoHourBonusBanner');
+        if (b2) b2.className = 'bonus-toast show';
+      }
+
       lastStudyTick = Date.now();
       updateStudyTimerDisplay();
+      updatePointsDisplay();
+      updateGameTimerDisplay();
       renderMonthCalendar();
 
       var savedRate = readStore('bac_site_rating');
@@ -870,6 +1488,7 @@
     }
 
     function logoutStudent() {
+      stopMiniGameLoop();
       removeStore('bac_session');
       document.getElementById('appScreen').className = 'app-screen';
       document.getElementById('gateScreen').style.display = 'flex';
