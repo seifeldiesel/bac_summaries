@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملخص مادة إدارة الأعمال — تانية باكالوريا</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.75;
+      padding-bottom: 60px;
+      background: linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
+    }
+    header {
+      background: linear-gradient(145deg, rgba(124, 45, 18, 0.55), rgba(15, 23, 42, 0.92));
+      border-bottom: 1px solid rgba(251, 146, 60, 0.25);
+      padding: 24px 16px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    header p { font-size: 0.92rem; color: #fed7aa; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 14px; }
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .back-link {
+      display: inline-block;
+      background: rgba(30, 41, 59, 0.95);
+      color: #f8fafc;
+      text-decoration: none;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+    .quiz-jump-btn {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .unit-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.86), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-right: 5px solid #f97316;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .unit-card h2 { font-size: 1.16rem; color: #fdba74; margin-bottom: 10px; }
+    .lessons-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .lessons-list li {
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .lessons-list li strong { color: #f8fafc; }
+    .sub-bullets {
+      list-style: disc;
+      padding-right: 20px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+    .quiz-box {
+      margin-top: 24px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .quiz-box h2 { font-size: 1.2rem; color: #ffffff; margin-bottom: 14px; }
+    .q-card {
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .q-title { font-weight: bold; margin-bottom: 8px; font-size: 0.94rem; }
+    .q-opt { display: block; margin-bottom: 6px; font-size: 0.88rem; color: #cbd5e1; cursor: pointer; }
+    .q-opt input { margin-left: 6px; }
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 11px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .result-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      display: none;
+    }
+    .result-box.show {
+      display: block;
+      background: rgba(234, 88, 12, 0.22);
+      border: 1px solid #fb923c;
+      color: #ffedd5;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ملخص مادة إدارة الأعمال</h1>
+    <p>6 محاور أساسية دسمة • مسار الأعمال (تانية باكالوريا)</p>
+  </header>
+
+  <main class="container">
+    <div class="top-actions">
+      <a href="../index.html" class="back-link">رجوع للصفحة الرئيسية</a>
+      <button type="button" class="quiz-jump-btn" onclick="scrollToQuiz()">اختبر نفسك في إدارة الأعمال</button>
+    </div>
+
+    <section class="unit-card">
+      <h2>1. مدخل إلى إدارة الأعمال ومفهوم المنظمة</h2>
+      <ul class="lessons-list">
+        <li><strong>مفهوم الإدارة:</strong> تنسيق الموارد المتاحة (بشرية، مالية، مادية، ومعلوماتية) بكفاءة وفاعلية لتحقيق أهداف المنظمة.</li>
+        <li>
+          <strong>الفرق بين الكفاءة والفاعلية:</strong>
+          <ul class="sub-bullets">
+            <li>الكفاءة: إنجاز العمل بأقل تكلفة ووقت وجهد وموارد ("أداء العمل بطريقة صحيحة").</li>
+            <li>الفاعلية: تحقيق الهدف المطلوب فعلاً ("أداء العمل الصحيح").</li>
+          </ul>
+        </li>
+        <li><strong>أنواع المنظمات:</strong> منظمات هادفة للربح (شركات، مصانع، بنوك، متاجر) وأخرى غير هادفة للربح (جمعيات خيرية، مؤسسات مجتمعية، جهات حكومية).</li>
+        <li>
+          <strong>البيئة المحيطة بالمنظمة:</strong>
+          <ul class="sub-bullets">
+            <li>بيئة داخلية: الهيكل التنظيمي، الثقافة التنظيمية، الموارد، والعاملون.</li>
+            <li>بيئة خارجية عامة: اقتصادية، سياسية وقانونية، اجتماعية وثقافية، وتكنولوجية.</li>
+            <li>بيئة خارجية خاصة: العملاء، المنافسون، الموردون، والجهات الرقابية.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="unit-card">
+      <h2>2. الوظائف الإدارية الأربع (POLC)</h2>
+      <ul class="lessons-list">
+        <li>
+          <strong>التخطيط (Planning):</strong> تحديد الأهداف المستقبلية ورسم الخطط والسياسات والبدائل لتحقيقها.
+          <ul class="sub-bullets">
+            <li>أنواع الخطط: استراتيجية (طويلة الأجل)، تكتيكية (متوسطة الأجل)، تشغيلية (قصيرة الأجل).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>التنظيم (Organizing):</strong> توزيع المهام والسلطات والمسؤوليات، وتجميع الأنشطة في أقسام وتحديد خطوط الاتصال.
+          <ul class="sub-bullets">
+            <li>عناصره: تقسيم العمل، تسلسل القيادة، نطاق الإشراف، التفويض، والمركزية واللامركزية.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>التوجيه (Leading):</strong> تحفيز الأفراد، ممارسة القيادة الفعالة، وإدارة التواصل وحل النزاعات لدفع الفريق نحو الأداء.
+          <ul class="sub-bullets">
+            <li>عناصره: القيادة، الدافعية والتحفيز، الاتصال الإداري.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>الرقابة (Controlling):</strong> قياس الأداء الفعلي ومقارنته بالمعايير والخطط الموضوعة، ثم اكتشاف الانحرافات وتصحيحها.
+          <ul class="sub-bullets">
+            <li>خطواتها: وضع المعايير، قياس الأداء الفعلي، مقارنة الأداء بالمعايير، واتخاذ الإجراءات التصحيحية.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="unit-card">
+      <h2>3. المستويات الإدارية والمهارات الإدارية</h2>
+      <ul class="lessons-list">
+        <li>
+          <strong>المستويات الإدارية الثلاثة:</strong>
+          <ul class="sub-bullets">
+            <li>الإدارة العليا: صياغة الرؤية والرسالة والخطط الاستراتيجية الكبرى واتخاذ القرارات المصيرية.</li>
+            <li>الإدارة الوسطى: ترجمة الخطط الاستراتيجية إلى خطط تشغيلية وتنسيق العمل بين الأقسام والإشراف على الإدارة المباشرة.</li>
+            <li>الإدارة التنفيذية / المباشرة: الإشراف اليومي المباشر على العاملين وضمان تنفيذ المهام بدقة في الوقت المحدد.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>المهارات الإدارية الأساسية:</strong>
+          <ul class="sub-bullets">
+            <li>مهارات فنية: إتقان الأساليب والأدوات والتخصصات المهنية (تبرز أكثر في الإدارة التنفيذية).</li>
+            <li>مهارات إنسانية: القدرة على التعامل والتواصل والتحفيز والعمل بروح الفريق (مطلوبة في كل المستويات).</li>
+            <li>مهارات فكرية / ذهنية: القدرة على الرؤية الشاملة، تحليل المشكلات المعقدة، وربط المتغيرات (تبرز أكثر في الإدارة العليا).</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="unit-card">
+      <h2>4. اتخاذ القرار وحل المشكلات الإدارية</h2>
+      <ul class="lessons-list">
+        <li><strong>الفرق بين المشكلة والقرار:</strong> المشكلة هي الفجوة بين الوضع الحالي والوضع المستهدف، والقرار هو الاختيار بين بدائل متاحة للتعامل معها.</li>
+        <li>
+          <strong>أنواع القرارات:</strong>
+          <ul class="sub-bullets">
+            <li>قرارات مبرمجة / روتينية: متكررة ولها قواعد وإجراءات واضحة.</li>
+            <li>قرارات غير مبرمجة: جديدة أو غير متكررة وتحتاج دراسة وتحليلاً أعمق.</li>
+          </ul>
+        </li>
+        <li><strong>خطوات اتخاذ القرار:</strong> تحديد وتشخيص المشكلة بدقة، جمع البيانات والمعلومات ذات الصلة، توليد البدائل الممكنة، تقييم البدائل من حيث التكلفة والعائد والمخاطر، اختيار البديل الأنسب وتنفيذه، ومتابعة التنفيذ وتقييم النتائج.</li>
+      </ul>
+    </section>
+
+    <section class="unit-card">
+      <h2>5. الوظائف المتخصصة داخل المنظمة</h2>
+      <ul class="lessons-list">
+        <li><strong>إدارة التسويق:</strong> فهم احتياجات السوق، وتحديد المزيج التسويقي (المنتج Product، السعر Price، المكان/التوزيع Place، الترويج Promotion).</li>
+        <li><strong>إدارة الموارد البشرية (HR):</strong> تخطيط الاحتياجات، الاستقطاب والاختيار والتعيين، التدريب والتطوير، تقييم الأداء، والأجور والحوافز.</li>
+        <li><strong>إدارة الإنتاج والعمليات:</strong> تحويل المدخلات إلى مخرجات (سلع أو خدمات) بأعلى جودة وأقل تكلفة، وإدارة المخزون والجدولة.</li>
+        <li><strong>الإدارة المالية:</strong> توفير مصادر التمويل، إدارة السيولة، تقييم الاستثمارات، والرقابة المالية.</li>
+      </ul>
+    </section>
+
+    <section class="unit-card">
+      <h2>6. أخلاقيات الأعمال والمسؤولية الاجتماعية</h2>
+      <ul class="lessons-list">
+        <li><strong>أخلاقيات الأعمال:</strong> المعايير والقيم الأخلاقية التي تحكم سلوك الأفراد والمنظمة في تعاملاتها الداخلية والخارجية (النزاهة، الشفافية، العدالة).</li>
+        <li><strong>المسؤولية الاجتماعية:</strong> التزام المنظمة بالمساهمة في التنمية المستدامة وتحسين حياة المجتمع وحماية البيئة بجانب تحقيق الربح.</li>
+      </ul>
+    </section>
+
+    <section class="quiz-box" id="businessQuiz">
+      <h2>اختبار سريع على إدارة الأعمال</h2>
+      <form id="bizQuizForm" onsubmit="gradeBusinessQuiz(event)">
+        <div class="q-card">
+          <div class="q-title">1. أي وصف يعبر بدقة عن "الفاعلية" في الإدارة؟</div>
+          <label class="q-opt"><input type="radio" name="bq1" value="a" required /> تحقيق الهدف المطلوب فعلاً ("أداء العمل الصحيح")</label>
+          <label class="q-opt"><input type="radio" name="bq1" value="b" /> إنجاز العمل بأقل تكلفة ووقت فقط</label>
+          <label class="q-opt"><input type="radio" name="bq1" value="c" /> تقليل عدد الموظفين في القسم</label>
+          <label class="q-opt"><input type="radio" name="bq1" value="d" /> إصدار قرارات روتينية يومية فقط</label>
+        </div>
+
+        <div class="q-card">
+          <div class="q-title">2. أي مستوى إداري يركز بالدرجة الأولى على صياغة الرؤية والخطط الاستراتيجية طويلة الأجل؟</div>
+          <label class="q-opt"><input type="radio" name="bq2" value="a" required /> الإدارة العليا</label>
+          <label class="q-opt"><input type="radio" name="bq2" value="b" /> الإدارة التنفيذية المباشرة</label>
+          <label class="q-opt"><input type="radio" name="bq2" value="c" /> مشرفو الورديات فقط</label>
+          <label class="q-opt"><input type="radio" name="bq2" value="d" /> الموردون الخارجيون</label>
+        </div>
+
+        <div class="q-card">
+          <div class="q-title">3. ما عناصر المزيج التسويقي الأساسية؟</div>
+          <label class="q-opt"><input type="radio" name="bq3" value="a" required /> المنتج، السعر، المكان/التوزيع، والترويج</label>
+          <label class="q-opt"><input type="radio" name="bq3" value="b" /> التخطيط، التنظيم، التوجيه، والرقابة</label>
+          <label class="q-opt"><input type="radio" name="bq3" value="c" /> الأصول، الالتزامات، وحقوق الملكية</label>
+          <label class="q-opt"><input type="radio" name="bq3" value="d" /> التدريب، التعيين، الأجور، والترقية</label>
+        </div>
+
+        <button type="submit" class="submit-btn">عرض النتيجة</button>
+      </form>
+      <div class="result-box" id="bizQuizResult"></div>
+    </section>
+  </main>
+
+  <script>
+    function scrollToQuiz() {
+      var el = document.getElementById('businessQuiz');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+    function gradeBusinessQuiz(e) {
+      e.preventDefault();
+      var score = 0;
+      if (document.querySelector('input[name="bq1"]:checked')?.value === 'a') score++;
+      if (document.querySelector('input[name="bq2"]:checked')?.value === 'a') score++;
+      if (document.querySelector('input[name="bq3"]:checked')?.value === 'a') score++;
+      var res = document.getElementById('bizQuizResult');
+      if (res) {
+        res.className = 'result-box show';
+        res.textContent = 'نتيجتك: ' + score + ' من 3 في اختبار إدارة الأعمال.';
+      }
+    }
+  </script>
+</body>
+</html>
