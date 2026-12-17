@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملخص مادة المحاسبة — تانية باكالوريا</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.75;
+      padding-bottom: 60px;
+      background: linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
+    }
+    header {
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.48), rgba(15, 23, 42, 0.9));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 24px 16px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header h1 { font-size: 1.55rem; margin-bottom: 6px; }
+    header p { font-size: 0.92rem; color: #cbd5e1; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 14px; }
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .back-link {
+      display: inline-block;
+      background: rgba(30, 41, 59, 0.95);
+      color: #f8fafc;
+      text-decoration: none;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+    .quiz-jump-btn {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .unit-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-right: 5px solid #f97316;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
+    .lessons-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .lessons-list li {
+      background: rgba(9, 13, 22, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .quiz-box {
+      margin-top: 24px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .quiz-box h2 { font-size: 1.2rem; color: #ffffff; margin-bottom: 14px; }
+    .q-card {
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .q-title { font-weight: bold; margin-bottom: 8px; font-size: 0.94rem; }
+    .q-opt { display: block; margin-bottom: 6px; font-size: 0.88rem; color: #cbd5e1; cursor: pointer; }
+    .q-opt input { margin-left: 6px; }
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 11px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .result-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      display: none;
+    }
+    .result-box.show {
+      display: block;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid #60a5fa;
+      color: #dbeafe;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ملخص مادة المحاسبة</h1>
+    <p>5 وحدات دراسية • 13 درساً — مسار الأعمال (تانية باكالوريا)</p>
+  </header>
+
+  <main class="container">
+    <div class="top-actions">
+      <a href="../index.html" class="back-link">رجوع للصفحة الرئيسية</a>
+      <button type="button" class="quiz-jump-btn" onclick="scrollToQuiz()">اختبر نفسك في المحاسبة</button>
+    </div>
+
+    <section class="unit-card">
+      <h2>الوحدة الأولى: مدخل إلى المحاسبة (3 دروس)</h2>
+      <ul class="lessons-list">
+        <li>الدرس الأول: لماذا نتعلم المحاسبة؟ (مفهوم المحاسبة وأهميتها).</li>
+        <li>الدرس الثاني: مستخدمو المعلومات المحاسبية (الأطراف الداخلية والخارجية).</li>
+        <li>الدرس الثالث: الفروض والمبادئ والأسس المحاسبية (أساس الاستحقاق والأساس النقدي).</li>
+      </ul>
+    </section>
+
+    <section class="unit-card">
+      <h2>الوحدة الثانية: المعادلة المحاسبية وهيكل المركز المالي (3 دروس)</h2>
+      <ul class="lessons-list">
+        <li>الدرس الأول: عناصر المعادلة المحاسبية (الأصول، الالتزامات، وحقوق الملكية).</li>
+        <li>الدرس الثاني: أثر العمليات المالية على المعادلة المحاسبية.</li>
+        <li>الدرس الثالث: تحليل العمليات المالية وتحديد أطرافها.</li>
+      </ul>
+    </section>
+
+    <section class="unit-card">
+      <h2>الوحدة الثالثة: الدورة المحاسبية وقواعد التسجيل (3 دروس)</h2>
+      <ul class="lessons-list">
+        <li>الدرس الأول: المستندات المؤيدة للعمليات المالية.</li>
+        <li>الدرس الثاني: قاعدة القيد المزدوج والتسجيل في دفتر اليومية.</li>
+        <li>الدرس الثالث: الترحيل إلى حسابات دفتر الأستاذ وترصيدها.</li>
+      </ul>
+    </section>
+
+    <section class="unit-card">
+      <h2>الوحدة الرابعة: ميزان المراجعة وتصحيح الأخطاء (درسان)</h2>
+      <ul class="lessons-list">
+        <li>الدرس الأول: إعداد ميزان المراجعة (بالأرصدة وبالمجاميع).</li>
+        <li>الدرس الثاني: اكتشاف الأخطاء المحاسبية وتصحيحها.</li>
+      </ul>
+    </section>
+
+    <section class="unit-card">
+      <h2>الوحدة الخامسة: القوائم المالية الختامية (درسان)</h2>
+      <ul class="lessons-list">
+        <li>الدرس الأول: الحسابات الختامية وتحديد صافي الربح.</li>
+        <li>الدرس الثاني: إعداد قائمة الدخل وقائمة المركز المالي.</li>
+      </ul>
+    </section>
+
+    <section class="quiz-box" id="accountingQuiz">
+      <h2>اختبار سريع على وحدات المحاسبة</h2>
+      <form id="accQuizForm" onsubmit="gradeAccountingQuiz(event)">
+        <div class="q-card">
+          <div class="q-title">1. ما الصيغة الصحيحة للمعادلة المحاسبية الأساسية؟</div>
+          <label class="q-opt"><input type="radio" name="aq1" value="a" required /> الأصول = الالتزامات + حقوق الملكية</label>
+          <label class="q-opt"><input type="radio" name="aq1" value="b" /> الأصول = الالتزامات - حقوق الملكية</label>
+          <label class="q-opt"><input type="radio" name="aq1" value="c" /> حقوق الملكية = الأصول + الالتزامات</label>
+          <label class="q-opt"><input type="radio" name="aq1" value="d" /> صافي الربح = الأصول فقط</label>
+        </div>
+
+        <div class="q-card">
+          <div class="q-title">2. أين يتم التسجيل الأول للعمليات المالية وفق قاعدة القيد المزدوج؟</div>
+          <label class="q-opt"><input type="radio" name="aq2" value="a" required /> دفتر اليومية</label>
+          <label class="q-opt"><input type="radio" name="aq2" value="b" /> قائمة المركز المالي</label>
+          <label class="q-opt"><input type="radio" name="aq2" value="c" /> ميزان المراجعة</label>
+          <label class="q-opt"><input type="radio" name="aq2" value="d" /> قائمة الدخل</label>
+        </div>
+
+        <div class="q-card">
+          <div class="q-title">3. أي قائمة مالية توضح الأصول والالتزامات وحقوق الملكية في لحظة زمنية معينة؟</div>
+          <label class="q-opt"><input type="radio" name="aq3" value="a" required /> قائمة المركز المالي</label>
+          <label class="q-opt"><input type="radio" name="aq3" value="b" /> دفتر اليومية العامة</label>
+          <label class="q-opt"><input type="radio" name="aq3" value="c" /> كشف المستندات المؤيدة</label>
+          <label class="q-opt"><input type="radio" name="aq3" value="d" /> ميزان المراجعة بالمجاميع فقط</label>
+        </div>
+
+        <button type="submit" class="submit-btn">عرض النتيجة</button>
+      </form>
+      <div class="result-box" id="accQuizResult"></div>
+    </section>
+  </main>
+
+  <script>
+    function scrollToQuiz() {
+      var el = document.getElementById('accountingQuiz');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+    function gradeAccountingQuiz(e) {
+      e.preventDefault();
+      var score = 0;
+      if (document.querySelector('input[name="aq1"]:checked')?.value === 'a') score++;
+      if (document.querySelector('input[name="aq2"]:checked')?.value === 'a') score++;
+      if (document.querySelector('input[name="aq3"]:checked')?.value === 'a') score++;
+      var res = document.getElementById('accQuizResult');
+      if (res) {
+        res.className = 'result-box show';
+        res.textContent = 'نتيجتك: ' + score + ' من 3 في اختبار المحاسبة.';
+      }
+    }
+  </script>
+</body>
+</html>
