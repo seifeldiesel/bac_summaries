@@ -44,7 +44,6 @@
       padding: 0 14px;
     }
 
-    /* كروت المسارات في الصفحة الرئيسية */
     .track-card {
       background: #ffffff;
       border-radius: 16px;
@@ -89,7 +88,6 @@
       background: #1d4ed8;
     }
 
-    /* شاشة عرض مواد المسار المختار */
     .subjects-view {
       display: none;
     }
@@ -139,7 +137,6 @@
       margin-bottom: 12px;
     }
 
-    /* ألوان أزرار المواد */
     .sub-btn {
       display: inline-block;
       color: #ffffff;
@@ -181,13 +178,13 @@
     <div id="tracks-home">
       <div class="track-card health">
         <h2>🩺 الطب وعلوم الحياة</h2>
-        <p>ادخل لمسار الطب وعلوم الحياة لعرض المواد المتاحة والملخصات.</p>
+        <p>الكيمياء، عربي، إنجليزي، تاريخ، ومواد إضافية للمسار.</p>
         <button class="blue-btn" onclick="openTrack('view-health')">ادخل للمسار ⬅</button>
       </div>
 
       <div class="track-card engineering">
         <h2>⚙️ الهندسة وعلوم الحاسب</h2>
-        <p>عربي، إنجليزي، تاريخ، والاختيار بين البرمجة والذكاء الاصطناعي أو الكيمياء.</p>
+        <p>الذكاء الاصطناعي والبرمجة، الكيمياء، عربي، إنجليزي، وتاريخ.</p>
         <button class="blue-btn" onclick="openTrack('view-engineering')">ادخل للمسار ⬅</button>
       </div>
 
@@ -210,6 +207,12 @@
       <h2 class="view-title">🩺 مواد مسار الطب وعلوم الحياة</h2>
 
       <div class="subject-card">
+        <h3>⚗️ الكيمياء</h3>
+        <p>شرح تفصيلي وبهاريز الامتحان: حالات المادة والغازات والمحاليل والغرويات، الكيمياء الحرارية والكهربية، سرعة التفاعل، والاتزان الكيميائي والأيوني.</p>
+        <a href="subjects/chemistry.html" class="sub-btn btn-teal">افتح مادة الكيمياء</a>
+      </div>
+
+      <div class="subject-card">
         <h3>📖 اللغة العربية</h3>
         <p>النحو، البلاغة، التعبير، والأدب.</p>
         <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
@@ -228,8 +231,8 @@
       </div>
 
       <div class="subject-card">
-        <h3>🧬 المواد التخصصية للطب وعلوم الحياة</h3>
-        <p>جاهز لإضافة الأحياء والكيمياء والمواد الإضافية فور إرسالها.</p>
+        <h3>🧬 المواد الإضافية للطب وعلوم الحياة</h3>
+        <p>جاهز لإضافة باقي مواد المسار فور إرسالها.</p>
         <span class="soon-badge">قريباً</span>
       </div>
     </div>
@@ -247,8 +250,8 @@
 
       <div class="subject-card">
         <h3>⚗️ الكيمياء</h3>
-        <p>مسار الكيمياء لطلاب الهندسة وعلوم الحاسب.</p>
-        <span class="soon-badge">قريباً — جاهز لإضافة الملخص</span>
+        <p>شرح تفصيلي وبهاريز الامتحان: حالات المادة والغازات والمحاليل والغرويات، الكيمياء الحرارية والكهربية، سرعة التفاعل، والاتزان الكيميائي والأيوني.</p>
+        <a href="subjects/chemistry.html" class="sub-btn btn-teal">افتح مادة الكيمياء</a>
       </div>
 
       <div class="subject-card">
