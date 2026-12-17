@@ -9,8 +9,6 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-user-select: none;
-      user-select: none;
     }
 
     body {
@@ -27,57 +25,6 @@
         linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
       position: relative;
       overflow-x: hidden;
-      transition: filter 0.15s ease;
-    }
-
-    body.screen-shield-blur .page-wrap {
-      filter: blur(18px) brightness(0.35);
-    }
-
-    .shield-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.96);
-      z-index: 999;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-    }
-
-    .shield-overlay.active {
-      display: flex;
-    }
-
-    .shield-card {
-      max-width: 440px;
-      background: #0f172a;
-      border: 1px solid rgba(248, 113, 113, 0.55);
-      border-radius: 18px;
-      padding: 24px 18px;
-    }
-
-    .shield-card h2 {
-      color: #fca5a5;
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-    }
-
-    .shield-card p {
-      color: #e2e8f0;
-      font-size: 0.92rem;
-      margin-bottom: 16px;
-    }
-
-    .shield-btn {
-      background: #2563eb;
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-weight: bold;
-      cursor: pointer;
     }
 
     .bg-orb {
@@ -212,8 +159,6 @@
       padding: 8px 12px;
       font-size: 0.9rem;
       outline: none;
-      -webkit-user-select: text;
-      user-select: text;
     }
 
     .name-box input {
@@ -671,15 +616,7 @@
     }
   </style>
 </head>
-<body oncontextmenu="return false;">
-  <div class="shield-overlay" id="shieldOverlay">
-    <div class="shield-card">
-      <h2>🛡️ حماية الكويز والمحتوى</h2>
-      <p>تم إخفاء المحتوى مؤقتاً لأنك غادرت الصفحة أو ضغطت مفتاح تصوير/فحص. اضغط متابعة للرجوع للمذاكرة.</p>
-      <button type="button" class="shield-btn" onclick="dismissShieldOverlay()">متابعة داخل الموقع</button>
-    </div>
-  </div>
-
+<body>
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
 
@@ -736,7 +673,7 @@
         </div>
       </div>
 
-      <!-- 2. شاشة مواد: الطب وعلوم الحياة (بدون كارت المواد الإضافية) -->
+      <!-- 2. شاشة مواد: الطب وعلوم الحياة -->
       <div id="view-health" class="subjects-view">
         <button type="button" class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
         <h2 class="view-title">🩺 مواد مسار الطب وعلوم الحياة</h2>
@@ -972,57 +909,55 @@
   </div>
 
   <script>
-    function triggerScreenShield() {
-      document.body.classList.add('screen-shield-blur');
-      var ov = document.getElementById('shieldOverlay');
-      if (ov) ov.classList.add('active');
+    var memoryStore = {};
+
+    function readStore(key) {
+      try {
+        if (window.localStorage) {
+          var v = window.localStorage.getItem(key);
+          if (v !== null) return v;
+        }
+      } catch (e) {}
+      return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
     }
 
-    function dismissShieldOverlay() {
-      document.body.classList.remove('screen-shield-blur');
-      var ov = document.getElementById('shieldOverlay');
-      if (ov) ov.classList.remove('active');
+    function writeStore(key, val) {
+      memoryStore[key] = String(val);
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, String(val));
+        }
+      } catch (e) {}
     }
 
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) triggerScreenShield();
-    });
-
-    window.addEventListener('blur', function () {
-      var quizOpen = document.getElementById('quizModal').classList.contains('active');
-      if (quizOpen) triggerScreenShield();
-    });
-
-    window.addEventListener('keyup', function (e) {
-      if (e.key === 'PrintScreen' || e.keyCode === 44) triggerScreenShield();
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (
-        e.key === 'PrintScreen' ||
-        e.keyCode === 44 ||
-        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c' || e.key === 'S' || e.key === 's')) ||
-        (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S' || e.key === 'p' || e.key === 'P')) ||
-        e.key === 'F12'
-      ) {
-        e.preventDefault();
-        triggerScreenShield();
-      }
-    });
+    function removeStore(key) {
+      delete memoryStore[key];
+      try {
+        if (window.localStorage) {
+          window.localStorage.removeItem(key);
+        }
+      } catch (e) {}
+    }
 
     function openTrack(viewId) {
       var home = document.getElementById('tracks-home');
       var target = document.getElementById(viewId);
       if (home) home.style.display = 'none';
       var views = document.querySelectorAll('.subjects-view');
-      for (var i = 0; i < views.length; i++) views[i].classList.remove('active');
-      if (target) target.classList.add('active');
+      for (var i = 0; i < views.length; i++) {
+        views[i].classList.remove('active');
+      }
+      if (target) {
+        target.classList.add('active');
+      }
       window.scrollTo(0, 0);
     }
 
     function goHome() {
       var views = document.querySelectorAll('.subjects-view');
-      for (var i = 0; i < views.length; i++) views[i].classList.remove('active');
+      for (var i = 0; i < views.length; i++) {
+        views[i].classList.remove('active');
+      }
       var home = document.getElementById('tracks-home');
       if (home) home.style.display = 'block';
       window.scrollTo(0, 0);
@@ -1035,7 +970,7 @@
     var NAME_KEY = 'bac_user_name_final_v1';
     var PTS_KEY = 'bac_pts_final_v1';
     var PASSED_KEY = 'bac_passed_final_v1';
-    var REVIEWS_KEY = 'bac_reviews_final_v4';
+    var REVIEWS_KEY = 'bac_reviews_final_v5';
 
     var BLOCKED_TERMS = [
       'ابن', 'بنت', 'ابو', 'ام', 'متناك', 'منيك', 'شرموط', 'خول', 'عرص',
@@ -1043,49 +978,47 @@
       'تافه', 'احا', 'يلعن', 'لعنة', 'fuck', 'shit', 'bitch', 'asshole'
     ];
 
-    function containsDisallowedWord(text) {
-      var normalized = String(text || '')
+    function normalizeArabic(str) {
+      return String(str || '')
         .toLowerCase()
         .replace(/[\u064B-\u065F\u0670]/g, '')
         .replace(/[إأآا]/g, 'ا')
         .replace(/ى/g, 'ي')
         .replace(/ة/g, 'ه');
+    }
 
+    function containsDisallowedWord(text) {
+      var normalized = normalizeArabic(text);
       for (var i = 0; i < BLOCKED_TERMS.length; i++) {
-        var term = BLOCKED_TERMS[i]
-          .toLowerCase()
-          .replace(/[\u064B-\u065F\u0670]/g, '')
-          .replace(/[إأآا]/g, 'ا')
-          .replace(/ى/g, 'ي')
-          .replace(/ة/g, 'ه');
-        if (normalized.indexOf(term) !== -1) return true;
+        var term = normalizeArabic(BLOCKED_TERMS[i]);
+        if (term && normalized.indexOf(term) !== -1) {
+          return true;
+        }
       }
       return false;
     }
 
-    var studentName = '';
-    try { studentName = localStorage.getItem(NAME_KEY) || ''; } catch (e) { studentName = ''; }
+    var studentName = readStore(NAME_KEY) || '';
     if (containsDisallowedWord(studentName)) {
       studentName = '';
-      try { localStorage.removeItem(NAME_KEY); } catch (e) {}
+      removeStore(NAME_KEY);
     }
 
-    var points = 0;
-    try { points = Number(localStorage.getItem(PTS_KEY) || 0) || 0; } catch (e) { points = 0; }
+    var points = Number(readStore(PTS_KEY) || 0) || 0;
 
     var passedSubjects = [];
     try {
-      passedSubjects = JSON.parse(localStorage.getItem(PASSED_KEY) || '[]');
-      if (!Array.isArray(passedSubjects)) passedSubjects = [];
+      var parsedPassed = JSON.parse(readStore(PASSED_KEY) || '[]');
+      if (Array.isArray(parsedPassed)) passedSubjects = parsedPassed;
     } catch (e) {
       passedSubjects = [];
     }
 
     var reviewsList = [];
     try {
-      var rawReviews = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
-      if (Array.isArray(rawReviews)) {
-        reviewsList = rawReviews.filter(function (item) {
+      var parsedReviews = JSON.parse(readStore(REVIEWS_KEY) || '[]');
+      if (Array.isArray(parsedReviews)) {
+        reviewsList = parsedReviews.filter(function (item) {
           return item && !containsDisallowedWord(item.comment) && !containsDisallowedWord(item.author);
         });
       }
@@ -1130,24 +1063,22 @@
 
     function saveState() {
       enforceVipMillion();
-      try {
-        localStorage.setItem(NAME_KEY, studentName);
-        localStorage.setItem(PTS_KEY, String(points));
-        localStorage.setItem(PASSED_KEY, JSON.stringify(passedSubjects));
-      } catch (e) {}
+      writeStore(NAME_KEY, studentName);
+      writeStore(PTS_KEY, String(points));
+      writeStore(PASSED_KEY, JSON.stringify(passedSubjects));
     }
 
     function saveReviews() {
-      try {
-        localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviewsList));
-      } catch (e) {}
+      writeStore(REVIEWS_KEY, JSON.stringify(reviewsList));
     }
 
     function refreshHeaderAndCards() {
       enforceVipMillion();
 
       var inputEl = document.getElementById('studentNameInput');
-      if (inputEl && studentName) inputEl.value = studentName;
+      if (inputEl && studentName && document.activeElement !== inputEl) {
+        inputEl.value = studentName;
+      }
 
       var displayNameEl = document.getElementById('displayUserName');
       if (displayNameEl) {
@@ -1252,7 +1183,7 @@
       if (containsDisallowedWord(comment)) {
         if (feedbackEl) {
           feedbackEl.style.color = '#fca5a5';
-          feedbackEl.textContent = '🚫 تم رفض التقييم لاحتوائه على ألفاظ غير مسموح بها.';
+          feedbackEl.textContent = 'تم رفض التقييم لاحتوائه على ألفاظ غير مسموح بها.';
         }
         return;
       }
@@ -1533,4 +1464,54 @@
         {
           q: 'في الاتزان الديناميكي بين سائل وبخاره في وعاء مغلق، ما العبارة الأدق؟',
           opts: [
- 
+            'تتساوى سرعة التبخر وسرعة التكثف وتثبت الخصائص العيانية دون توقف الحركة',
+            'تتوقف عمليتا التبخر والتكاثف تماماً عند الوصول للاتزان',
+            'تصبح كمية البخار دائماً أكبر من كمية السائل',
+            'يحدث الاتزان فقط عند درجة الغليان القياسية للماء'
+          ],
+          correct: 'تتساوى سرعة التبخر وسرعة التكثف وتثبت الخصائص العيانية دون توقف الحركة'
+        },
+        {
+          q: 'ما الفارق الأدق بين الخواص الجامعة للمحاليل والخواص الأخرى؟',
+          opts: [
+            'تعتمد على عدد جسيمات المذاب المتفككة/المذابة في المحلول لا على هويتها الكيميائية',
+            'تعتمد على لون المذاب ورائحته فقط',
+            'تعتمد على حجم الإناء المستخدم في التحضير',
+            'تظهر فقط في المحاليل غير الإلكتروليتية'
+          ],
+          correct: 'تعتمد على عدد جسيمات المذاب المتفككة/المذابة في المحلول لا على هويتها الكيميائية'
+        },
+        {
+          q: 'تفاعل كيميائي حراري قيمة ΔH له سالبة (-120 kJ). ما العبارة الأدق؟',
+          opts: [
+            'التفاعل طارد للحرارة ومحتوى الطاقة للنواتج أقل من المتفاعلات',
+            'التفاعل ماص للحرارة ويحتاج تسخيناً مستمراً لكي يستمر',
+            'التفاعل لا يصاحبه أي تغير في درجة حرارة الوسط',
+            'قيمة ΔH للتفاعل العكسي تساوي -120 kJ أيضاً'
+          ],
+          correct: 'التفاعل طارد للحرارة ومحتوى الطاقة للنواتج أقل من المتفاعلات'
+        },
+        {
+          q: 'ينص قانون هس على أن التغير في الإنثالبي (ΔH) لتفاعل ما:',
+          opts: [
+            'يعتمد على الحالة الابتدائية والنهائية فقط ولا يتأثر بعدد خطوات المسار',
+            'يزداد كلما قسمنا التفاعل إلى خطوات أكثر',
+            'مجموع التغيرات في دورة مغلقة صفر لكن في خطوة واحدة يتغير حسب الوعاء',
+            'يتغير بتغير شكل وعاء التفاعل فقط'
+          ],
+          correct: 'يعتمد على الحالة الابتدائية والنهائية فقط ولا يتأثر بعدد خطوات المسار'
+        },
+        {
+          q: 'في الخلايا الكهروكيميائية (الجلفانية والتحليلية)، أي وصف أدق؟',
+          opts: [
+            'تحدث الأكسدة دائماً عند الأنود والاختزال دائماً عند الكاثود',
+            'الأنود دائماً سالب الشحنة والكاثود دائماً موجب الشحنة في كل الخلايا',
+            'تحدث الأكسدة عند الكاثود في الخلايا الجلفانية فقط',
+            'لا يحدث انتقال للإلكترونات في الخلايا التحليلية'
+          ],
+          correct: 'تحدث الأكسدة دائماً عند الأنود والاختزال دائماً عند الكاثود'
+        },
+        {
+          q: 'ما الدور الأدق للعامل الحفاز في تفاعل متزن؟',
+          opts: [
+            'يزي
