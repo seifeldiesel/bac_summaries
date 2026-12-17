@@ -7,71 +7,103 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.85; padding-bottom: 60px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.85;
+      padding-bottom: 60px;
       background-color: #070b14;
-      background-image: radial-gradient(circle at 14% 16%, rgba(249, 115, 22, 0.24), transparent 44%), radial-gradient(circle at 86% 20%, rgba(37, 99, 235, 0.22), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      -webkit-user-select: none; user-select: none;
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(249, 115, 22, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(37, 99, 235, 0.22), transparent 46%),
+        linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
-    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 15, 28, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-    .back-btn { text-decoration: none; background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
-    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
-    .hero { background: linear-gradient(145deg, rgba(124, 45, 18, 0.42), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(251, 146, 60, 0.34); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
-    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
+    .back-btn {
+      text-decoration: none;
+      background: #ea580c;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: bold;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 22px 14px 0; }
+    .hero {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 1.4rem; color: #ffffff; margin-bottom: 6px; }
     .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid #f97316; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    .unit-card.b { border-right-color: #3b82f6; }
-    .unit-card.c { border-right-color: #10b981; }
-    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
-    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
-    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.9rem; }
-    .lesson-block li { margin-bottom: 5px; }
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-right: 4px solid #f97316;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card.b { border-right-color: #3b82f6; }
+    .card.g { border-right-color: #10b981; }
+    .card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
+    .card ul { padding-right: 20px; color: #e2e8f0; font-size: 0.92rem; }
+    .card li { margin-bottom: 6px; }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">التاريخ — تانية باكالوريا</div>
-      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
+      <div class="brand-sub">التاريخ — شرح تفصيلي ومبسط</div>
+      <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
+
   <main class="container">
     <section class="hero">
       <h1>ملخص التاريخ — المظهر الداكن</h1>
-      <p>شرح تفصيلي ومبسط للأسباب والنتائج وحركات التحرر والتحولات السياسية والمقارنة.</p>
+      <p>شرح واضح ومباشر للأسباب والنتائج وحركات التحرر والتحولات السياسية وطريقة المقارنة بين المراحل.</p>
     </section>
-    <section class="unit-card">
-      <h2>الأسباب والنتائج وفهم السياق</h2>
-      <div class="lesson-block">
-        <h3>الربط بين الظروف والأحداث والتحولات</h3>
-        <p>أي حدث تاريخي ليه أسباب عميقة (اقتصادية، اجتماعية، وسياسية) وسبب مباشر، وبعده بتظهر نتائج تغيّر الأوضاع أو تفتح مرحلة جديدة.</p>
-        <ul>
-          <li>فرّق دايماً بين السبب اللي أدى للحدث وبين النتيجة اللي حصلت بعده.</li>
-          <li>المقارنة بين مرحلتين بتعتمد على تحديد إيه اللي استمر وإيه اللي اتغير بوضوح.</li>
-        </ul>
-      </div>
+
+    <section class="card">
+      <h2>الأسباب والنتائج وفهم الأحداث</h2>
+      <ul>
+        <li>أي حدث تاريخي له أسباب عميقة (اقتصادية واجتماعية وسياسية) وسبب مباشر، ثم تترتب عليه نتائج تغيّر الأوضاع أو تفتح مرحلة جديدة.</li>
+        <li>المقارنة بين مرحلتين تاريخيتين تعتمد على تحديد ما استمر وما تغيّر بدقة حسب المطلوب في السؤال.</li>
+      </ul>
     </section>
-    <section class="unit-card b">
+
+    <section class="card b">
       <h2>حركات التحرر والوعي الوطني</h2>
-      <div class="lesson-block">
-        <h3>تطور النضال وتأثير موازين القوى</h3>
-        <ul>
-          <li>الوعي الوطني والعمل المنظم وتنوع أساليب المطالبة والنضال عوامل أساسية في مسار حركات التحرر.</li>
-          <li>تغير موازين القوى الدولية والأزمات العالمية بيأثر في الفرص والضغوط المحيطة بكل قضية.</li>
-        </ul>
-      </div>
+      <ul>
+        <li>الوعي الوطني وتنوع أساليب المطالبة والعمل المنظم من أبرز العوامل المؤثرة في حركات التحرر.</li>
+        <li>تغيّر موازين القوى الدولية والأزمات العالمية يفتح فرصاً أو يفرض قيوداً جديدة أمام حركات التحرر.</li>
+      </ul>
     </section>
-    <section class="unit-card c">
+
+    <section class="card g">
       <h2>الاتفاقيات والسيادة الفعلية</h2>
-      <div class="lesson-block">
-        <h3>الفرق بين الشكل الظاهري والواقع الفعلي</h3>
-        <ul>
-          <li>الاستقلال والسيادة الكاملة بتتقاس بالتحكم الفعلي في القرار والأرض والموارد والعلاقات الخارجية مش بالشكل أو النصوص المحدودة بس.</li>
-        </ul>
-      </div>
+      <ul>
+        <li>الاستقلال والسيادة الكاملة يُقاسان بالتحكم الفعلي في القرار والأرض والموارد والعلاقات الخارجية لا بالشكل أو النصوص المحدودة فقط.</li>
+      </ul>
     </section>
   </main>
 </body>
