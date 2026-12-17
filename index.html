@@ -1,56 +1,170 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ملخصات تانية باكالوريا</title>
-  <link rel="stylesheet" href="style.css">
   <style>
-    .track-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 20px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    .filter-btn {
-      background-color: #ffffff;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.75;
+      padding-bottom: 50px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #dbeafe;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* كروت المسارات في الصفحة الرئيسية */
+    .track-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      border-right: 6px solid #2563eb;
+      text-align: right;
+    }
+
+    .track-card.health { border-right-color: #0d9488; }
+    .track-card.engineering { border-right-color: #2563eb; }
+    .track-card.arts { border-right-color: #7c3aed; }
+    .track-card.business { border-right-color: #ea580c; }
+
+    .track-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .track-card p {
+      font-size: 0.92rem;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .blue-btn {
+      display: inline-block;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 0.95rem;
       font-weight: bold;
       cursor: pointer;
+      text-decoration: none;
     }
 
-    .filter-btn.active {
-      background-color: #2563eb;
+    .blue-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* شاشة عرض مواد المسار المختار */
+    .subjects-view {
+      display: none;
+    }
+
+    .subjects-view.active {
+      display: block;
+    }
+
+    .back-btn {
+      display: inline-block;
+      background: #0f172a;
       color: #ffffff;
-      border-color: #2563eb;
-    }
-
-    .track-section {
-      margin-bottom: 26px;
-    }
-
-    .track-title {
-      background-color: #1e293b;
-      color: #ffffff;
-      padding: 10px 16px;
+      border: none;
+      padding: 9px 18px;
       border-radius: 10px;
-      font-size: 1.05rem;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    .view-title {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      color: #0f172a;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #2563eb;
+    }
+
+    .subject-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+    }
+
+    .subject-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .subject-card p {
+      font-size: 0.92rem;
+      color: #475569;
       margin-bottom: 12px;
     }
 
-    .empty-note {
-      background-color: #ffffff;
-      border-radius: 12px;
-      padding: 16px;
-      color: #475569;
+    /* ألوان أزرار المواد */
+    .sub-btn {
+      display: inline-block;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 20px;
+      border-radius: 9px;
       font-size: 0.92rem;
-      border-right: 4px solid #64748b;
+      font-weight: bold;
+    }
+
+    .btn-blue   { background: #2563eb; }
+    .btn-green  { background: #16a34a; }
+    .btn-red    { background: #dc2626; }
+    .btn-purple { background: #7c3aed; }
+    .btn-orange { background: #ea580c; }
+    .btn-teal   { background: #0d9488; }
+
+    .soon-badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: bold;
     }
   </style>
 </head>
@@ -58,94 +172,179 @@
 
   <header>
     <h1>📚 ملخصات تانية باكالوريا</h1>
-    <p>اختر مسارك الدراسي للوصول السريع إلى المواد</p>
+    <p>اختر مسارك الدراسي للوصول لكل موادك بسهولة</p>
   </header>
 
   <main class="container">
 
-    <!-- أزرار التصفية حسب المسار -->
-    <div class="track-filters" aria-label="تصفية حسب المسار">
-      <button type="button" class="filter-btn active" data-track="all">الكل (5 مواد)</button>
-      <button type="button" class="filter-btn" data-track="health">🩺 الطب وعلوم الحياة</button>
-      <button type="button" class="filter-btn" data-track="engineering">⚙️ الهندسة وعلوم الحاسب</button>
-      <button type="button" class="filter-btn" data-track="arts">🎭 الأدب والفنون</button>
-      <button type="button" class="filter-btn" data-track="business">💼 الأعمال</button>
+    <!-- 1. القائمة الرئيسية: الأربع مسارات فقط -->
+    <div id="tracks-home">
+      <div class="track-card health">
+        <h2>🩺 الطب وعلوم الحياة</h2>
+        <p>ادخل لمسار الطب وعلوم الحياة لعرض المواد المتاحة والملخصات.</p>
+        <button class="blue-btn" onclick="openTrack('view-health')">ادخل للمسار ⬅</button>
+      </div>
+
+      <div class="track-card engineering">
+        <h2>⚙️ الهندسة وعلوم الحاسب</h2>
+        <p>عربي، إنجليزي، تاريخ، والاختيار بين البرمجة والذكاء الاصطناعي أو الكيمياء.</p>
+        <button class="blue-btn" onclick="openTrack('view-engineering')">ادخل للمسار ⬅</button>
+      </div>
+
+      <div class="track-card arts">
+        <h2>🎭 الأدب والفنون</h2>
+        <p>عربي، إنجليزي، تاريخ، وعلم النفس.</p>
+        <button class="blue-btn" onclick="openTrack('view-arts')">ادخل للمسار ⬅</button>
+      </div>
+
+      <div class="track-card business">
+        <h2>💼 الأعمال</h2>
+        <p>ادخل لمسار الأعمال لعرض المواد والملخصات.</p>
+        <button class="blue-btn" onclick="openTrack('view-business')">ادخل للمسار ⬅</button>
+      </div>
     </div>
 
-    <!-- 1. مسار الطب وعلوم الحياة -->
-    <section class="track-section" data-track="health">
-      <h2 class="track-title">🩺 الطب وعلوم الحياة</h2>
-      <div class="card">
-        <h3>🧠 مادة علم النفس</h3>
-        <p>ملخصات المراهقة والتكيف النفسي، الفروق الفردية، الذكاءات المتعددة، والذكاء الرقمي.</p>
-        <a href="subjects/psychology.html" class="btn">ادخل للملخص</a>
-      </div>
-    </section>
+    <!-- 2. شاشة مواد: الطب وعلوم الحياة -->
+    <div id="view-health" class="subjects-view">
+      <button class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
+      <h2 class="view-title">🩺 مواد مسار الطب وعلوم الحياة</h2>
 
-    <!-- 2. مسار الهندسة وعلوم الحاسب -->
-    <section class="track-section" data-track="engineering">
-      <h2 class="track-title">⚙️ الهندسة وعلوم الحاسب</h2>
-      <div class="card">
+      <div class="subject-card">
+        <h3>📖 اللغة العربية</h3>
+        <p>النحو، البلاغة، التعبير، والأدب.</p>
+        <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>🇬🇧 اللغة الإنجليزية</h3>
+        <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
+        <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>📜 التاريخ</h3>
+        <p>ملخصات الوحدات والدروس بشكل منظم.</p>
+        <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>🧬 المواد التخصصية للطب وعلوم الحياة</h3>
+        <p>جاهز لإضافة الأحياء والكيمياء والمواد الإضافية فور إرسالها.</p>
+        <span class="soon-badge">قريباً</span>
+      </div>
+    </div>
+
+    <!-- 3. شاشة مواد: الهندسة وعلوم الحاسب -->
+    <div id="view-engineering" class="subjects-view">
+      <button class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
+      <h2 class="view-title">⚙️ مواد مسار الهندسة وعلوم الحاسب</h2>
+
+      <div class="subject-card">
         <h3>🤖 الذكاء الاصطناعي والبرمجة</h3>
-        <p>ملخصات الوحدات الأربعة: تكنولوجيا المعلومات، الأمن السيبراني، تطبيقات الويب، وتصميم الويب.</p>
-        <a href="subjects/ai-programming.html" class="btn">ادخل للملخص</a>
-      </div>
-    </section>
-
-    <!-- 3. مسار الأدب والفنون -->
-    <section class="track-section" data-track="arts">
-      <h2 class="track-title">🎭 الأدب والفنون</h2>
-
-      <div class="card">
-        <h3>📜 مادة التاريخ</h3>
-        <p>ملخصات الوحدات والدروس بشكل منظم وسهل المراجعة.</p>
-        <a href="subjects/history.html" class="btn">ادخل للملخص</a>
+        <p>تكنولوجيا المعلومات، الأمن السيبراني، تطبيقات الويب، وتصميم الويب.</p>
+        <a href="subjects/ai-programming.html" class="sub-btn btn-blue">افتح البرمجة والذكاء الاصطناعي</a>
       </div>
 
-      <div class="card">
-        <h3>📖 مادة اللغة العربية</h3>
-        <p>ملخصات الوحدات التلاتة، النحو، البلاغة، التعبير، وروائع الأدب مع جدول المقارنة.</p>
-        <a href="subjects/arabic.html" class="btn">ادخل للملخص</a>
+      <div class="subject-card">
+        <h3>⚗️ الكيمياء</h3>
+        <p>مسار الكيمياء لطلاب الهندسة وعلوم الحاسب.</p>
+        <span class="soon-badge">قريباً — جاهز لإضافة الملخص</span>
       </div>
 
-      <div class="card">
-        <h3>🇬🇧 مادة اللغة الإنجليزية</h3>
-        <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If مشروحة بالعامية للوحدات التلاتة.</p>
-        <a href="subjects/english.html" class="btn">ادخل للملخص</a>
+      <div class="subject-card">
+        <h3>📖 اللغة العربية</h3>
+        <p>النحو، البلاغة، التعبير، والأدب.</p>
+        <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
       </div>
-    </section>
 
-    <!-- 4. مسار الأعمال -->
-    <section class="track-section" data-track="business">
-      <h2 class="track-title">💼 الأعمال</h2>
-      <div class="empty-note">
-        قسم مسار الأعمال جاهز — أول ما تبعتلي مواد المسار ده هنضيف الكروت والملخصات بتاعته هنا على طول.
+      <div class="subject-card">
+        <h3>🇬🇧 اللغة الإنجليزية</h3>
+        <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
+        <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
       </div>
-    </section>
+
+      <div class="subject-card">
+        <h3>📜 التاريخ</h3>
+        <p>ملخصات الوحدات والدروس بشكل منظم.</p>
+        <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
+      </div>
+    </div>
+
+    <!-- 4. شاشة مواد: الأدب والفنون -->
+    <div id="view-arts" class="subjects-view">
+      <button class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
+      <h2 class="view-title">🎭 مواد مسار الأدب والفنون</h2>
+
+      <div class="subject-card">
+        <h3>📖 اللغة العربية</h3>
+        <p>النحو، البلاغة، التعبير، والأدب.</p>
+        <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>🇬🇧 اللغة الإنجليزية</h3>
+        <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
+        <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>📜 التاريخ</h3>
+        <p>ملخصات الوحدات والدروس بشكل منظم.</p>
+        <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>🧠 علم النفس</h3>
+        <p>المراهقة والتكيف النفسي، الفروق الفردية، الذكاءات المتعددة، والذكاء الرقمي.</p>
+        <a href="subjects/psychology.html" class="sub-btn btn-purple">افتح مادة علم النفس</a>
+      </div>
+    </div>
+
+    <!-- 5. شاشة مواد: الأعمال -->
+    <div id="view-business" class="subjects-view">
+      <button class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
+      <h2 class="view-title">💼 مواد مسار الأعمال</h2>
+
+      <div class="subject-card">
+        <h3>📖 اللغة العربية</h3>
+        <p>النحو، البلاغة، التعبير، والأدب.</p>
+        <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>🇬🇧 اللغة الإنجليزية</h3>
+        <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
+        <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>📜 التاريخ</h3>
+        <p>ملخصات الوحدات والدروس بشكل منظم.</p>
+        <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
+      </div>
+
+      <div class="subject-card">
+        <h3>📊 مواد مسار الأعمال التخصصية</h3>
+        <p>جاهز لإضافة المواد التخصصية فور إرسالها.</p>
+        <span class="soon-badge">قريباً</span>
+      </div>
+    </div>
 
   </main>
 
   <script>
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const trackSections = document.querySelectorAll('.track-section');
+    function openTrack(viewId) {
+      document.getElementById('tracks-home').style.display = 'none';
+      document.querySelectorAll('.subjects-view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      window.scrollTo(0, 0);
+    }
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const selectedTrack = btn.getAttribute('data-track');
-
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        trackSections.forEach((section) => {
-          const sectionTrack = section.getAttribute('data-track');
-          if (selectedTrack === 'all' || selectedTrack === sectionTrack) {
-            section.style.display = 'block';
-          } else {
-            section.style.display = 'none';
-          }
-        });
-      });
-    });
+    function goHome() {
+      document.querySelectorAll('.subjects-view').forEach(v => v.classList.remove('active'));
+      document.getElementById('tracks-home').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
   </script>
 
 </body>
