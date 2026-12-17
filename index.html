@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ملخصات تانية باكالوريا</title>
+  <title>ملخصات تانية باكالوريا — شغفك مكمل</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,29 +13,79 @@
 
     body {
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
       line-height: 1.75;
-      padding-bottom: 50px;
+      padding-bottom: 65px;
+      background-color: #070b14;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.28), transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(16, 185, 129, 0.20), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.24), transparent 50%),
+        linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      top: 8%;
+      right: -60px;
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      bottom: 10%;
+      left: -80px;
+      background: rgba(168, 85, 247, 0.16);
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
     }
 
     header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #ffffff;
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.85));
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
       text-align: center;
-      padding: 28px 16px;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+      padding: 24px 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
     header h1 {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       margin-bottom: 6px;
     }
 
     header p {
-      font-size: 0.95rem;
-      color: #dbeafe;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .motivation-banner {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(37, 99, 235, 0.22));
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #a7f3d0;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: bold;
     }
 
     .container {
@@ -44,48 +94,111 @@
       padding: 0 14px;
     }
 
-    .track-card {
-      background: #ffffff;
+    .points-bar {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(250, 204, 21, 0.35);
       border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-      border-right: 6px solid #2563eb;
-      text-align: right;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .track-card.health { border-right-color: #0d9488; }
-    .track-card.engineering { border-right-color: #2563eb; }
-    .track-card.arts { border-right-color: #7c3aed; }
-    .track-card.business { border-right-color: #ea580c; }
+    .name-box {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1 1 260px;
+    }
+
+    .name-box input {
+      background: #090d16;
+      color: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      min-width: 170px;
+      outline: none;
+    }
+
+    .name-box input:focus {
+      border-color: #38bdf8;
+    }
+
+    .save-name-btn {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .vip-tag {
+      display: none;
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #090d16;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .vip-tag.active {
+      display: inline-block;
+    }
+
+    .points-badge {
+      font-size: 1.02rem;
+      font-weight: bold;
+      color: #fde047;
+    }
+
+    .track-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-right: 6px solid #38bdf8;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    .track-card.health { border-right-color: #14b8a6; }
+    .track-card.engineering { border-right-color: #3b82f6; }
+    .track-card.arts { border-right-color: #a855f7; }
+    .track-card.business { border-right-color: #f97316; }
 
     .track-card h2 {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       margin-bottom: 6px;
-      color: #0f172a;
+      color: #ffffff;
     }
 
     .track-card p {
-      font-size: 0.92rem;
-      color: #475569;
+      font-size: 0.9rem;
+      color: #cbd5e1;
       margin-bottom: 14px;
     }
 
     .blue-btn {
       display: inline-block;
-      background: #2563eb;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #ffffff;
       border: none;
       padding: 10px 22px;
-      border-radius: 10px;
-      font-size: 0.95rem;
+      border-radius: 11px;
+      font-size: 0.94rem;
       font-weight: bold;
       cursor: pointer;
       text-decoration: none;
-    }
-
-    .blue-btn:hover {
-      background: #1d4ed8;
     }
 
     .subjects-view {
@@ -98,52 +211,63 @@
 
     .back-btn {
       display: inline-block;
-      background: #0f172a;
-      color: #ffffff;
-      border: none;
+      background: rgba(30, 41, 59, 0.95);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.3);
       padding: 9px 18px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-size: 0.9rem;
       font-weight: bold;
       cursor: pointer;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .view-title {
-      font-size: 1.35rem;
-      margin-bottom: 16px;
-      color: #0f172a;
+      font-size: 1.28rem;
+      margin-bottom: 14px;
+      color: #ffffff;
       padding-bottom: 8px;
-      border-bottom: 3px solid #2563eb;
+      border-bottom: 2px solid rgba(59, 130, 246, 0.6);
     }
 
     .subject-card {
-      background: #ffffff;
-      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.84), rgba(15, 23, 42, 0.94));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
       padding: 18px;
       margin-bottom: 14px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+    }
+
+    .subject-card.passed {
+      border-color: rgba(52, 211, 153, 0.6);
     }
 
     .subject-card h3 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       margin-bottom: 6px;
-      color: #0f172a;
+      color: #ffffff;
     }
 
     .subject-card p {
-      font-size: 0.92rem;
-      color: #475569;
+      font-size: 0.9rem;
+      color: #cbd5e1;
       margin-bottom: 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
     }
 
     .sub-btn {
       display: inline-block;
       color: #ffffff;
       text-decoration: none;
-      padding: 9px 20px;
-      border-radius: 9px;
-      font-size: 0.92rem;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
       font-weight: bold;
     }
 
@@ -155,32 +279,417 @@
     .btn-teal   { background: #0d9488; }
     .btn-sky    { background: #0284c7; }
 
-    .soon-badge {
-      display: inline-block;
-      background: #e2e8f0;
-      color: #334155;
-      padding: 6px 14px;
-      border-radius: 8px;
+    .finish-btn {
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      padding: 8px 14px;
+      border-radius: 10px;
       font-size: 0.85rem;
       font-weight: bold;
+      cursor: pointer;
+    }
+
+    .finish-btn.passed-btn {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.6);
+    }
+
+    .soon-badge {
+      display: inline-block;
+      background: rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: bold;
+    }
+
+    .quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      z-index: 50;
+      padding: 16px 12px;
+      overflow-y: auto;
+    }
+
+    .quiz-modal.active {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .quiz-box {
+      width: 100%;
+      max-width: 680px;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin: 16px auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .quiz-header h2 {
+      font-size: 1.12rem;
+      color: #ffffff;
+    }
+
+    .close-quiz {
+      background: rgba(148, 163, 184, 0.2);
+      color: #f8fafc;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .q-item {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .q-title {
+      font-size: 0.94rem;
+      font-weight: bold;
+      color: #f8fafc;
+      margin-bottom: 8px;
+    }
+
+    .q-opt {
+      display: block;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .q-opt input {
+      margin-left: 6px;
+    }
+
+    .submit-quiz-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 11px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .retry-quiz-btn {
+      display: none;
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: none;
+      padding: 11px;
+      border-radius: 11px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .quiz-result {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      display: none;
+    }
+
+    .quiz-result.pass {
+      display: block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #34d399;
+      color: #a7f3d0;
+    }
+
+    .quiz-result.fail {
+      display: block;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #f87171;
+      color: #fecaca;
+    }
+
+    .arcade-section {
+      margin-top: 28px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .arcade-section h2 {
+      font-size: 1.2rem;
+      color: #f3e8ff;
+      margin-bottom: 6px;
+    }
+
+    .arcade-section p {
+      font-size: 0.89rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .play-cost-btn {
+      background: linear-gradient(135deg, #9333ea 0%, #2563eb 100%);
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .play-cost-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .game-box {
+      display: none;
+      margin-top: 16px;
+      background: #060a13;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .game-box.active {
+      display: block;
+    }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    canvas#starGame {
+      width: 100%;
+      max-width: 420px;
+      height: 230px;
+      background: radial-gradient(circle at top, #172554, #090d16 80%);
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto 12px;
+      touch-action: none;
+    }
+
+    .mobile-controls {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .ctrl-btn {
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .game-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #fde047;
+      min-height: 22px;
     }
   </style>
 </head>
 <body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
 
-  <header>
-    <h1>📚 ملخصات تانية باكالوريا</h1>
-    <p>اختر مسارك الدراسي للوصول لكل موادك بسهولة</p>
-  </header>
+  <div class="page-wrap">
+    <header>
+      <h1>📚 ملخصات تانية باكالوريا</h1>
+      <p>اكتب اسمك بالعربي، ذاكر مسارك، عدي الكويز (7/10)، وخد 10 بوينتس</p>
+      <div class="motivation-banner">🔥 مفيش طالب يفقد الشغف — كل محاولة بأسئلة متغيرة عشان تفهم مش تحفظ!</div>
+    </header>
 
-  <main class="container">
+    <main class="container">
 
-    <!-- 1. القائمة الرئيسية: الأربع مسارات فقط -->
-    <div id="tracks-home">
-      <div class="track-card health">
-        <h2>🩺 الطب وعلوم الحياة</h2>
-        <p>الفيزياء، الرياضة (قريباً)، عربي، إنجليزي، تاريخ، ومواد إضافية للمسار.</p>
-        <button class="blue-btn" onclick="openTrack('view-health')">ادخل للمسار ⬅</button>
+      <div class="points-bar">
+        <div class="name-box">
+          <input type="text" id="studentNameInput" placeholder="اكتب اسمك بالعربي..." maxlength="35" />
+          <button type="button" class="save-name-btn" onclick="saveStudentName()">حفظ الاسم</button>
+          <span class="vip-tag" id="vipTag">👑 VIP Owner</span>
+        </div>
+        <div class="points-badge">⭐ رصيدك: <span id="pointsValue">0</span> بوينت</div>
       </div>
 
-      <div class="track-card engineering
+      <!-- 1. القائمة الرئيسية: الأربع مسارات -->
+      <div id="tracks-home">
+        <div class="track-card health">
+          <h2>🩺 الطب وعلوم الحياة</h2>
+          <p>الفيزياء، الرياضة (قريباً)، عربي، إنجليزي، تاريخ، ومواد إضافية للمسار.</p>
+          <button class="blue-btn" onclick="openTrack('view-health')">ادخل للمسار ⬅</button>
+        </div>
+
+        <div class="track-card engineering">
+          <h2>⚙️ الهندسة وعلوم الحاسب</h2>
+          <p>الكيمياء، الذكاء الاصطناعي والبرمجة، عربي، إنجليزي، وتاريخ.</p>
+          <button class="blue-btn" onclick="openTrack('view-engineering')">ادخل للمسار ⬅</button>
+        </div>
+
+        <div class="track-card arts">
+          <h2>🎭 الأدب والفنون</h2>
+          <p>عربي، إنجليزي، تاريخ، وعلم النفس.</p>
+          <button class="blue-btn" onclick="openTrack('view-arts')">ادخل للمسار ⬅</button>
+        </div>
+
+        <div class="track-card business">
+          <h2>💼 الأعمال</h2>
+          <p>ادخل لمسار الأعمال لعرض المواد والملخصات.</p>
+          <button class="blue-btn" onclick="openTrack('view-business')">ادخل للمسار ⬅</button>
+        </div>
+      </div>
+
+      <!-- 2. شاشة مواد: الطب وعلوم الحياة -->
+      <div id="view-health" class="subjects-view">
+        <button class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
+        <h2 class="view-title">🩺 مواد مسار الطب وعلوم الحياة</h2>
+
+        <div class="subject-card" data-sub="physics">
+          <h3>⚛️ الفيزياء</h3>
+          <p>شرح بالعامية البحت ومقولات بالإنجليزي ومراجع: الدفع والزخم، الحركة الدائرية، الاهتزازات، الموجات، والبصريات.</p>
+          <div class="card-actions">
+            <a href="subjects/physics.html" class="sub-btn btn-sky">افتح مادة الفيزياء</a>
+            <button type="button" class="finish-btn" onclick="closeSubject('physics', 'الفيزياء')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card">
+          <h3>📐 مادة الرياضة</h3>
+          <p>مادة الرياضة المخصصة لمسار الطب وعلوم الحياة — جاهزة لإضافة الملخص فور إرساله.</p>
+          <span class="soon-badge">قريباً</span>
+        </div>
+
+        <div class="subject-card" data-sub="arabic">
+          <h3>📖 اللغة العربية</h3>
+          <p>النحو، البلاغة، التعبير، والأدب.</p>
+          <div class="card-actions">
+            <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
+            <button type="button" class="finish-btn" onclick="closeSubject('arabic', 'اللغة العربية')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card" data-sub="english">
+          <h3>🇬🇧 اللغة الإنجليزية</h3>
+          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
+          <div class="card-actions">
+            <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
+            <button type="button" class="finish-btn" onclick="closeSubject('english', 'اللغة الإنجليزية')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card" data-sub="history">
+          <h3>📜 التاريخ</h3>
+          <p>ملخصات الوحدات والدروس بشكل منظم.</p>
+          <div class="card-actions">
+            <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
+            <button type="button" class="finish-btn" onclick="closeSubject('history', 'التاريخ')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card">
+          <h3>🧬 المواد الإضافية للطب وعلوم الحياة</h3>
+          <p>جاهز لإضافة باقي مواد المسار فور إرسالها.</p>
+          <span class="soon-badge">قريباً</span>
+        </div>
+      </div>
+
+      <!-- 3. شاشة مواد: الهندسة وعلوم الحاسب -->
+      <div id="view-engineering" class="subjects-view">
+        <button class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
+        <h2 class="view-title">⚙️ مواد مسار الهندسة وعلوم الحاسب</h2>
+
+        <div class="subject-card" data-sub="chemistry">
+          <h3>⚗️ الكيمياء</h3>
+          <p>شرح تفصيلي وبهاريز الامتحان: حالات المادة والغازات والمحاليل والغرويات، الكيمياء الحرارية والكهربية، سرعة التفاعل، والاتزان.</p>
+          <div class="card-actions">
+            <a href="subjects/chemistry.html" class="sub-btn btn-teal">افتح مادة الكيمياء</a>
+            <button type="button" class="finish-btn" onclick="closeSubject('chemistry', 'الكيمياء')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card" data-sub="ai">
+          <h3>🤖 الذكاء الاصطناعي والبرمجة</h3>
+          <p>تكنولوجيا المعلومات، الأمن السيبراني، تطبيقات الويب، وتصميم الويب.</p>
+          <div class="card-actions">
+            <a href="subjects/ai-programming.html" class="sub-btn btn-blue">افتح البرمجة والذكاء الاصطناعي</a>
+            <button type="button" class="finish-btn" onclick="closeSubject('ai', 'الذكاء الاصطناعي والبرمجة')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card" data-sub="arabic">
+          <h3>📖 اللغة العربية</h3>
+          <p>النحو، البلاغة، التعبير، والأدب.</p>
+          <div class="card-actions">
+            <a href="subjects/arabic.html" class="sub-btn btn-green">افتح مادة العربي</a>
+            <button type="button" class="finish-btn" onclick="closeSubject('arabic', 'اللغة العربية')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card" data-sub="english">
+          <h3>🇬🇧 اللغة الإنجليزية</h3>
+          <p>فوكاب بالمعنى والمضاد، وجرامر وحالات If بالعامية.</p>
+          <div class="card-actions">
+            <a href="subjects/english.html" class="sub-btn btn-red">افتح مادة الإنجليزي</a>
+            <button type="button" class="finish-btn" onclick="closeSubject('english', 'اللغة الإنجليزية')">قفلت المادة</button>
+          </div>
+        </div>
+
+        <div class="subject-card" data-sub="history">
+          <h3>📜 التاريخ</h3>
+          <p>ملخصات الوحدات والدروس بشكل منظم.</p>
+          <div class="card-actions">
+            <a href="subjects/history.html" class="sub-btn btn-orange">افتح مادة التاريخ</a>
+            <button type="button" class="finish-btn" onclick="closeSubject('history', 'التاريخ')">قفلت المادة</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. شاشة مواد: الأدب والفنون -->
+      <div id="view-arts" class="subjects-view">
+        <button class="back-btn" onclick="goHome()">⬅ رجوع لكل المسارات</button>
+        <h2 class="view-title">🎭 مواد مسار الأدب والفنون</h2>
+
+        <div class="subject-card" data-sub="arabic">
+          <h3>📖 اللغة العربية</h3>
+          <p>النحو، البلاغة، التعبير، والأدب.</p>
+          <div class="card-actions">
+            <a href="
