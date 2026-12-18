@@ -3,84 +3,323 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اللغة العربية — ملخصات تانية باكالوريا</title>
+  <title>اللغة العربية — شرح الترم الأول كاملاً</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.85; padding-bottom: 60px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.9;
+      padding-bottom: 65px;
       background-color: #070b14;
-      background-image: radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.26), transparent 44%), radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      -webkit-user-select: none; user-select: none;
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.26), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 52%),
+        linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
-    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 15, 28, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-    .back-btn { text-decoration: none; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
+    .back-btn {
+      text-decoration: none;
+      background: #2563eb;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: bold;
+    }
     .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
-    .hero { background: linear-gradient(145deg, rgba(30, 58, 138, 0.42), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(96, 165, 250, 0.32); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
-    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
-    .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid #3b82f6; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    .unit-card.b { border-right-color: #f97316; }
-    .unit-card.c { border-right-color: #10b981; }
-    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
-    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
-    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.9rem; }
-    .lesson-block li { margin-bottom: 5px; }
+    .hero {
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.42), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 1.48rem; color: #ffffff; margin-bottom: 8px; }
+    .hero p { color: #cbd5e1; font-size: 0.94rem; }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .toc a {
+      text-decoration: none;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #93c5fd;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: bold;
+    }
+
+    .section-card {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-right: 5px solid #3b82f6;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .section-card.b { border-right-color: #f97316; }
+    .section-card.g { border-right-color: #10b981; }
+    .section-card h2 {
+      font-size: 1.25rem;
+      color: #fdba74;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .lesson {
+      background: rgba(9, 13, 22, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .lesson h3 {
+      font-size: 1.05rem;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .lesson p {
+      color: #e2e8f0;
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+    }
+    .lesson ul {
+      padding-right: 22px;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .lesson li { margin-bottom: 7px; }
+
+    .example-box {
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+    .warn-box {
+      background: rgba(234, 88, 12, 0.14);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #fed7aa;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th { background: rgba(30, 41, 59, 0.9); color: #fdba74; }
+    td { color: #e2e8f0; }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">اللغة العربية — تانية باكالوريا</div>
-      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
+      <div class="brand-sub">اللغة العربية — شرح الترم الأول كاملاً</div>
+      <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
+
   <main class="container">
     <section class="hero">
-      <h1>ملخص اللغة العربية — المظهر الداكن</h1>
-      <p>شرح تفصيلي وبسيط للنحو والهمزات والأسماء الخمسة والبلاغة والقراءة والفكر.</p>
-    </section>
-    <section class="unit-card">
-      <h2>النحو والقواعد والهمزات</h2>
-      <div class="lesson-block">
-        <h3>الهمزات المتوسطة والمتطرفة</h3>
-        <p>الهمزة المتوسطة بنقارن فيها بين حركة الهمزة وحركة الحرف اللي قبلها، واللي حركته أقوى هو اللي بيحدد شكل الهمزة (الكسرة أقوى من الضمة ثم الفتحة ثم السكون).</p>
-        <ul>
-          <li>لو الهمزة مضمومة وما قبلها مضموم في الحالات القياسية بتتكتب على الواو (زي: <em>رؤيته</em> عند الضم)، ولو في كسرة بتغلب الكسرة وتروح للياء/النبرة.</li>
-          <li>الهمزة المتطرفة بتبص على حركة الحرف اللي قبلها وبس: فتحة ← ألف، ضمة ← واو، كسرة ← ياء، سكون ← على السطر.</li>
-        </ul>
-      </div>
-      <div class="lesson-block">
-        <h3>الأسماء الخمسة وإنّ وأخواتها</h3>
-        <ul>
-          <li>الأسماء الخمسة (أبو، أخو، حمو، فو، ذو) بتترفع بالواو وتتنصب بالألف وتنجر بالياء لو كانت مفردة ومكبرة ومضافة لغير ياء المتكلم.</li>
-          <li>«إنّ» وأخواتها بتنصب الاسم وترفع الخبر، والخبر ممكن ييجي مفرد أو جملة (اسمية أو فعلية وفعلها مضارع) أو شبه جملة.</li>
-          <li>الاسم الظاهر المتصل بضمير بيكون الضمير في محل جر مضاف إليه، والضمير المتصل بفعل غالباً في محل نصب مفعول به أو رفع فاعل حسب الضمير.</li>
-        </ul>
+      <h1>شرح اللغة العربية — الترم الأول كامل (بالتفصيل)</h1>
+      <p>شرح مبسط ومفصّل للنحو والإملاء، البلاغة والأساليب، والقراءة والفكر بالأمثلة عشان تفهم كل قاعدة وتحل عليها بثقة.</p>
+      <div class="toc">
+        <a href="#nahw">أولاً: النحو والإملاء</a>
+        <a href="#balagha">ثانياً: البلاغة والأساليب</a>
+        <a href="#reading">ثالثاً: القراءة والفكر</a>
       </div>
     </section>
-    <section class="unit-card b">
-      <h2>البلاغة والأساليب</h2>
-      <div class="lesson-block">
-        <h3>الخبر والإنشاء والصور البيانية</h3>
+
+    <!-- أولاً: النحو والإملاء -->
+    <section class="section-card" id="nahw">
+      <h2>أولاً: النحو والإملاء بالتفصيل</h2>
+
+      <div class="lesson">
+        <h3>1. قاعدة الهمزة المتوسطة (في نص الكلمة)</h3>
+        <p>عشان تكتب أي همزة في نص الكلمة صح وماتغلطش فيها أبداً، بتعمل خطوتين بس: <strong>بتبص على حركة الهمزة نفسها + حركة الحرف اللي قبلها مباشرة</strong>. وبعدين تشوف مين الحركة الأقوى وتكتب الهمزة على الحرف اللي يناسب الأقوى.</p>
+        <p><strong>ترتيب قوة الحركات من الأقوى للأضعف:</strong> الكسرة (يناسبها نبرة / ياء) &gt; الضمة (يناسبها واو) &gt; الفتحة (يناسبها ألف) &gt; السكون (أضعف حاجة).</p>
         <ul>
-          <li>الأسلوب الخبري ممكن يوصف بالصدق أو الكذب لذاته، وممكن يخرج لأغراض بلاغية زي التقرير أو التحسر أو النصح.</li>
-          <li>الأسلوب الإنشائي (أمر، نهي، استفهام، تمنٍ، نداء) والاستفهام البلاغي ممكن يفيد النفي أو الإنكار أو التقرير حسب السياق.</li>
-          <li>التشبيه يقرب المعنى بالمماثلة، والاستعارة بتقوّي الصورة بحذف أحد الركنين، والطباق والمقابلة بيبرزوا المعنى بالتضاد.</li>
+          <li>لو واحدة منهم <strong>كسرة</strong> (حتى لو التانية ضمة أو فتحة أو سكون): الكسرة بتكسب وتُكتب على نبرة (ئـ) — زي: <em>أفئِدة، سُئِل، بِئر</em>.</li>
+          <li>لو مفيش كسرة، وواحدة منهم <strong>ضمة</strong>: الضمة بتكسب وتُكتب على واو (ؤ) — زي: <em>رُؤْيته، مُؤْمن، نُجَبَاؤُنا</em> (في حالة الرفع).</li>
+          <li>لو مفيش كسرة ولا ضمة، وواحدة منهم <strong>فتحة</strong>: الفتحة بتكسب وتُكتب على ألف (أ) — زي: <em>سَأَل، فَأْس، مَسْأَلة</em>.</li>
+        </ul>
+        <div class="example-box">
+          <strong>حالة الكلمة المتصلة بضمير:</strong> لما تتصل الكلمة بضمير، مكان الهمزة بيتغير حسب الإعراب:<br />
+          • في الرفع (ضمة): <em>نجباؤُنا</em> (على واو)<br />
+          • في النصب (فتحة): <em>نجباءَنا</em> (على السطر)<br />
+          • في الجر (كسرة): <em>نجبائِنا</em> (على نبرة)
+        </div>
+      </div>
+
+      <div class="lesson">
+        <h3>2. الهمزة المتطرفة (في آخر الكلمة)</h3>
+        <p>أسهل من المتوسطة بكتير! هنا <strong>ملناش دعوة بحركة الهمزة نفسها</strong>، بنبص على حركة الحرف اللي قبلها بس:</p>
+        <ul>
+          <li>لو قبلها <strong>فتحة</strong> → تُكتب على ألف: <em>بدأ، قرأ، ملجأ</em>.</li>
+          <li>لو قبلها <strong>ضمة</strong> → تُكتب على واو: <em>تباطُؤ، لؤلُؤ</em>.</li>
+          <li>لو قبلها <strong>كسرة</strong> → تُكتب على ياء: <em>شاطِئ، قارِئ، هادِئ</em>.</li>
+          <li>لو قبلها <strong>سكون أو حرف مد (أ، و، ي)</strong> → تُكتب على السطر: <em>سماء، هدوء، جريء، جزء، دفء</em>.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>3. الأسماء الخمسة (أب، أخ، حم، فو، ذو)</h3>
+        <p>الأسماء الخمسة لها إعراب مميز بالحروف بدل الحركات، بس بشرط إنها تكون <strong>مفردة</strong> (مش مثنى ولا جمع)، و<strong>مكبرة</strong> (مش مصغرة)، و<strong>مضافة لغير ياء المتكلم</strong> (يعني متجيش لوحدها ولا تتصل بـ «ي» بتاعة «أبي» أو «أخي»).</p>
+        <table>
+          <tr>
+            <th>الحالة الإعرابية</th>
+            <th>العلامة</th>
+            <th>مثال</th>
+          </tr>
+          <tr>
+            <td>الرفع</td>
+            <td>الواو</td>
+            <td>حضر <strong>أبوك</strong> — إنّ ذا العلمِ <strong>ذو</strong> مكانةٍ</td>
+          </tr>
+          <tr>
+            <td>النصب</td>
+            <td>الألف</td>
+            <td>إنّ <strong>أباك</strong> كريمٌ — رأيتُ <strong>ذا</strong> الفضلِ</td>
+          </tr>
+          <tr>
+            <td>الجر</td>
+            <td>الياء</td>
+            <td>سلمتُ على <strong>أبيك</strong> — مررتُ بـ <strong>ذي</strong> خُلقٍ</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="lesson">
+        <h3>4. «إنّ» وأخواتها وأنواع الخبر</h3>
+        <p>الحروف الناسخة هي: <strong>إنّ، أنّ، كأنّ، لكنّ، ليت، لعلّ</strong>. بتدخل على الجملة الاسمية فتغيّرها كالتالي: <strong>بتنصب المبتدأ ويُسمى اسمها، وبترفع الخبر ويُسمى خبرها</strong>.</p>
+        <ul>
+          <li><strong>خبر مفرد:</strong> كلمة واحدة (اسم) — زي: <em>إنّ العلمَ نورٌ</em> (نورٌ خبر إنّ مرفوع بالضمة).</li>
+          <li><strong>خبر جملة فعلية:</strong> فعل مضارع أو ماضٍ — زي: <em>إنّ المجتهدَ يحققُ هدفَه</em> (الجملة الفعلية «يحقق هدفه» في محل رفع خبر إنّ).</li>
+          <li><strong>خبر جملة اسمية:</strong> مبتدأ تاني متصل بضمير + خبر — زي: <em>إنّ مصرَ تاريخُها عظيمٌ</em>.</li>
+          <li><strong>خبر شبه جملة:</strong> جار ومجرور أو ظرف — زي: <em>إنّ الحقَّ فوقَ القوةِ</em>.</li>
+        </ul>
+        <div class="warn-box">
+          <strong>خد بالك من «كان» عكس «إنّ»:</strong> «إنّ» بتنصب الاسم وترفع الخبر (<em>إنّ أباك ذو فضل</em>)، إنما «كان» بترفع الاسم وتنصب الخبر (<em>كان أبوك ذا فضل</em>).
+        </div>
+      </div>
+
+      <div class="lesson">
+        <h3>5. الضمائر المتصلة وإعرابها بسهولة</h3>
+        <p>أي ضمير يتصل بـ <strong>اسم</strong> بيعرب <strong>في محل جر مضاف إليه</strong> (زي: <em>كتابُه، مدرستُنا، قلمُك</em>). أما الضمير المتصل بـ <strong>فعل</strong>:</p>
+        <ul>
+          <li>لو كان من ضمائر «<strong>توانينا</strong>» (تاء الفاعل، واو الجماعة، ألف الاثنين، نون النسوة، ياء المخاطبة، نا الفاعلين) → غالباً في محل <strong>رفع فاعل</strong>.</li>
+          <li>لو كان من ضمائر «<strong>ناهيك</strong>» (نا المفعولين، هاء الغائب، ياء المتكلم، كاف الخطاب) → في محل <strong>نصب مفعول به</strong> (زي: <em>ساعدَني المعلمُ، رأيتُك</em>).</li>
         </ul>
       </div>
     </section>
-    <section class="unit-card c">
-      <h2>القراءة والفكر والربط</h2>
-      <div class="lesson-block">
-        <h3>الذوق والواجب والانفتاح الحضاري</h3>
+
+    <!-- ثانياً: البلاغة والأساليب -->
+    <section class="section-card b" id="balagha">
+      <h2>ثانياً: البلاغة والأساليب بالتفصيل</h2>
+
+      <div class="lesson">
+        <h3>1. الأسلوب الخبري والأسلوب الإنشائي</h3>
         <ul>
-          <li>الذوق السليم بيهذّب السلوك والانفعال، وبيجمع بين العقل والجمال والعمل، وبيقرّب الناس بعيداً عن التعالي أو الفجاجة.</li>
-          <li>الواجب الحقيقي نابع من الضمير والالتزام الداخلي مش من الخوف أو الرقابة المؤقتة، والحقوق والواجبات بيكمّلوا بعض لاستقرار المجتمع.</li>
-          <li>الانفتاح الحضاري الناجح بيستفيد من النافع مع الحفاظ على الأصالة والهوية، ومقياس التقدم الحقيقي هو سعادة الإنسان وكرامته مش كثرة الأدوات بس.</li>
+          <li><strong>الأسلوب الخبري:</strong> كلام نقدر نحكم عليه إنه صادق أو كاذب لذاته (زي: <em>العلمُ أساسُ التقدمِ</em>). غرضه الأساسي التقرير وإظهار الحقيقة، وممكن يخرج لأغراض تانية زي التحسر أو النصح أو الفخر.</li>
+          <li><strong>الأسلوب الإنشائي:</strong> كلام لا يحتمل الصدق أو الكذب، وبيشمل: <strong>الأمر، النهي، الاستفهام، التمني، والنداء</strong>.</li>
+        </ul>
+        <div class="example-box">
+          <strong>أشهر أغراض الاستفهام البلاغي:</strong><br />
+          • <strong>النفي:</strong> لما تقدر تحط مكان أداة الاستفهام كلمة «لا» أو «ليس» والمعنى يستقيم (زي: <em>هل يستوي الذين يعلمون والذين لا يعلمون؟</em>).<br />
+          • <strong>التقرير:</strong> استفهام منفي غالباً غرضه الإقرار بالحقيقة (زي: <em>أليس الله بأحكم الحاكمين؟</em>).<br />
+          • <strong>التعجب / الإنكار:</strong> لما يظهر استغراب أو رفض لحدوث شيء غير مقبول.
+        </div>
+      </div>
+
+      <div class="lesson">
+        <h3>2. الصور البيانية (التشبيه والاستعارة والكناية)</h3>
+        <ul>
+          <li><strong>التشبيه:</strong> بتشبّه حاجة بحاجة وفي أركان (مشبه + مشبه به + أداة + وجه شبه). لو موجودين كلهم يبقى مفصّل؛ لو اتحذف واحد يبقى مجمل؛ لو موجود المشبه والمشبه به بس (زي: <em>العلم نور</em>) يبقى <strong>تشبيه بليغ</strong>.</li>
+          <li><strong>الاستعارة:</strong> تشبيه اتحذف أحد ركنيه الأساسيين:<br />
+            – <strong>استعارة مكنية:</strong> المشبه موجود والمشبه به محذوف مع صفة من صفاته (زي: <em>تبسمت الحياة</em> — شبّه الحياة بإنسان يبتسم وحذف الإنسان).<br />
+            – <strong>استعارة تصريحية:</strong> المشبه محذوف والمشبه به هو اللي مذكور صراحة (زي: <em>عبر أسودنا القناة</em> — قصد الجنود).</li>
+          <li><strong>الكناية:</strong> تعبير يُراد به لازم معناه مع جواز إرادة المعنى الحقيقي (زي: <em>فلان بابه مفتوح للجميع</em> — كناية عن الكرم).</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>3. المحسنات البديعية</h3>
+        <ul>
+          <li><strong>الطباق:</strong> كلمة وعكسها (إيجاب: <em>الليل والنهار</em>، سلب: <em>يعلم ولا يعلم</em>) — وبيبرز المعنى ويوضحه بالتضاد.</li>
+          <li><strong>المقابلة:</strong> جملة عكس جملة كاملة — بتقوي المعنى وتوضحه.</li>
+          <li><strong>الجناس:</strong> كلمتين شبه بعض في الحروف ومختلفتين في المعنى — بيعمل جرساً موسيقياً يطرب الأذن.</li>
+          <li><strong>السجع:</strong> اتفاق أواخر الجمل في الحرف الأخير (في النثر بس).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ثالثاً: القراءة والفكر -->
+    <section class="section-card g" id="reading">
+      <h2>ثالثاً: القراءة والفكر (تحليل الموضوعات الأساسية)</h2>
+
+      <div class="lesson">
+        <h3>1. الذوق والتهذيب والإصلاح الاجتماعي</h3>
+        <p>الموضوع ده بيوضّح إن الذوق مش مجرد لبس أو منظر خارجي، ده <strong>إحساس داخلي راقٍ بالجمال</strong> بيهذّب الأخلاق والسلوك ويخلي الإنسان يبتعد عن الفجاجة والظلم والقبح المعنوي.</p>
+        <ul>
+          <li>الذوق السليم بيجمع بين <strong>العقل</strong> (اللي بيخطط ويفكر) وبين <strong>الجمال</strong> (اللي بيحسّن ويُبدع) في بناء المدن والنهضة.</li>
+          <li>بيدوب الفوارق المادية بين الناس؛ لأن الغني والفقير ممكن يتشاركوا الرقي والذوق والاحترام، بعكس الشخص المادي المنحط.</li>
+          <li>استخدام أسلوب النفي في النصوص غالباً بيجي عشان يبرز بشاعة الظلم أو سوء السلوك ويثبّت الفكرة في ذهن القارئ.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>2. الواجب والضمير والحقوق</h3>
+        <ul>
+          <li>الواجب الحقيقي نابع من <strong>الضمير والالتزام الداخلي</strong> مش من الخوف من العقاب أو الرقابة الخارجية.</li>
+          <li>المجتمع بيستقر لما يتوازن <strong>الحق مع الواجب</strong>؛ مينفعش كل واحد يطالب بحقوقه وينسى واجبه تجاه غيره.</li>
+          <li>التضحية وإيثار المصلحة العامة من علامات الرقي الأخلاقي.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>3. إزاي تحل سؤال القراءة المتحررة والتلخيص صح؟</h3>
+        <ul>
+          <li>اقرأ الفقرة مرة كاملة لفهم الفكرة العامة قبل ما تبص في الاختيارات.</li>
+          <li>في أسئلة التضاد والمعنى: جرّب الكلمة جوه الجملة نفسها مش لوحدها في دماغك (السياق هو اللي بيحكم).</li>
+          <li>في أسئلة التلخيص المحدودة بعدد كلمات: احذف التكرار والأمثلة التفصيلية والصفات الزيادة، وخلي الفكرة الأساسية في جملة واحدة أو جملتين مباشرتين.</li>
         </ul>
       </div>
     </section>
