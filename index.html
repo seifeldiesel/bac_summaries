@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>امتحانات تانية باكالوريا — 10 أسئلة لكل مادة</title>
+  <title>منصة تانية باكالوريا — الملخصات والامتحانات</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -14,7 +14,7 @@
       padding-bottom: 70px;
       background-color: #070b14;
       background-image:
-        radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.25), transparent 44%),
+        radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.26), transparent 44%),
         radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.22), transparent 46%),
         radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 52%),
         linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
@@ -26,312 +26,547 @@
       padding: 12px 16px;
     }
     .topbar-inner {
-      max-width: 1020px; margin: 0 auto;
+      max-width: 1080px; margin: 0 auto;
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-    .back-btn {
-      text-decoration: none; background: #2563eb; color: #ffffff;
-      padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold;
+    .brand { font-size: 1.08rem; font-weight: bold; color: #ffffff; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: #e2e8f0; font-size: 0.86rem; font-weight: bold;
+      padding: 6px 12px; border-radius: 10px; background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
     }
-    .container { max-width: 1020px; margin: 0 auto; padding: 22px 14px 0; }
+    .nav-links a.accent { background: #2563eb; border-color: #60a5fa; color: #ffffff; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 22px 14px 0; }
     .hero {
       background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.96));
       border: 1px solid rgba(96, 165, 250, 0.35);
       border-radius: 18px; padding: 22px; margin-bottom: 20px;
     }
-    .hero h1 { font-size: 1.48rem; color: #ffffff; margin-bottom: 8px; }
+    .hero h1 { font-size: 1.52rem; color: #ffffff; margin-bottom: 8px; }
     .hero p { color: #cbd5e1; font-size: 0.94rem; }
-    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .nav-pills button {
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(9, 13, 22, 0.9);
-      color: #e2e8f0;
-      padding: 7px 13px; border-radius: 999px;
-      font-size: 0.84rem; font-weight: bold; cursor: pointer;
-    }
-    .nav-pills button.active {
-      background: #2563eb; border-color: #60a5fa; color: #ffffff;
-    }
-    .exam-card {
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .tracks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 22px; }
+
+    .card {
       background: rgba(15, 23, 42, 0.95);
       border: 1px solid rgba(148, 163, 184, 0.22);
-      border-right: 5px solid #3b82f6;
-      border-radius: 16px; padding: 20px;
+      border-right: 4px solid #3b82f6;
+      border-radius: 16px; padding: 18px;
     }
-    .exam-header {
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
-      padding-bottom: 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    .card.o { border-right-color: #f97316; }
+    .card.g { border-right-color: #10b981; }
+    .card.p { border-right-color: #a855f7; }
+    .card h2, .card h3 { color: #fdba74; margin-bottom: 10px; font-size: 1.12rem; }
+    .card ul { list-style: none; display: grid; gap: 7px; }
+    .card li a {
+      display: block; text-decoration: none; color: #e2e8f0; font-size: 0.91rem;
+      background: rgba(9, 13, 22, 0.85); border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 7px 11px; border-radius: 10px;
     }
-    .exam-header h2 { font-size: 1.25rem; color: #fdba74; }
-    .score-badge {
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #6ee7b7; padding: 5px 12px; border-radius: 999px; font-weight: bold; font-size: 0.9rem;
+    .card li a:hover { border-color: #60a5fa; color: #ffffff; }
+
+    .timer-display { font-size: 2rem; font-weight: bold; color: #6ee7b7; margin: 8px 0 12px; font-variant-numeric: tabular-nums; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      border: none; border-radius: 10px; padding: 9px 15px; font-weight: bold;
+      cursor: pointer; font-size: 0.9rem; color: #ffffff; background: #2563eb;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.green { background: #059669; }
+    button.gray { background: #334155; }
+    button.orange { background: #ea580c; }
+
+    .section-box {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px; padding: 20px; margin-bottom: 20px;
+    }
+    .section-box h2 { color: #ffffff; font-size: 1.28rem; margin-bottom: 12px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .pills button.active { background: #f97316; }
+
+    .lock-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      font-size: 0.9rem;
+      font-weight: bold;
     }
     .q-item {
       background: rgba(9, 13, 22, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 12px; padding: 14px; margin-bottom: 12px;
+      border-radius: 12px; padding: 13px; margin-bottom: 10px;
     }
-    .q-title { font-weight: bold; color: #ffffff; margin-bottom: 8px; font-size: 0.96rem; }
-    .opts { display: grid; gap: 7px; }
+    .q-meta {
+      display: inline-block; font-size: 0.78rem; font-weight: bold;
+      padding: 2px 8px; border-radius: 999px; margin-left: 6px;
+      background: rgba(59, 130, 246, 0.2); color: #93c5fd;
+    }
+    .q-meta.essay { background: rgba(249, 115, 22, 0.22); color: #fdba74; }
+    .q-title { font-weight: bold; margin-bottom: 8px; font-size: 0.95rem; }
+    .opts { display: grid; gap: 6px; }
     .opt {
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 9px; padding: 8px 11px; cursor: pointer; font-size: 0.91rem;
+      display: flex; align-items: center; gap: 8px; cursor: pointer;
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px; padding: 7px 10px; font-size: 0.9rem;
     }
-    .opt input { accent-color: #3b82f6; }
-    .explain {
-      display: none; margin-top: 8px; padding: 9px 12px; border-radius: 9px;
-      background: rgba(37, 99, 235, 0.16); border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #dbeafe; font-size: 0.88rem;
+    textarea.essay-input {
+      width: 100%; min-height: 78px; resize: vertical;
+      background: rgba(15, 23, 42, 0.95); color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 9px;
+      padding: 9px 11px; font-family: inherit; font-size: 0.9rem;
     }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .btn-primary {
-      background: #059669; color: #ffffff; border: none;
-      padding: 10px 18px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.92rem;
+    .review-box {
+      padding: 11px 13px; border-radius: 10px; font-size: 0.9rem;
+      background: rgba(15, 23, 42, 0.95); border: 1px solid rgba(148, 163, 184, 0.24);
     }
-    .btn-secondary {
-      background: #334155; color: #ffffff; border: none;
-      padding: 10px 16px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.92rem;
-    }
-    .ltr { direction: ltr; unicode-bidi: isolate; font-family: 'Segoe UI', Arial, sans-serif; color: #fde68a; }
+    .review-box.ok { border-color: rgba(52, 211, 153, 0.55); background: rgba(16, 185, 129, 0.12); }
+    .review-box.bad { border-color: rgba(248, 113, 113, 0.6); background: rgba(239, 68, 68, 0.12); }
+    .review-row { margin-bottom: 5px; }
+    .tag-ok { color: #6ee7b7; font-weight: bold; }
+    .tag-bad { color: #fca5a5; font-weight: bold; }
+    .ref-note { color: #fde68a; font-size: 0.85rem; margin-top: 6px; }
+    .score { color: #6ee7b7; font-weight: bold; margin-right: auto; }
+    .refs { color: #cbd5e1; font-size: 0.9rem; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">امتحانات تانية باكالوريا — 10 مواد</div>
-      <a href="index.html" class="back-btn">العودة إلى الرئيسية</a>
+      <div class="brand">منصة تانية باكالوريا</div>
+      <nav class="nav-links">
+        <a href="#tracks" class="accent">المسارات والمواد</a>
+        <a href="#exams">الامتحانات (7 اختياري + 3 مقالي)</a>
+        <a href="#tools">المؤقت والألعاب</a>
+      </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>بنك امتحانات تانية باكالوريا (10 أسئلة لكل مادة)</h1>
-      <p>اختَر المادة من الأزرار تحت، حل الـ 10 أسئلة، واضغط «تصحيح الامتحان» عشان تشوف درجتك وشرح كل إجابة فوراً.</p>
-      <div class="nav-pills" id="subjectNav"></div>
+      <h1>ملخصات وامتحانات تانية باكالوريا — المنهج كامل</h1>
+      <p>كل المواد مشروحة في صفحات مستقلة جوه <code>subjects/</code>، ومعاها امتحانات من 10 درجات (7 اختياري + 3 مقالي). بعد التسليم بيتقفل الامتحان ومش بيتفتح تاني، وبيفضل قدامك بس الإجابات الصحيحة وسببها ومرجع كتاب الوزارة الاسترشادي.</p>
     </section>
 
-    <section class="exam-card" id="examBox"></section>
+    <section id="tracks">
+      <h2 style="margin-bottom:12px; font-size:1.25rem;">المسارات الأربعة والمواد</h2>
+      <div class="tracks-grid">
+        <div class="card">
+          <h3>هندسة وعلوم الحاسب</h3>
+          <ul>
+            <li><a href="subjects/arabic.html">اللغة العربية</a></li>
+            <li><a href="subjects/history.html">التاريخ</a></li>
+            <li><a href="subjects/english.html">اللغة الإنجليزية</a></li>
+            <li><a href="subjects/ai-programming.html">البرمجة والذكاء الاصطناعي</a></li>
+            <li><a href="subjects/chemistry.html">الكيمياء</a></li>
+          </ul>
+        </div>
+        <div class="card g">
+          <h3>طب وعلوم الحياة</h3>
+          <ul>
+            <li><a href="subjects/arabic.html">اللغة العربية</a></li>
+            <li><a href="subjects/history.html">التاريخ</a></li>
+            <li><a href="subjects/english.html">اللغة الإنجليزية</a></li>
+            <li><a href="subjects/physics.html">الفيزياء</a></li>
+            <li><a href="subjects/math.html">الرياضيات</a></li>
+            <li><a href="subjects/physiology.html">الفسيولوجي</a></li>
+          </ul>
+        </div>
+        <div class="card p">
+          <h3>الآداب والفنون</h3>
+          <ul>
+            <li><a href="subjects/arabic.html">اللغة العربية</a></li>
+            <li><a href="subjects/history.html">التاريخ</a></li>
+            <li><a href="subjects/english.html">اللغة الإنجليزية</a></li>
+            <li><a href="subjects/psychology.html">علم النفس</a></li>
+          </ul>
+        </div>
+        <div class="card o">
+          <h3>إدارة أعمال</h3>
+          <ul>
+            <li><a href="subjects/arabic.html">اللغة العربية</a></li>
+            <li><a href="subjects/history.html">التاريخ</a></li>
+            <li><a href="subjects/english.html">اللغة الإنجليزية</a></li>
+            <li><a href="subjects/accounting.html">المحاسبة</a></li>
+            <li><a href="subjects/business-management.html">إدارة الأعمال</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2" id="tools">
+      <div class="card g">
+        <h3>مؤقت المذاكرة (Study Timer)</h3>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="btn-row">
+          <button class="green" onclick="startTimer()">ابدأ</button>
+          <button class="gray" onclick="pauseTimer()">إيقاف</button>
+          <button class="orange" onclick="resetTimer()">إعادة</button>
+        </div>
+      </div>
+      <div class="card p">
+        <h3>غرفة الألعاب (وقت محدد)</h3>
+        <p style="color:#cbd5e1; font-size:0.9rem; margin-bottom:10px;">جلسة قصيرة لتغيير الجو قبل العودة للمذاكرة.</p>
+        <div class="timer-display" id="gameDisplay" style="color:#fde68a;">05:00</div>
+        <div class="btn-row">
+          <button onclick="startGame()">تشغيل 5 دقائق</button>
+          <button class="gray" onclick="stopGame()">إيقاف</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-box" id="exams">
+      <h2>الامتحانات — 7 اختياري + 3 مقالي لكل مادة</h2>
+      <div class="pills" id="examNav"></div>
+      <div class="lock-banner" id="lockBanner">الامتحان مقفل نهائياً بعد التسليم. المعروض أمامك الآن هو مراجعة الإجابات الصحيحة وسببها فقط.</div>
+      <div id="examContent"></div>
+    </section>
+
+    <section class="section-box">
+      <h2>المراجع المعتمدة</h2>
+      <p class="refs">كتاب الوزارة، تقييمات الوزارة، والكتب المساعدة (مثل المعاصر في المواد العلمية واللغات). ملاحظة: أرقام الصفحات في المراجعة الاسترشادية تقريبية حسب الطبعة.</p>
+    </section>
   </main>
 
   <script>
+    const LETTERS = ["أ", "ب", "ج", "د"];
+    let studySec = 1500, studyInt = null;
+    function fmt(s) {
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const r = String(s % 60).padStart(2, "0");
+      return `${m}:${r}`;
+    }
+    function renderTimer() { document.getElementById("timerDisplay").textContent = fmt(studySec); }
+    window.startTimer = () => {
+      if (studyInt) return;
+      studyInt = setInterval(() => { if (studySec > 0) { studySec--; renderTimer(); } else pauseTimer(); }, 1000);
+    };
+    window.pauseTimer = () => { clearInterval(studyInt); studyInt = null; };
+    window.resetTimer = () => { pauseTimer(); studySec = 1500; renderTimer(); };
+
+    let gameSec = 300, gameInt = null;
+    function renderGame() { document.getElementById("gameDisplay").textContent = fmt(gameSec); }
+    window.startGame = () => {
+      if (gameInt) return;
+      gameInt = setInterval(() => { if (gameSec > 0) { gameSec--; renderGame(); } else stopGame(); }, 1000);
+    };
+    window.stopGame = () => { clearInterval(gameInt); gameInt = null; };
+
+    const STORAGE_PREFIX = "bac2_locked_exam_v2_";
+
     const EXAMS = {
       arabic: {
-        title: "اللغة العربية",
-        questions: [
-          { q: "تُكتب الهمزة المتوسطة على نبرة في كلمة (أفئِدة) لأن:", opts: ["ما قبلها مفتوح وهي مضمومة", "هي مكسورة والكسرة أقوى الحركات", "ما قبلها ساكن وهي مفتوحة", "هي مضمومة وما قبلها مكسور"], ans: 1, exp: "مقارنة حركة الهمزة بما قبلها تغلب الأقوى، والكسرة أقوى الحركات." },
-          { q: "في جملة: (إنّ أباك ذو علمٍ)، إعراب (أباك):", opts: ["مبتدأ مرفوع بالواو", "اسم إنّ منصوب بالألف", "خبر إنّ مرفوع بالألف", "مضاف إليه مجرور بالياء"], ans: 1, exp: "إنّ تنصب الاسم، والأسماء الخمسة تُنصب بالألف." },
-          { q: "تُكتب كلمة (نجباؤُنا) بالهمزة على واو في حالة:", opts: ["النصب", "الجر", "الرفع", "الجزم"], ans: 2, exp: "في الرفع تكون الهمزة مضمومة فتُكتب على واو (نجباؤنا)." },
-          { q: "أي جملة تحتوي على خبر جملة اسمية لـ (إنّ)؟", opts: ["إنّ العلمَ نورٌ", "إنّ مصرَ تاريخُها عريقٌ", "إنّ الطالبَ يجتهدُ", "إنّ الحقَّ في العدلِ"], ans: 1, exp: "تاريخُها عريقٌ جملة اسمية تشتمل على ضمير يعود على مصر." },
-          { q: "الضمير في (كتابُه) يُعرب:", opts: ["فاعل مرفوع", "مفعول به منصوب", "في محل جر مضاف إليه", "نائب فاعل"], ans: 2, exp: "أي ضمير يتصل باسم يُعرب في محل جر مضاف إليه." },
-          { q: "غرض الاستفهام في قوله تعالى: (هل يستوي الذين يعلمون والذين لا يعلمون؟):", opts: ["التمني", "النفي", "الرجاء", "التعجب"], ans: 1, exp: "يصح إحلال أداة نفي مكان الاستفهام فيستقيم المعنى." },
-          { q: "(تبسمت الحياة) صورة بيانية نوعها:", opts: ["تشبيه بليغ", "استعارة مكنية", "استعارة تصريحية", "كناية عن صفة"], ans: 1, exp: "شُبّهت الحياة بإنسان يبتسم وحُذف المشبه به مع بقاء صفة من صفاته." },
-          { q: "العلاقة بين (الليل) و(النهار) في البلاغة:", opts: ["جناس تام", "طباق إيجاب", "سجع", "تورية"], ans: 1, exp: "كلمتان متضادتان في المعنى دون نفي." },
-          { q: "تُكتب الهمزة المتطرفة على السطر في كلمة (سماء) لأن:", opts: ["ما قبلها مفتوح", "ما قبلها حرف مد ساكن", "هي مكسورة", "ما قبلها مضموم"], ans: 1, exp: "الهمزة المتطرفة تُكتب على السطر بعد حرف مد أو سكون." },
-          { q: "من شروط إعراب الأسماء الخمسة بالحروف:", opts: ["أن تكون مثناة", "أن تضاف لياء المتكلم", "أن تكون مفردة ومضافة لغير ياء المتكلم", "أن تكون مصغرة"], ans: 2, exp: "يشترط الإفراد والتكبير والإضافة لغير ياء المتكلم." }
+        title: "العربي",
+        mcq: [
+          ["تُكتب الهمزة المتوسطة على نبرة في (أفئِدة) لأن:", ["ما قبلها مفتوح", "الكسرة أقوى الحركات", "قبلها ساكن", "الهمزة مضمومة"], 1, "مقارنة حركة الهمزة بما قبلها تغلب الأقوى، والكسرة أقوى الحركات.", "النحو والإملاء — الهمزات (تقريباً ص 14–16)"],
+          ["إعراب (أباك) في (إنّ أباك ذو علم):", ["مبتدأ", "اسم إنّ منصوب بالألف", "خبر إنّ", "مضاف إليه"], 1, "إنّ تنصب الاسم، والأسماء الخمسة تُنصب بالألف.", "النحو — الأسماء الخمسة وإنّ وأخواتها (تقريباً ص 22–25)"],
+          ["تُكتب (نجباؤُنا) على واو في حالة:", ["النصب", "الجر", "الرفع", "الجزم"], 2, "في الرفع تكون الهمزة مضمومة فتُكتب على واو.", "الإملاء — الهمزة المتوسطة المتصلة بضمير (تقريباً ص 17)"],
+          ["خبر جملة اسمية لـ (إنّ):", ["إنّ العلم نور", "إنّ مصر تاريخُها عريق", "إنّ الطالب يجتهد", "إنّ الحق في العدل"], 1, "تاريخُها عريق جملة اسمية تشتمل على ضمير رابط يعود على مصر.", "النحو — أنواع الخبر (تقريباً ص 26)"],
+          ["الضمير في (كتابُه):", ["فاعل", "مفعول به", "في محل جر مضاف إليه", "نائب فاعل"], 2, "أي ضمير يتصل باسم يُعرب في محل جر مضاف إليه.", "النحو — الضمائر المتصلة (تقريباً ص 29)"],
+          ["غرض الاستفهام في (هل يستوي الذين يعلمون...):", ["التمني", "النفي", "الرجاء", "التعجب"], 1, "يصح إحلال أداة نفي مكان الاستفهام فيستقيم المعنى.", "البلاغة — الأساليب الإنشائية (تقريباً ص 41)"],
+          ["(تبسمت الحياة):", ["تشبيه بليغ", "استعارة مكنية", "استعارة تصريحية", "كناية"], 1, "شُبّهت الحياة بإنسان يبتسم وحُذف المشبه به مع بقاء صفة من صفاته.", "البلاغة — الصور البيانية (تقريباً ص 45)"]
+        ],
+        essays: [
+          ["وضّح الفرق بين الأسلوب الخبري والإنشائي مع مثال لكل منهما.", "الخبري يحتمل الصدق أو الكذب للتقرير، والإنشائي لا يحتملهما كالأمر والنهي والاستفهام.", "البلاغة — الخبري والإنشائي (تقريباً ص 40)"],
+          ["لماذا تُكتب الهمزة على السطر في (سماء)؟", "لأنها همزة متطرفة سبقها حرف مد ساكن.", "الإملاء — الهمزة المتطرفة (تقريباً ص 18)"],
+          ["لخّص أثر الذوق السليم في بناء المجتمع في جملة واحدة.", "الذوق السليم يهذّب السلوك ويجمع بين العقل والجمال في الإصلاح.", "القراءة — الذوق والتهذيب (تقريباً ص 6)"]
         ]
       },
       english: {
-        title: "اللغة الإنجليزية (English)",
-        questions: [
-          { q: "She ______ to school every morning.", opts: ["go", "goes", "is going", "went"], ans: 1, exp: "Present Simple with 'she' takes -s/-es." },
-          { q: "After he ______ his homework, he slept.", opts: ["finishes", "has finished", "had finished", "is finishing"], ans: 2, exp: "Past Perfect marks the earlier action before Past Simple." },
-          { q: "They have lived in Alexandria ______ 2018.", opts: ["for", "since", "ago", "during"], ans: 1, exp: "'Since' introduces a starting point in time." },
-          { q: "______ it was raining, we played the match.", opts: ["Despite", "Although", "Because", "Therefore"], ans: 1, exp: "'Although' is followed by a full clause." },
-          { q: "______ the heavy traffic, we arrived on time.", opts: ["Although", "However", "Despite", "Since"], ans: 2, exp: "'Despite' is followed by a noun phrase." },
-          { q: "If I ______ more time, I would read more books.", opts: ["have", "had", "will have", "am having"], ans: 1, exp: "Second conditional uses Past Simple in the if-clause." },
-          { q: "The report ______ yesterday by the manager.", opts: ["writes", "is written", "was written", "has written"], ans: 2, exp: "Past Simple passive is was/were + past participle." },
-          { q: "He said that he ______ tired.", opts: ["is", "was", "will be", "has"], ans: 1, exp: "Reported speech backshifts 'is' to 'was'." },
-          { q: "The main idea of a paragraph is stated in the:", opts: ["concluding sentence", "topic sentence", "footnote", "title only"], ans: 1, exp: "The topic sentence introduces the central idea." },
-          { q: "He didn't revise; ______, he failed the test.", opts: ["although", "despite", "therefore", "unless"], ans: 2, exp: "'Therefore' shows a logical result." }
+        title: "الإنجليزي",
+        mcq: [
+          ["She ____ to school daily.", ["go", "goes", "going", "went"], 1, "Present Simple with 'she' adds -s/-es.", "Unit 1 — Present Tenses (approx. p. 10)"],
+          ["After he ____, he slept.", ["finishes", "has finished", "had finished", "is finishing"], 2, "Past Perfect marks the earlier action before Past Simple.", "Unit 2 — Narrative Tenses (approx. p. 22)"],
+          ["Here since ____.", ["two years", "2018", "a week", "days"], 1, "'Since' takes a starting point in time.", "Unit 3 — Present Perfect (approx. p. 34)"],
+          ["____ it rained, we played.", ["Despite", "Although", "Because", "Therefore"], 1, "'Although' is followed by a full clause.", "Unit 4 — Connectors (approx. p. 46)"],
+          ["____ the rain, we played.", ["Although", "However", "Despite", "Since"], 2, "'Despite' is followed by a noun phrase.", "Unit 4 — Connectors (approx. p. 47)"],
+          ["If I ____ time, I would read.", ["have", "had", "will have", "am"], 1, "Second conditional uses Past Simple in the if-clause.", "Unit 5 — Conditionals (approx. p. 58)"],
+          ["The letter ____ yesterday.", ["writes", "is written", "was written", "has written"], 2, "Past Simple passive uses was/were + past participle.", "Unit 6 — Passive Voice (approx. p. 70)"]
+        ],
+        essays: [
+          ["Change to passive: 'The team solved the problem.'", "The problem was solved by the team.", "Grammar Review — Passive Voice (approx. p. 71)"],
+          ["Explain the difference between 'for' and 'since'.", "'For' gives duration; 'since' gives the starting point.", "Grammar Review — Time Expressions (approx. p. 35)"],
+          ["Name the three main parts of a paragraph.", "Topic sentence, supporting sentences, and concluding sentence.", "Writing Skills — Paragraph Structure (approx. p. 88)"]
         ]
       },
       history: {
         title: "التاريخ",
-        questions: [
-          { q: "الفرق بين السبب العميق والسبب المباشر هو أن السبب المباشر:", opts: ["أقل تأثيراً", "الشرارة التي تفجّر الحدث في لحظته", "نتيجة للحدث", "لا علاقة له بالواقع"], ans: 1, exp: "السبب المباشر يعجّل بوقوع الحدث بعد تراكم أسباب أعمق." },
-          { q: "المحرك الأساسي للتنافس الاستعماري في المنهج هو:", opts: ["المصالح الاقتصادية والنفوذ", "الحياد السياسي", "توحيد العملات", "تقليص التجارة"], ans: 0, exp: "الأسواق والمواد الخام والممرات كانت الدافع الأبرز." },
-          { q: "يُعد الاستقلال شكلياً إذا استمرت:", opts: ["حرية القرار", "القيود العسكرية أو المالية الخارجية", "إدارة الموارد", "سيادة الحدود"], ans: 1, exp: "السيادة الفعلية تتطلب استقلال القرار والأرض والاقتصاد." },
-          { q: "أول ما يغذي الوعي الوطني غالباً:", opts: ["الصحافة والتعليم والعمل المنظم", "العزلة التامة", "إغلاق المدارس", "تجاهل التاريخ"], ans: 0, exp: "الوعي الفكري يسبق التحرك السياسي المنظم." },
-          { q: "عند مقارنة مرحلتين، يقصد بـ (الاستمرار):", opts: ["اختفاء الظاهرة", "بقاء عنصر أو نمط رغم التحول", "تناقض النصوص", "تغير التاريخ"], ans: 1, exp: "الاستمرار يعني بقاء ملامح قائمة عبر الزمن." },
-          { q: "الأزمات الاقتصادية العالمية تؤثر في حركات التحرر غالباً عبر:", opts: ["إضعاف قدرة القوى الاستعمارية", "منع التواصل", "إلغاء الحدود", "وقف الصحافة"], ans: 0, exp: "الأزمات تخلخل موازين القوى وتفتح فرصاً للتفاوض أو المقاومة." },
-          { q: "تنوع أدوات النضال (تفاوض، مقاطعة، مقاومة) يرتبط بـ:", opts: ["موازين القوى وظروف المرحلة", "الصدفة فقط", "المناخ", "حجم الخريطة"], ans: 0, exp: "تختار الحركات الوطنية أدواتها حسب الواقع." },
-          { q: "الهدف من سؤال (النتيجة الأبعد مدى):", opts: ["اختيار تفصيل فرعي", "تحديد التحول الذي غيّر المسار العام", "حفظ رقم فقط", "استبعاد الأثر"], ans: 1, exp: "النتيجة الأبعد مدى هي الأكثر أثراً في المستقبل." },
-          { q: "التناقض التاريخي يظهر عندما:", opts: ["يتطابق القول والفعل", "تخالف الممارسة الفعلية الشعارات المعلنة", "تتكرر العادات", "تستقر الحدود"], ans: 1, exp: "التناقض هو الفجوة بين النصوص والواقع." },
-          { q: "أفضل أسلوب لدراسة التحولات السياسية:", opts: ["حفظ الأسماء منفصلة", "ربط الأسباب بالنتائج والمقارنة", "تجاهل الخرائط", "قراءة العناوين فقط"], ans: 1, exp: "التحليل السببي والمقارنة أساس أسئلة الفهم." }
+        mcq: [
+          ["السبب المباشر هو:", ["أقل تأثيراً", "الشرارة الفورية", "نتيجة", "بلا أثر"], 1, "السبب المباشر يفجّر الحدث بعد تراكم أسباب أعمق.", "الوحدة الأولى — منهجية التحليل (تقريباً ص 8)"],
+          ["دافع التنافس الاستعماري:", ["المصالح والنفوذ", "الحياد", "توحيد العملات", "تقليص التجارة"], 0, "الموارد والممرات والأسواق كانت الدافع الأبرز.", "الوحدة الأولى — التنافس الدولي (تقريباً ص 19)"],
+          ["استقلال شكلي يعني بقاء:", ["حرية القرار", "قيود خارجية", "إدارة الموارد", "سيادة الحدود"], 1, "السيادة الفعلية تتطلب استقلال القرار والأرض والاقتصاد.", "الوحدة الثالثة — التحرر والسيادة (تقريباً ص 91–92)"],
+          ["أول ما يغذي الوعي الوطني:", ["الصحافة والتعليم", "العزلة", "إغلاق المدارس", "التجاهل"], 0, "الوعي الفكري يسبق التحرك السياسي المنظم.", "الوحدة الثانية — الوعي الوطني (تقريباً ص 48)"],
+          ["المقصود بالاستمرار:", ["الاختفاء", "بقاء نمط رغم التحول", "التناقض", "تغير التاريخ"], 1, "الاستمرار يعني بقاء عناصر قائمة عبر المراحل.", "مهارات المقارنة التاريخية (تقريباً ص 102)"],
+          ["أثر الأزمات الاقتصادية:", ["إضعاف القوى الكبرى", "منع التواصل", "إلغاء الحدود", "وقف الصحافة"], 0, "تخلخل موازين القوى وتفتح فرصاً لحركات التحرر.", "الوحدة الثالثة — الأزمات الدولية (تقريباً ص 76)"],
+          ["تنوع أدوات النضال يرتبط بـ:", ["موازين القوى", "الصدفة", "المناخ", "الخريطة"], 0, "تختار الحركات الوطنية أدواتها حسب ظروف المرحلة.", "الوحدة الثانية — حركات التحرر (تقريباً ص 55)"]
+        ],
+        essays: [
+          ["فرّق بين السبب العميق والسبب المباشر في تحليل حدث تاريخي.", "العميق تراكم هيكلي طويل، والمباشر شرارة فورية تفجّر الحدث.", "الوحدة الأولى — التحليل التاريخي (تقريباً ص 9)"],
+          ["ما معنى السيادة الفعلية مقارنة بالاستقلال الشكلي؟", "امتلاك القرار السياسي والسيطرة على الأرض والموارد بلا وصاية.", "الوحدة الثالثة — السيادة الوطنية (تقريباً ص 91)"],
+          ["كيف تقارن بين الاستمرار والتغير بين مرحلتين؟", "الاستمرار بقاء عناصر قائمة، والتغير تحوّل الأدوات أو الأنظمة.", "تدريبات المراجعة (تقريباً ص 103)"]
         ]
       },
       math: {
         title: "الرياضيات",
-        questions: [
-          { q: "مجال الدالة f(x) = 1 / (x - 3) في ح هو:", opts: ["ح", "ح - {3}", "ح - {0}", "(3, ∞)"], ans: 1, exp: "نستبعد القيمة التي تجعل المقام صفراً (x = 3)." },
-          { q: "نهاية كسر حدودي عند ∞ عندما تتساوى درجتا البسط والمقام تساوي:", opts: ["صفر", "∞", "نسبة المعاملين الرئيسيين", "1 دائماً"], ans: 2, exp: "بقسمة الحدين على أعلى أس لـ x تبقى نسبة المعاملات." },
-          { q: "من حالات عدم التعيين في النهايات:", opts: ["0/0", "5/2", "0/7", "1+1"], ans: 0, exp: "0/0 و ∞/∞ تحتاجان لمعالجة جبرية." },
-          { q: "المشتقة الأولى للدالة تعبّر هندسياً عن:", opts: ["المساحة تحت المنحنى", "ميل المماس", "حجم الدوران", "نقطة الأصل"], ans: 1, exp: "المشتقة الأولى هي معدل التغير اللحظي وميل المماس." },
-          { q: "مشتقة الثابت تساوي:", opts: ["1", "x", "0", "نفس الثابت"], ans: 2, exp: "الثابت لا يتغير فمعدل تغيره صفر." },
-          { q: "في التكامل غير المحدود نضيف ثابت التكامل (+C) لأن:", opts: ["مشتقة الثابت صفر", "الأس يزيد 1", "الحدود متساوية", "المجال مفتوح"], ans: 0, exp: "دوال كثيرة لها نفس المشتقة وتختلف في الثابت." },
-          { q: "تُستخدم المشتقة الثانية في دراسة:", opts: ["التقعر ونقاط الانقلاب", "العدد الذري", "المعادلة المحاسبية", "الضغط"], ans: 0, exp: "إشارة المشتقة الثانية تحدد التقعر لأعلى أو لأسفل." },
-          { q: "إذا كان A و B حدثين متنافيين فإن P(A ∩ B) يساوي:", opts: ["1", "0", "P(A) + P(B)", "0.5"], ans: 1, exp: "الحدثان المتنافيان لا يقعان معاً." },
-          { q: "احتمال متمم الحدث P(A') يساوي:", opts: ["1 + P(A)", "1 - P(A)", "P(A) - 1", "0"], ans: 1, exp: "مجموع احتمالي الحدث ومتممه يساوي 1." },
-          { q: "عبارة (على الأقل 3) في الاحتمالات تعني:", opts: ["أقل من 3", "3 أو أكثر", "يساوي 3 فقط", "أقل من أو يساوي 3"], ans: 1, exp: "على الأقل تعني الحد الأدنى وما فوقه." }
+        mcq: [
+          ["مجال 1/(x-3):", ["ح", "ح - {3}", "ح - {0}", "(3,∞)"], 1, "نستبعد القيمة التي تجعل المقام صفراً.", "الدوال والمجال (تقريباً ص 12)"],
+          ["نهاية كسر متساوي الدرجة عند ∞:", ["0", "∞", "نسبة المعاملين", "1"], 2, "بقسمة الحدين على أعلى أس تبقى نسبة المعاملين.", "النهايات عند اللانهاية (تقريباً ص 31)"],
+          ["من حالات عدم التعيين:", ["0/0", "5/2", "0/7", "2"], 0, "0/0 و ∞/∞ تحتاجان لمعالجة جبرية.", "معالجة عدم التعيين (تقريباً ص 36)"],
+          ["المشتقة الأولى تعبر عن:", ["المساحة", "ميل المماس", "الحجم", "الأصل"], 1, "معدل التغير اللحظي وميل المماس.", "التفاضل — الاشتقاق (تقريباً ص 64)"],
+          ["مشتقة الثابت:", ["1", "x", "0", "نفسه"], 2, "الثابت لا يتغير فمعدل تغيره صفر.", "قواعد الاشتقاق (تقريباً ص 66)"],
+          ["سبب إضافة +C:", ["مشتقة الثابت صفر", "زيادة الأس", "تساوي الحدود", "المجال"], 0, "دوال كثيرة لها نفس المشتقة وتختلف في الثابت.", "التكامل غير المحدود (تقريباً ص 84)"],
+          ["المشتقة الثانية تدرس:", ["التقعر والانقلاب", "الذرة", "المحاسبة", "الضغط"], 0, "إشارة المشتقة الثانية تحدد التقعر ونقاط الانقلاب.", "تطبيقات التفاضل (تقريباً ص 75)"]
+        ],
+        essays: [
+          ["ما شروط اتصال دالة عند نقطة؟", "تعريف الدالة عندها، وتساوي النهايتين اليمنى واليسرى وقيمة الدالة.", "الاتصال (تقريباً ص 42)"],
+          ["لماذا نضيف ثابت التكامل (+C) في التكامل غير المحدود؟", "لأن مشتقة الثابت تساوي صفراً.", "التكامل (تقريباً ص 85)"],
+          ["ما الفرق بين عبارة (على الأقل) و(على الأكثر) في الاحتمالات؟", "على الأقل تعني القيمة وما فوقها، وعلى الأكثر تعني القيمة وما دونها.", "الاحتمالات (تقريباً ص 108)"]
         ]
       },
       physics: {
         title: "الفيزياء",
-        questions: [
-          { q: "الفرق الأساسي بين الإزاحة والمسافة أن الإزاحة:", opts: ["كمية قياسية", "كمية متجهة وتعتمد على البداية والنهاية", "تقاس بالثانية", "دائماً أكبر من المسافة"], ans: 1, exp: "الإزاحة لها مقدار واتجاه." },
-          { q: "وفق قانون نيوتن الثاني (ق = ك × جـ)، بثبات القوة فإن زيادة الكتلة:", opts: ["تزيد العجلة", "تقلل العجلة", "تثبت الكتلة", "تلغي الجاذبية"], ans: 1, exp: "العلاقة عكسية بين الكتلة والعجلة عند ثبات القوة." },
-          { q: "وحدة قياس القوة في النظام الدولي:", opts: ["الجول", "النيوتن", "الأوم", "الواط"], ans: 1, exp: "القوة تُقاس بالنيوتن." },
-          { q: "ينص قانون حفظ الطاقة على أن الطاقة:", opts: ["تفنى بالاحتكاك", "تتحول من صورة لأخرى في نظام معزول", "تُخلق من العدم", "تساوي السرعة"], ans: 1, exp: "المجموع الكلي للطاقة يظل محفوظاً." },
-          { q: "في قانون أوم (جـ = ت × م)، بثبات المقاومة فإن زيادة الجهد:", opts: ["تقلل التيار", "تزيد التيار", "توقف التيار", "تغير الوحدة"], ans: 1, exp: "التيار يتناسب طردياً مع فرق الجهد." },
-          { q: "في توصيل المقاومات على التوالي تكون:", opts: ["المقاومة الكلية أصغر من الأصغر", "المقاومة الكلية مجموع المقاومات", "الجهد متساوٍ دائماً", "التيار صفر"], ans: 1, exp: "في التوالي تتجمع المقاومات." },
-          { q: "يُقاس التردد بوحدة:", opts: ["الهرتز (Hz)", "الأمبير", "الفولت", "المتر"], ans: 0, exp: "التردد عدد الاهتزازات في الثانية." },
-          { q: "العلاقة العامة للموجات هي:", opts: ["ع = ل × ن", "ق = ك ÷ جـ", "جـ = ت ÷ م", "ط = ق + ف"], ans: 0, exp: "السرعة = الطول الموجي × التردد." },
-          { q: "الموجات الصوتية في الهواء موجات:", opts: ["مستعرضة", "طولية", "كهرومغناطيسية فقط", "ساكنة"], ans: 1, exp: "تتكون من تضاغطات وتخلخلات." },
-          { q: "يحدث الحث الكهرومغناطيسي نتيجة:", opts: ["تغيّر الفيض المغناطيسي مع الزمن", "ثبات الشحنات", "تبريد السلك", "زيادة المقاومة"], ans: 0, exp: "التغيّر المغناطيسي يولّد قوة دافعة مستحثة." }
+        mcq: [
+          ["الإزاحة كمية:", ["قياسية", "متجهة", "زمنية", "ثابتة"], 1, "الإزاحة لها مقدار واتجاه من البداية للنهاية.", "الحركة والكميات الفيزيائية (تقريباً ص 11)"],
+          ["في ق = ك × جـ بثبات ق، زيادة ك:", ["تزيد جـ", "تقلل جـ", "تثبت ك", "تلغي الجاذبية"], 1, "العلاقة عكسية بين الكتلة والعجلة عند ثبات القوة.", "قوانين نيوتن (تقريباً ص 29)"],
+          ["وحدة القوة:", ["الجول", "النيوتن", "الأوم", "الواط"], 1, "النيوتن هو الوحدة الدولية للقوة.", "الوحدات الدولية (تقريباً ص 30)"],
+          ["حفظ الطاقة يعني:", ["تفنى", "تتحول من صورة لأخرى", "تُخلق", "تساوي السرعة"], 1, "المجموع الكلي للطاقة يظل محفوظاً في نظام معزول.", "الشغل والطاقة (تقريباً ص 48)"],
+          ["في قانون أوم بثبات م، زيادة جـ:", ["تقلل ت", "تزيد ت", "توقف ت", "تغير الوحدة"], 1, "التيار يتناسب طردياً مع فرق الجهد.", "التيار وقانون أوم (تقريباً ص 72)"],
+          ["مقاومات على التوالي:", ["أصغر من الأصغر", "مجموعها", "الجهد ثابت", "صفر"], 1, "في التوالي تُجمع المقاومات.", "توصيل المقاومات (تقريباً ص 79)"],
+          ["وحدة التردد:", ["هرتز (Hz)", "أمبير", "فولت", "متر"], 0, "التردد يُقاس بالهرتز.", "الموجات والاهتزازات (تقريباً ص 104)"]
+        ],
+        essays: [
+          ["اشرح الفرق بين الإزاحة والمسافة ببساطة.", "الإزاحة متجهة من البداية للنهاية، والمسافة مسار كلي قياسي.", "الميكانيكا (تقريباً ص 12)"],
+          ["كيف يتغير التيار في قانون أوم عند ثبات المقاومة وزيادة الجهد؟", "يزداد التيار طردياً مع فرق الجهد.", "الكهرباء التيارية (تقريباً ص 73)"],
+          ["ما شرط توليد تيار مستحث في ملف بالحث الكهرومغناطيسي؟", "تغيّر الفيض المغناطيسي مع الزمن.", "الحث الكهرومغناطيسي (تقريباً ص 94)"]
         ]
       },
       chemistry: {
         title: "الكيمياء",
-        questions: [
-          { q: "في الذرة المتعادلة، العدد الذري يساوي:", opts: ["عدد النيوترونات فقط", "عدد البروتونات والإلكترونات", "الكتلة المولية", "رقم الدورة فقط"], ans: 1, exp: "البروتونات الموجبة تساوي الإلكترونات السالبة." },
-          { q: "تُحدد الخواص الكيميائية للعنصر أساساً بواسطة:", opts: ["إلكترونات التكافؤ", "النيوترونات", "الضغط الجوي", "اللون"], ans: 0, exp: "إلكترونات الغلاف الأخير تتحكم في التفاعل." },
-          { q: "تنشأ الرابطة الأيونية غالباً نتيجة:", opts: ["انتقال الإلكترونات وتجاذب الأيونات", "تداخل الأنوية", "انقسام الذرة", "تبخر الماء"], ans: 0, exp: "تحدث عادة بين فلز ولافلز." },
-          { q: "تنشأ الرابطة التساهمية عبر:", opts: ["مشاركة أزواج الإلكترونات", "فقدان النيوترونات", "تغير الكثافة", "الترشيح"], ans: 0, exp: "تتشارك الذرات الإلكترونات للوصول للاستقرار." },
-          { q: "الخطوة الأولى قبل الحسابات المولية في التفاعل هي:", opts: ["وزن المعادلة الكيميائية", "تغيير الوحدة", "حذف النواتج", "رفع الحرارة"], ans: 0, exp: "النسب المولية تُؤخذ من معادلة موزونة." },
-          { q: "زيادة درجة الحرارة تزيد سرعة التفاعل لأنها:", opts: ["تزيد طاقة الجسيمات والتصادمات الفعالة", "تقلل مساحة السطح", "تلغي المتفاعلات", "توقف الاتزان"], ans: 0, exp: "يرتفع احتمال تجاوز طاقة التنشيط." },
-          { q: "دور العامل الحفاز في التفاعل:", opts: ["يقلل طاقة التنشيط دون أن يُستهلك", "يزيد كتلة النواتج", "يغيّر نوع الذرات", "يمنع التفاعل العكسي"], ans: 0, exp: "يسرّع الوصول للاتزان ولا يغيّر موضعه." },
-          { q: "عند الاتزان الكيميائي الديناميكي:", opts: ["تتوقف التفاعلات", "تتساوى سرعة الطردي والعكسي", "تنعدم المتفاعلات", "تختفي النواتج"], ans: 1, exp: "تثبت التركيزات مع استمرار الحركة." },
-          { q: "طحن مادة صلبة يزيد سرعة التفاعل بسبب زيادة:", opts: ["مساحة السطح المعرضة للتصادم", "العدد الذري", "الكتلة المولية", "الضغط السالب"], ans: 0, exp: "اتساع التلامس يرفع فرص التصادم." },
-          { q: "قانون حفظ الكتلة يعني أن:", opts: ["كتلة المتفاعلات = كتلة النواتج في نظام مغلق", "الغازات بلا كتلة", "الذرات تفنى", "الوزن ثابت دائماً"], ans: 0, exp: "الكتلة لا تُفقد في التفاعل المغلق." }
+        mcq: [
+          ["العدد الذري في ذرة متعادلة:", ["النيوترونات", "البروتونات والإلكترونات", "الكتلة", "الدورة"], 1, "البروتونات الموجبة تساوي الإلكترونات السالبة.", "بنية الذرة (تقريباً ص 14)"],
+          ["المتحكم في التفاعل:", ["إلكترونات التكافؤ", "النيوترونات", "الضغط", "اللون"], 0, "إلكترونات الغلاف الأخير تحدد السلوك الكيميائي.", "التوزيع الإلكتروني (تقريباً ص 21)"],
+          ["الرابطة الأيونية:", ["انتقال إلكترونات", "تداخل أنوية", "انقسام", "تبخر"], 0, "تنشأ بانتقال الإلكترونات وتجاذب الأيونات.", "الروابط الكيميائية (تقريباً ص 35)"],
+          ["الرابطة التساهمية:", ["مشاركة إلكترونات", "فقد نيوترونات", "كثافة", "ترشيح"], 0, "تتشكل بمشاركة أزواج الإلكترونات.", "الروابط الكيميائية (تقريباً ص 38)"],
+          ["قبل الحسابات المولية:", ["وزن المعادلة", "تغيير الوحدة", "حذف النواتج", "التسخين"], 0, "النسب المولية تُؤخذ من معادلة موزونة.", "الحسابات الكيميائية (تقريباً ص 54)"],
+          ["رفع الحرارة يسرّع التفاعل لـ:", ["زيادة التصادمات الفعالة", "تقليل السطح", "إلغاء المواد", "إيقاف الاتزان"], 0, "يرتفع احتمال تجاوز طاقة التنشيط.", "سرعة التفاعل (تقريباً ص 82)"],
+          ["العامل الحفاز:", ["يقلل طاقة التنشيط", "يزيد الكتلة", "يغير الذرات", "يمنع العكسي"], 0, "يسرّع التفاعل دون أن يُستهلك.", "العوامل الحفازة (تقريباً ص 87)"]
+        ],
+        essays: [
+          ["لماذا نوزن المعادلة الكيميائية قبل الحسابات المولية؟", "لتحقيق حفظ الكتلة واستخراج النسب المولية الصحيحة.", "المعادلات الكيميائية (تقريباً ص 53)"],
+          ["كيف يؤثر طحن المادة الصلبة في سرعة التفاعل؟", "يزيد مساحة السطح المعرضة للتصادم.", "سرعة التفاعل (تقريباً ص 84)"],
+          ["ما المقصود بالاتزان الكيميائي الديناميكي؟", "تساوي سرعة التفاعل الطردي والعكسي مع ثبوت التركيزات.", "الاتزان الكيميائي (تقريباً ص 96)"]
         ]
       },
       ai: {
-        title: "البرمجة والذكاء الاصطناعي (AI Programming)",
-        questions: [
-          { q: "الدورة الأساسية لأي برنامج هي:", opts: ["مدخلات ← معالجة ← مخرجات", "تنسيق ← ألوان ← نشر", "حفظ ← حذف ← إغلاق", "رسم ← طباعة ← شحن"], ans: 0, exp: "كل خوارزمية تستقبل بيانات وتعالجها وتخرج نتيجة." },
-          { q: "المتغير في البرمجة يُستخدم لـ:", opts: ["تخزين قيمة يمكن تغيرها", "إيقاف المتصفح", "حذف الملفات", "تغيير اسم النظام"], ans: 0, exp: "المتغير عنوان في الذاكرة يحمل بيانات." },
-          { q: "تُستخدم الجملة الشرطية (if / else) لـ:", opts: ["اتخاذ قرار حسب تحقق الشرط", "تنسيق الخط", "إنشاء قاعدة بيانات", "ضغط الصور"], ans: 0, exp: "تتحكم في مسار التنفيذ." },
-          { q: "الخطر الشائع في حلقة (while) غير المنضبطة هو:", opts: ["Infinite Loop", "Syntax Color", "CSS Grid", "DNS"], ans: 0, exp: "يجب وجود شرط أو تحديث يوقف الحلقة." },
-          { q: "فائدة الدوال (Functions):", opts: ["إعادة الاستخدام وتنظيم الكود", "زيادة التكرار", "إخفاء الأخطاء", "تعطيل الذاكرة"], ans: 0, exp: "تقلل التكرار وتسهّل الصيانة." },
-          { q: "في تطوير الويب، المسؤول عن الشكل والألوان هو:", opts: ["CSS", "SQL", "BIOS", "FTP"], ans: 0, exp: "HTML للهيكل، CSS للتنسيق، JS للتفاعل." },
-          { q: "الفرق الجوهري في تعلّم الآلة (Machine Learning) أنه:", opts: ["يتعلم أنماطاً من البيانات بدلاً من كتابة كل قاعدة يدوياً", "لا يحتاج بيانات", "يعمل بلا معالج", "يحفظ الألوان فقط"], ans: 0, exp: "النموذج يتدرب على أمثلة." },
-          { q: "إذا كانت بيانات التدريب متحيزة أو ناقصة فإن النتيجة:", opts: ["تكون عرضة للتحيز والخطأ", "تصبح مثالية دائماً", "تُلغى الخوارزمية", "تزيد سرعة الإنترنت"], ans: 0, exp: "جودة البيانات تحدد جودة المخرجات." },
-          { q: "نختبر النموذج على بيانات جديدة لم يرها أثناء التدريب لقياس:", opts: ["قدرته على التعميم", "حجم الشاشة", "لون الواجهة", "عدد الأسطر"], ans: 0, exp: "نتأكد أنه فهم النمط ولم يحفظ فقط." },
-          { q: "من مبادئ الاستخدام المسؤول للذكاء الاصطناعي:", opts: ["المراجعة البشرية وحماية الخصوصية", "الاعتماد الأعمى", "نشر البيانات الحساسة", "تجاهل الأخطاء"], ans: 0, exp: "التحقق والأمان جزء أساسي." }
+        title: "البرمجة AI",
+        mcq: [
+          ["دورة البرنامج:", ["مدخلات←معالجة←مخرجات", "تنسيق", "حذف", "طباعة"], 0, "كل خوارزمية تستقبل مدخلات وتعالجها وتخرج نتيجة.", "أساسيات الخوارزميات (تقريباً ص 9)"],
+          ["المتغير يخزن:", ["قيمة قابلة للتغيير", "المتصفح", "الملفات", "النظام"], 0, "المتغير خانة في الذاكرة قابلة للتحديث.", "المتغيرات والبيانات (تقريباً ص 18)"],
+          ["if / else لـ:", ["اتخاذ قرار", "الخط", "البيانات", "الصور"], 0, "تتحكم في مسار التنفيذ حسب الشرط.", "الجمل الشرطية (تقريباً ص 27)"],
+          ["خطر while غير المنضبطة:", ["Infinite Loop", "CSS Grid", "DNS", "HTML"], 0, "عدم تحديث الشرط يسبب حلقة لا نهائية.", "الحلقات التكرارية (تقريباً ص 34)"],
+          ["فائدة الدوال:", ["إعادة الاستخدام", "التكرار", "إخفاء الأخطاء", "تعطيل الذاكرة"], 0, "تقلل التكرار وتسهّل الصيانة.", "الدوال (تقريباً ص 43)"],
+          ["المسؤول عن الشكل:", ["CSS", "SQL", "BIOS", "FTP"], 0, "CSS مسؤولة عن التنسيق والمظهر.", "أساسيات الويب (تقريباً ص 56)"],
+          ["تعلّم الآلة يعتمد على:", ["تعلم أنماط من البيانات", "بلا بيانات", "بلا معالج", "الألوان"], 0, "يتدرب النموذج على بيانات وأمثلة.", "مقدمة تعلّم الآلة (تقريباً ص 78)"]
+        ],
+        essays: [
+          ["ما الفرق بين البرمجة التقليدية وتعلّم الآلة؟", "التقليدية تعتمد على قواعد مكتوبة يدوياً، وتعلّم الآلة يستنتج الأنماط من البيانات.", "الذكاء الاصطناعي (تقريباً ص 79)"],
+          ["لماذا نختبر النموذج على بيانات جديدة لم يرها في التدريب؟", "لقياس قدرته على التعميم ومنع الحفظ فقط.", "تقييم النماذج (تقريباً ص 86)"],
+          ["اذكر مبدأين للاستخدام المسؤول للذكاء الاصطناعي.", "المراجعة البشرية وحماية الخصوصية.", "أخلاقيات الذكاء الاصطناعي (تقريباً ص 95)"]
         ]
       },
       psychology: {
         title: "علم النفس",
-        questions: [
-          { q: "العملية التي تعطي معنى للمثير بعد استقباله هي:", opts: ["الإدراك", "النسيان", "الجمود", "التنفس"], ans: 0, exp: "الإحساس استقبال خام، والإدراك تفسير ومعنى." },
-          { q: "تركيز الوعي على مثير محدد وتصفية الباقي يُسمى:", opts: ["الانتباه", "التخيل", "الهلوسة", "النوم العميق"], ans: 0, exp: "الانتباه بوابة الإدراك والذاكرة." },
-          { q: "مراحل الذاكرة بالترتيب الصحيح:", opts: ["تشفير ← تخزين ← استرجاع", "استرجاع ← نسيان ← تشفير", "تخزين ← حذف ← إدراك", "إحساس ← نوم ← حلم"], ans: 0, exp: "تحويل المعلومة ثم حفظها ثم استدعاؤها." },
-          { q: "التعلم الشرطي الإجرائي يعتمد أساساً على:", opts: ["نتائج السلوك (تعزيز أو عقاب)", "المناخ", "حجم الدماغ فقط", "الوراثة وحدها"], ans: 0, exp: "التعزيز يقوّي احتمال تكرار السلوك." },
-          { q: "القوة الداخلية التي تحرك السلوك وتوجهه لهدف هي:", opts: ["الدافع", "الانعكاس", "التشتت", "الجمود"], ans: 0, exp: "الدوافع قد تكون فسيولوجية أو نفسية." },
-          { q: "التوافق النفسي يعني:", opts: ["المرونة في تلبية الحاجات والتعامل مع الواقع", "تجاهل المشكلات", "العزلة الدائمة", "إنكار الانفعال"], ans: 0, exp: "توازن بين الذات والبيئة." },
-          { q: "من أسباب النسيان المعرفية:", opts: ["التداخل وضعف التثبيت", "زيادة الفهم", "المراجعة المنظمة", "الربط بالمعنى"], ans: 0, exp: "تزاحم المعلومات أو قلة الاسترجاع يضعف التذكر." },
-          { q: "تنظيم الانفعال يعني:", opts: ["فهم الشعور وتوجيه السلوك بوعي", "كبت كل المشاعر للأبد", "الغضب العشوائي", "إهمال النوم"], ans: 0, exp: "التحكم الواعي أصح من الكبت أو الانفجار." },
-          { q: "الحيل الدفاعية النفسية تعمل غالباً كـ:", opts: ["تخفيف مؤقت للقلق", "حل جذري دائم", "علاج دوائي", "قياس ذكاء"], ans: 0, exp: "تحمي الذات مؤقتاً لكن المواجهة أهم." },
-          { q: "التعلم بالملاحظة يحدث عبر:", opts: ["مراقبة نماذج وسلوك الآخرين", "الصدفة وحدها", "فقدان الذاكرة", "الحفظ بلا انتباه"], ans: 0, exp: "نتعلم أحياناً بمشاهدة غيرنا." }
+        mcq: [
+          ["إعطاء معنى للمثير:", ["الإدراك", "النسيان", "الجمود", "التنفس"], 0, "الإحساس استقبال خام، والإدراك تفسير ومعنى.", "العمليات المعرفية (تقريباً ص 16)"],
+          ["تركيز الوعي:", ["الانتباه", "التخيل", "الهلوسة", "النوم"], 0, "الانتباه يركز الوعي على مثير ويصفي الباقي.", "الانتباه (تقريباً ص 21)"],
+          ["مراحل الذاكرة:", ["تشفير←تخزين←استرجاع", "استرجاع←نسيان", "تخزين←حذف", "إحساس←حلم"], 0, "الترتيب الصحيح لمراحل الذاكرة.", "الذاكرة (تقريباً ص 33)"],
+          ["الشرطي الإجرائي يعتمد على:", ["نتائج السلوك", "المناخ", "الدماغ فقط", "الوراثة"], 0, "التعزيز يقوّي السلوك والعقاب يضعفه.", "التعلم (تقريباً ص 54)"],
+          ["قوة تحرك السلوك:", ["الدافع", "الانعكاس", "التشتت", "الجمود"], 0, "الدافع يوجه السلوك نحو هدف.", "الدوافع (تقريباً ص 68)"],
+          ["التوافق النفسي:", ["مرونة مع الواقع", "تجاهل", "عزلة", "إنكار"], 0, "التوازن بين الحاجات والواقع.", "الصحة النفسية (تقريباً ص 89)"],
+          ["من أسباب النسيان:", ["التداخل", "الفهم", "المراجعة", "الربط"], 0, "تزاحم المعلومات يضعف الاسترجاع.", "النسيان (تقريباً ص 38)"]
+        ],
+        essays: [
+          ["فرّق بين الإحساس والإدراك بمثال مبسط.", "الإحساس استقبال خام للمثير، والإدراك تفسيره وإعطاؤه معنى.", "العمليات المعرفية (تقريباً ص 17)"],
+          ["ما الفرق بين التعزيز والعقاب في التعلم الإجرائي؟", "التعزيز يقوّي احتمال تكرار السلوك، والعقاب يضعفه.", "نظريات التعلم (تقريباً ص 55)"],
+          ["لماذا لا تكفي الحيل الدفاعية وحدها لمواجهة الضغوط؟", "لأنها تخفف القلق مؤقتاً دون حل المشكلة جذرياً.", "التوافق والضغوط (تقريباً ص 93)"]
         ]
       },
       business: {
         title: "إدارة الأعمال",
-        questions: [
-          { q: "الكفاءة (Efficiency) تعني أساساً:", opts: ["أداء العمل بأقل موارد وهدر (الوسيلة)", "تغيير الهدف كل يوم", "زيادة التكلفة", "إلغاء الرقابة"], ans: 0, exp: "الكفاءة تركز على حسن استخدام الموارد." },
-          { q: "الفاعلية (Effectiveness) تعني:", opts: ["تحقيق الهدف المطلوب فعلاً", "تأجيل القرار", "تقليل الجودة", "إهمال العملاء"], ans: 0, exp: "الفاعلية تقيس الوصول للنتيجة." },
-          { q: "الوظيفة الإدارية التي تحدد الأهداف والخطط مسبقاً هي:", opts: ["التخطيط", "الرقابة", "التوجيه", "التوظيف فقط"], ans: 0, exp: "التخطيط يسبق التنفيذ والرقابة." },
-          { q: "توزيع المهام والصلاحيات والأقسام يمثل:", opts: ["التنظيم", "التسويق", "التصفية", "التحصيل"], ans: 0, exp: "التنظيم يحدد الهيكل والمسؤوليات." },
-          { q: "مقارنة الأداء الفعلي بالمعايير وتصحيح الانحرافات هي:", opts: ["الرقابة", "التخمين", "المجاملة", "التجميد"], ans: 0, exp: "الرقابة تغذية راجعة للتحسين." },
-          { q: "الإدارة العليا تركز غالباً على:", opts: ["السياسات والقرارات الاستراتيجية طويلة المدى", "التشغيل اليومي المباشر", "صيانة الآلات", "الجرد فقط"], ans: 0, exp: "تتطلب مهارات فكرية عالية." },
-          { q: "من عناصر البيئة الخارجية للمنظمة:", opts: ["القوانين والمنافسون والتضخم", "اللائحة الداخلية", "مزاج الموظف", "رقم الغرفة"], ans: 0, exp: "عوامل خارج السيطرة المباشرة." },
-          { q: "الخطوة الأولى في اتخاذ القرار السليم:", opts: ["تحديد المشكلة بدقة", "تجاهل البدائل", "إلغاء البيانات", "التنفيذ الأعمى"], ans: 0, exp: "تشخيص المشكلة يسبق الحل." },
-          { q: "التوجيه الإداري يعتمد أساساً على:", opts: ["القيادة والتحفيز والتواصل", "إخفاء المعلومات", "منع الاجتماعات", "تجميد الرواتب"], ans: 0, exp: "تحريك الأفراد نحو الهدف." },
-          { q: "إذا أنتج مصنع بوفرة لكن بجودة مرفوضة فلديه:", opts: ["مشكلة في الفاعلية", "فائض في السيولة", "غياب للتخطيط", "لا شيء"], ans: 0, exp: "لم يتحقق الهدف المطلوب بجودة." }
+        mcq: [
+          ["الكفاءة تعني:", ["أقل موارد وهدر", "تغيير الهدف", "زيادة التكلفة", "إلغاء الرقابة"], 0, "الكفاءة تركز على حسن استخدام الموارد.", "مدخل الإدارة (تقريباً ص 12)"],
+          ["الفاعلية تعني:", ["تحقيق الهدف", "تأجيل", "تقليل الجودة", "إهمال"], 0, "الفاعلية تقيس الوصول للنتيجة المطلوبة.", "مدخل الإدارة (تقريباً ص 13)"],
+          ["تحديد الأهداف والخطط:", ["التخطيط", "الرقابة", "التوجيه", "التوظيف"], 0, "التخطيط يحدد المسار مسبقاً.", "الوظائف الإدارية (تقريباً ص 24)"],
+          ["توزيع المهام والهيكل:", ["التنظيم", "التسويق", "التصفية", "التحصيل"], 0, "التنظيم يوزع الصلاحيات والمسؤوليات.", "الوظائف الإدارية (تقريباً ص 28)"],
+          ["مقارنة الأداء بالمعايير:", ["الرقابة", "التخمين", "المجاملة", "التجميد"], 0, "الرقابة تغذية راجعة لتصحيح الانحراف.", "الوظائف الإدارية (تقريباً ص 35)"],
+          ["الإدارة العليا تركز على:", ["السياسات طويلة المدى", "التشغيل اليومي", "الصيانة", "الجرد"], 0, "تحتاج مهارات فكرية عالية.", "المستويات الإدارية (تقريباً ص 46)"],
+          ["من البيئة الخارجية:", ["القوانين والمنافسون", "اللائحة", "المزاج", "الغرفة"], 0, "عوامل خارج السيطرة المباشرة.", "البيئة التنظيمية (تقريباً ص 62)"]
+        ],
+        essays: [
+          ["فرّق بين الكفاءة والفاعلية في جملة واحدة.", "الكفاءة حسن استخدام الموارد، والفاعلية تحقيق الهدف المطلوب.", "مدخل الإدارة (تقريباً ص 13)"],
+          ["لماذا تُعد الرقابة تغذية راجعة؟", "لأنها تكشف الانحرافات وتُستخدم لتحسين التخطيط القادم.", "الرقابة (تقريباً ص 36)"],
+          ["اذكر فرقاً بين البيئة الداخلية والبيئة الخارجية.", "الداخلية يمكن التحكم فيها نسبياً، والخارجية تتطلب التكيف.", "البيئة التنظيمية (تقريباً ص 63)"]
         ]
       },
       accounting: {
         title: "المحاسبة",
-        questions: [
-          { q: "المعادلة المحاسبية الأساسية هي:", opts: ["الأصول = الالتزامات + حقوق الملكية", "الإيرادات = الأصول فقط", "المصروفات = رأس المال", "النقدية = الديون"], ans: 0, exp: "يجب أن تظل المعادلة متوازنة دائماً." },
-          { q: "طبيعة حساب الأصول والمصروفات:", opts: ["مدين", "دائن", "متغير بلا قاعدة", "معدوم"], ans: 0, exp: "تزيد في الجانب المدين وتنقص في الدائن." },
-          { q: "طبيعة حساب الالتزامات وحقوق الملكية والإيرادات:", opts: ["دائن", "مدين", "خسارة دائمة", "معلق"], ans: 0, exp: "تزيد في الجانب الدائن." },
-          { q: "عند دفع إيجار 5,000 نقداً يكون القيد:", opts: ["من حـ/ مصروف الإيجار إلى حـ/ الخزينة", "من حـ/ الخزينة إلى حـ/ الإيرادات", "من حـ/ رأس المال إلى حـ/ البنك", "لا يوجد قيد"], ans: 0, exp: "المصروف زاد (مدين) والخزينة قلت (دائن)." },
-          { q: "سجل يُسجل فيه العمليات زمنياً أولاً بأول في صورة قيود:", opts: ["دفتر اليومية", "قائمة الدخل", "الميزانية", "كشف المرتبات"], ans: 0, exp: "اليومية هي سجل التسجيل الأول." },
-          { q: "تُرحّل القيود لحسابات مستقلة على شكل حرف T في:", opts: ["دفتر الأستاذ", "دفتر الشيكات", "الفاتورة", "الإشعار"], ans: 0, exp: "الأستاذ يحدد رصيد كل حساب." },
-          { q: "قائمة الدخل تقيس نتيجة النشاط عبر:", opts: ["الإيرادات - المصروفات", "الأصول - الخصوم", "النقدية - القروض", "الأسهم - السندات"], ans: 0, exp: "تحدد صافي الربح أو الخسارة." },
-          { q: "توازن ميزان المراجعة يعني:", opts: ["تساوي مجموع المدين والدائن للأرصدة/المجاميع", "عدم وجود أي خطأ إطلاقاً", "تحقيق ربح مؤكد", "إغلاق الشركة"], ans: 0, exp: "قد تبقى بعض الأخطاء الفنية رغم التوازن." },
-          { q: "المصروف المستحق هو:", opts: ["خدمة استفدنا منها ولم تُدفع بعد", "إيراد محصّل مقدماً", "أصل ثابت", "رأس مال"], ans: 0, exp: "يزيد المصروف ويزيد التزاماً مستحقاً." },
-          { q: "تُعد قائمة المركز المالي لتوضيح الوضع المالي:", opts: ["في تاريخ محدد", "خلال 10 سنوات قادمة", "بلا أرقام", "للمنافسين فقط"], ans: 0, exp: "لقطة لحظية للأصول والالتزامات وحقوق الملكية." }
+        mcq: [
+          ["المعادلة المحاسبية:", ["الأصول = الالتزامات + حقوق الملكية", "الإيرادات = الأصول", "المصروفات = رأس المال", "النقدية = الديون"], 0, "يجب أن تظل المعادلة متوازنة دائماً.", "المعادلة المحاسبية (تقريباً ص 15)"],
+          ["طبيعة الأصول والمصروفات:", ["مدين", "دائن", "متغير", "معدوم"], 0, "تزيد في الجانب المدين وتنقص في الدائن.", "القيد المزدوج (تقريباً ص 28)"],
+          ["طبيعة الالتزامات والإيرادات:", ["دائن", "مدين", "خسارة", "معلق"], 0, "تزيد في الجانب الدائن.", "القيد المزدوج (تقريباً ص 29)"],
+          ["دفع إيجار نقداً:", ["من حـ/ الإيجار إلى حـ/ الخزينة", "من الخزينة للإيرادات", "رأس المال", "لا قيد"], 0, "المصروف زاد (مدين) والخزينة قلت (دائن).", "دفتر اليومية (تقريباً ص 39)"],
+          ["التسجيل الزمني الأول:", ["دفتر اليومية", "قائمة الدخل", "الميزانية", "المرتبات"], 0, "اليومية تسجل العمليات أولاً بأول.", "دفتر اليومية (تقريباً ص 37)"],
+          ["الترحيل لحسابات T:", ["دفتر الأستاذ", "الشيكات", "الفاتورة", "الإشعار"], 0, "الأستاذ يحدد رصيد كل حساب.", "دفتر الأستاذ (تقريباً ص 52)"],
+          ["قائمة الدخل تقيس:", ["الإيرادات - المصروفات", "الأصول - الخصوم", "النقدية", "الأسهم"], 0, "تحدد صافي الربح أو الخسارة.", "القوائم المالية (تقريباً ص 88)"]
+        ],
+        essays: [
+          ["اكتب قيد دفع إيجار 5,000 نقداً مع توضيح السبب.", "من حـ/ مصروف الإيجار 5,000 إلى حـ/ الخزينة 5,000 (مصروف زاد وأصل قل).", "اليومية العامة (تقريباً ص 40)"],
+          ["ما الفرق بين دفتر اليومية ودفتر الأستاذ؟", "اليومية تسجل العمليات زمنياً، والأستاذ يرحّلها لمعرفة رصيد كل حساب.", "الدورة المحاسبية (تقريباً ص 53)"],
+          ["لماذا لا يضمن توازن ميزان المراجعة خلو السجلات من الأخطاء؟", "لأن بعض الأخطاء الفنية مثل حذف قيد كامل لا تؤثر على التوازن.", "ميزان المراجعة (تقريباً ص 67)"]
         ]
       }
     };
 
-    const keys = Object.keys(EXAMS);
-    let current = keys[0];
-    const navEl = document.getElementById("subjectNav");
-    const boxEl = document.getElementById("examBox");
+    const eKeys = Object.keys(EXAMS);
+    let curExam = eKeys[0];
+    const nav = document.getElementById("examNav");
+    const box = document.getElementById("examContent");
+    const lockBanner = document.getElementById("lockBanner");
 
-    function renderNav() {
-      navEl.innerHTML = "";
-      keys.forEach((k) => {
-        const btn = document.createElement("button");
-        btn.textContent = EXAMS[k].title;
-        if (k === current) btn.classList.add("active");
-        btn.onclick = () => { current = k; renderNav(); renderExam(); };
-        navEl.appendChild(btn);
+    function getSavedSubmission(key) {
+      try {
+        const raw = localStorage.getItem(STORAGE_PREFIX + key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveSubmission(key, payload) {
+      try {
+        localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function drawNav() {
+      nav.innerHTML = "";
+      eKeys.forEach((k) => {
+        const b = document.createElement("button");
+        const saved = getSavedSubmission(k);
+        b.textContent = saved ? `${EXAMS[k].title} (${saved.score}/10)` : EXAMS[k].title;
+        if (k === curExam) b.classList.add("active");
+        b.onclick = () => { curExam = k; drawNav(); drawExam(); };
+        nav.appendChild(b);
       });
     }
 
-    function renderExam() {
-      const exam = EXAMS[current];
-      let html = `
-        <div class="exam-header">
-          <h2>امتحان ${exam.title} (10 أسئلة)</h2>
-          <div class="score-badge" id="scoreBadge">الدرجة: — / 10</div>
-        </div>
-      `;
-      exam.questions.forEach((item, idx) => {
-        html += `<div class="q-item"><div class="q-title">${idx + 1}. ${item.q}</div><div class="opts">`;
-        item.opts.forEach((opt, oIdx) => {
-          html += `
-            <label class="opt">
-              <input type="radio" name="q_${current}_${idx}" value="${oIdx}" />
-              <span>${opt}</span>
-            </label>
-          `;
+    function drawExam() {
+      const ex = EXAMS[curExam];
+      const saved = getSavedSubmission(curExam);
+      const isLocked = Boolean(saved);
+
+      lockBanner.style.display = isLocked ? "block" : "none";
+
+      let html = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+        <strong>امتحان ${ex.title} (7 اختياري + 3 مقالي = 10 درجات)</strong>
+        <span class="score" id="scoreTxt">الدرجة: ${isLocked ? saved.score : "—"} / 10</span>
+      </div>`;
+
+      if (isLocked) {
+        ex.mcq.forEach(([q, opts, ans, exp, ref], i) => {
+          const chosenIdx = saved.mcqAnswers[i];
+          const isOk = chosenIdx === ans;
+          const chosenTxt = chosenIdx === null || chosenIdx === undefined ? "لم يتم الاختيار" : `${LETTERS[chosenIdx]} — ${opts[chosenIdx]}`;
+          const rightTxt = `${LETTERS[ans]} — ${opts[ans]}`;
+          html += `<div class="q-item">
+            <div class="q-title"><span class="q-meta">اختياري</span>${i + 1}. ${q}</div>
+            <div class="review-box ${isOk ? "ok" : "bad"}">
+              <div class="review-row">إجابتك: <span class="${isOk ? "tag-ok" : "tag-bad"}">${chosenTxt}</span></div>
+              <div class="review-row">الإجابة الصحيحة: <span class="tag-ok">${rightTxt}</span></div>
+              <div class="review-row"><strong>السبب:</strong> ${exp}</div>
+              <div class="ref-note">المرجع: كتاب الوزارة — ${ref}</div>
+            </div>
+          </div>`;
         });
-        html += `</div><div class="explain" id="exp_${idx}"><strong>الإجابة الصحيحة:</strong> ${item.opts[item.ans]} — ${item.exp}</div></div>`;
+
+        ex.essays.forEach(([q, modelAns, ref], i) => {
+          const ansTxt = (saved.essayAnswers[i] || "").trim();
+          const isOk = ansTxt.length >= 12;
+          html += `<div class="q-item">
+            <div class="q-title"><span class="q-meta essay">مقالي</span>${i + 8}. ${q}</div>
+            <div class="review-box ${isOk ? "ok" : "bad"}">
+              <div class="review-row">إجابتك: ${ansTxt || "لم تُكتب إجابة"}</div>
+              <div class="review-row"><strong>الإجابة النموذجية:</strong> <span class="tag-ok">${modelAns}</span></div>
+              <div class="ref-note">المرجع: كتاب الوزارة — ${ref}</div>
+            </div>
+          </div>`;
+        });
+        box.innerHTML = html;
+        return;
+      }
+
+      ex.mcq.forEach(([q, opts], i) => {
+        html += `<div class="q-item">
+          <div class="q-title"><span class="q-meta">اختياري</span>${i + 1}. ${q}</div>
+          <div class="opts">`;
+        opts.forEach((o, oi) => {
+          html += `<label class="opt">
+            <input type="radio" name="mcq_${curExam}_${i}" value="${oi}" />
+            <span><strong>${LETTERS[oi]}.</strong> ${o}</span>
+          </label>`;
+        });
+        html += `</div></div>`;
       });
-      html += `
-        <div class="actions">
-          <button class="btn-primary" onclick="gradeExam()">تصحيح الامتحان</button>
-          <button class="btn-secondary" onclick="renderExam()">إعادة المحاولة</button>
-        </div>
-      `;
-      boxEl.innerHTML = html;
+
+      ex.essays.forEach(([q], i) => {
+        html += `<div class="q-item">
+          <div class="q-title"><span class="q-meta essay">مقالي</span>${i + 8}. ${q}</div>
+          <textarea class="essay-input" id="essay_${curExam}_${i}" placeholder="اكتب إجابتك هنا..."></textarea>
+        </div>`;
+      });
+
+      html += `<div class="btn-row">
+        <button class="green" onclick="submitAndLockExam()">تصحيح وتسليم نهائي</button>
+      </div>`;
+
+      box.innerHTML = html;
     }
 
-    window.gradeExam = function() {
-      const exam = EXAMS[current];
+    window.submitAndLockExam = () => {
+      if (getSavedSubmission(curExam)) return;
+      const ex = EXAMS[curExam];
       let score = 0;
-      exam.questions.forEach((item, idx) => {
-        const chosen = document.querySelector(`input[name="q_${current}_${idx}"]:checked`);
-        const expEl = document.getElementById(`exp_${idx}`);
-        expEl.style.display = "block";
-        if (chosen && Number(chosen.value) === item.ans) score++;
+      const mcqAnswers = [];
+      const essayAnswers = [];
+
+      ex.mcq.forEach(([, , ans], i) => {
+        const sel = document.querySelector(`input[name="mcq_${curExam}_${i}"]:checked`);
+        const val = sel ? Number(sel.value) : null;
+        mcqAnswers.push(val);
+        if (val === ans) score++;
       });
-      document.getElementById("scoreBadge").textContent = `الدرجة: ${score} / 10`;
+
+      ex.essays.forEach(([, ], i) => {
+        const ta = document.getElementById(`essay_${curExam}_${i}`);
+        const txt = (ta ? ta.value : "").trim();
+        essayAnswers.push(txt);
+        if (txt.length >= 12) score++;
+      });
+
+      saveSubmission(curExam, { score, mcqAnswers, essayAnswers, lockedAt: Date.now() });
+      drawNav();
+      drawExam();
     };
 
-    renderNav();
-    renderExam();
+    drawNav();
+    drawExam();
   </script>
 </body>
 </html>
