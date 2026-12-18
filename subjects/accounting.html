@@ -3,30 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المحاسبة — ملخصات تانية باكالوريا</title>
+  <title>المحاسبة — شرح الترم كاملاً</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       color: #f8fafc;
       min-height: 100vh;
-      line-height: 1.85;
-      padding-bottom: 60px;
+      line-height: 1.9;
+      padding-bottom: 65px;
       background-color: #070b14;
       background-image:
-        radial-gradient(circle at 14% 16%, rgba(249, 115, 22, 0.24), transparent 44%),
+        radial-gradient(circle at 14% 16%, rgba(249, 115, 22, 0.25), transparent 44%),
         radial-gradient(circle at 86% 20%, rgba(16, 185, 129, 0.2), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(37, 99, 235, 0.14), transparent 52%),
         linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
     .topbar {
       position: sticky;
       top: 0;
+      z-index: 40;
       background: rgba(10, 15, 28, 0.95);
       border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       padding: 12px 16px;
     }
     .topbar-inner {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -44,66 +46,225 @@
       font-size: 0.86rem;
       font-weight: bold;
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 22px 14px 0; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
     .hero {
-      background: rgba(15, 23, 42, 0.95);
+      background: linear-gradient(145deg, rgba(124, 45, 18, 0.45), rgba(15, 23, 42, 0.96));
       border: 1px solid rgba(251, 146, 60, 0.35);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
     }
-    .hero h1 { font-size: 1.4rem; color: #ffffff; margin-bottom: 6px; }
-    .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .card {
+    .hero h1 { font-size: 1.48rem; color: #ffffff; margin-bottom: 8px; }
+    .hero p { color: #cbd5e1; font-size: 0.94rem; }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .toc a {
+      text-decoration: none;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #fed7aa;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: bold;
+    }
+
+    .section-card {
       background: rgba(15, 23, 42, 0.95);
       border: 1px solid rgba(148, 163, 184, 0.22);
-      border-right: 4px solid #f97316;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
+      border-right: 5px solid #f97316;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
     }
-    .card.g { border-right-color: #10b981; }
-    .card.b { border-right-color: #3b82f6; }
-    .card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .card ul { padding-right: 20px; color: #e2e8f0; font-size: 0.92rem; }
-    .card li { margin-bottom: 6px; }
+    .section-card.g { border-right-color: #10b981; }
+    .section-card.b { border-right-color: #3b82f6; }
+    .section-card h2 {
+      font-size: 1.25rem;
+      color: #fdba74;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .lesson {
+      background: rgba(9, 13, 22, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .lesson h3 {
+      font-size: 1.05rem;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .lesson p {
+      color: #e2e8f0;
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+    }
+    .lesson ul {
+      padding-right: 22px;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .lesson li { margin-bottom: 7px; }
+
+    .example-box {
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #d1fae5;
+    }
+    .warn-box {
+      background: rgba(234, 88, 12, 0.14);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #fed7aa;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th { background: rgba(30, 41, 59, 0.9); color: #fdba74; }
+    td { color: #e2e8f0; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">المحاسبة — شرح تفصيلي ومبسط</div>
+      <div class="brand-sub">المحاسبة — شرح الترم كاملاً</div>
       <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>ملخص المحاسبة — المظهر الداكن</h1>
-      <p>شرح واضح للمعادلة المحاسبية والأصول والخصوم وحقوق الملكية والإيرادات والمصروفات والقوائم المالية.</p>
+      <h1>شرح المحاسبة — الترم كامل (بالتفصيل)</h1>
+      <p>شرح واضح ومباشر من الصفر للأساسيات، المعادلة المحاسبية، القيد المزدوج، دفتر اليومية والأستاذ، ميزان المراجعة، التسويات، والقوائم المالية.</p>
+      <div class="toc">
+        <a href="#basics">1. الأساسيات والمعادلة</a>
+        <a href="#cycle">2. القيد واليومية والأستاذ</a>
+        <a href="#statements">3. الميزان والتسويات والقوائم</a>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>المعادلة المحاسبية والمركز المالي</h2>
-      <ul>
-        <li>المعادلة المحاسبية الأساسية: <strong>الأصول = الالتزامات + حقوق الملكية</strong>.</li>
-        <li>الأصول هي الموارد التي تسيطر عليها المنشأة ويتوقع أن تحقق منفعة مستقبلية، والالتزامات ديون أو التزامات على المنشأة للغير، وحقوق الملكية هي صافي حق الملاك بعد خصم الالتزامات من الأصول.</li>
-      </ul>
+    <!-- 1. الأساسيات والمعادلة -->
+    <section class="section-card" id="basics">
+      <h2>أولاً: الأساسيات والمعادلة المحاسبية</h2>
+
+      <div class="lesson">
+        <h3>1. يعني إيه محاسبة؟ وليه بنسجل؟</h3>
+        <p>المحاسبة هي لغة البزنس: بتسجل العمليات المالية اللي بتحصل في الشركة، وتصنفها، وتلخصها في تقارير تساعد صاحب الشركة أو الإدارة ياخدوا قرارات صح (نكمل؟ نزود إنتاج؟ نقلل مصاريف؟).</p>
+        <ul>
+          <li><strong>الشخصية المعنوية المستقلة:</strong> حسابات الشركة منفصلة عن حسابات صاحبها الشخصية؛ فلوسك في جيبك حاجة ورأس مال الشركة حاجة تانية.</li>
+          <li><strong>الوحدة النقدية:</strong> بنسجل العمليات بعملة واحدة ثابتة عشان نعرف نجمع ونقارن.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>2. المعادلة المحاسبية الأساسية</h3>
+        <p>دي العمود الفقري للترم كله ولازم تفضل متوازنة بعد أي عملية: <strong>الأصول = الالتزامات + حقوق الملكية</strong>.</p>
+        <ul>
+          <li><strong>الأصول (Assets):</strong> كل حاجة بتملكها أو بتسيطر عليها الشركة وليها قيمة مستقبلية (نقدية، بنك، عملاء/مدينون، بضاعة/مخزون، سيارات، أجهزة).</li>
+          <li><strong>الالتزامات / الخصوم (Liabilities):</strong> ديون أو التزامات على الشركة للغير (موردون/دائنون، قروض، أوراق دفع).</li>
+          <li><strong>حقوق الملكية (Equity):</strong> حق أصحاب الشركة في صافي الأصول؛ وبتزيد برأس المال والإيرادات، وبتقل بالمسحوبات والمصروفات.</li>
+        </ul>
+        <div class="example-box">
+          <strong>مثال سريع:</strong> لو بدأت مشروع بـ 100,000 نقدية → الأصول = 100,000، وحقوق الملكية = 100,000. لو اشتريت أجهزة بـ 20,000 على الحساب → الأصول بقت 120,000، والالتزامات 20,000، وحقوق الملكية 100,000 (المعادلة لسه متوازنة).
+        </div>
+      </div>
     </section>
 
-    <section class="card g">
-      <h2>الإيرادات والمصروفات والنتيجة</h2>
-      <ul>
-        <li>الإيرادات تزيد حقوق الملكية نتيجة النشاط، والمصروفات تقلل حقوق الملكية نتيجة تشغيل النشاط.</li>
-        <li>الفرق بين الإيرادات والمصروفات يحدد صافي الربح (إذا زادت الإيرادات) أو صافي الخسارة (إذا زادت المصروفات).</li>
-      </ul>
+    <!-- 2. القيد واليومية والأستاذ -->
+    <section class="section-card g" id="cycle">
+      <h2>ثانياً: القيد المزدوج، اليومية، ودفتر الأستاذ</h2>
+
+      <div class="lesson">
+        <h3>3. طبيعة الحسابات (مدين ودائن)</h3>
+        <p>أسهل طريقة تحفظ بيها القيد المزدوج من غير لخبطة هي إنك تعرف <strong>طبيعة كل حساب</strong> (الجانب اللي بيزيد فيه)، ولو قل بيتعكس:</p>
+        <table>
+          <tr>
+            <th>نوع الحساب</th>
+            <th>طبيعته (لما يزيد)</th>
+            <th>لما يقل</th>
+          </tr>
+          <tr>
+            <td>الأصول والمصروفات والمسحوبات</td>
+            <td><strong>مدين (Dr)</strong></td>
+            <td>دائن (Cr)</td>
+          </tr>
+          <tr>
+            <td>الالتزامات وحقوق الملكية والإيرادات</td>
+            <td><strong>دائن (Cr)</strong></td>
+            <td>مدين (Dr)</td>
+          </tr>
+        </table>
+        <div class="warn-box">
+          <strong>قاعدة ذهبية:</strong> في أي قيد محاسبي لازم <strong>إجمالي المدين = إجمالي الدائن</strong>.
+        </div>
+      </div>
+
+      <div class="lesson">
+        <h3>4. دفتر اليومية ودفتر الأستاذ</h3>
+        <ul>
+          <li><strong>دفتر اليومية العامة:</strong> سجل زمني بنكتب فيه كل عملية أول بأول في صورة قيد (من حـ/ ... إلى حـ/ ...) مع شرح مختصر للعملية.</li>
+          <li><strong>دفتر الأستاذ العام:</strong> بننقل (نرحّل) كل عملية من اليومية لحسابها المستقل على شكل حرف <strong>T</strong> عشان نعرف رصيد كل حساب لوحده (الصندوق، البنك، المبيعات...).</li>
+        </ul>
+        <div class="example-box">
+          <strong>مثال قيد:</strong> دفعنا إيجار المحل 5,000 نقداً → الإيجار مصروف زاد (مدين)، والخزينة أصل قل (دائن).<br />
+          من حـ/ مصروف الإيجار 5,000 — إلى حـ/ الخزينة 5,000.
+        </div>
+      </div>
     </section>
 
-    <section class="card b">
-      <h2>القوائم المالية</h2>
-      <ul>
-        <li>تُعد القوائم المالية (مثل قائمة الدخل وقائمة المركز المالي) لتلخيص الأداء والوضع المالي ومساعدة الإدارة في اتخاذ القرار.</li>
-      </ul>
+    <!-- 3. الميزان والتسويات والقوائم -->
+    <section class="section-card b" id="statements">
+      <h2>ثالثاً: ميزان المراجعة، التسويات، والقوائم المالية</h2>
+
+      <div class="lesson">
+        <h3>5. ميزان المراجعة (Trial Balance)</h3>
+        <p>كشف بنجمّع فيه أرصدة أو مجاميع حسابات الأستاذ في نهاية الفترة عشان نتأكد إن <strong>مجموع الأرصدة المدينة = مجموع الأرصدة الدائنة</strong>. توازنه لا يعني غياب الأخطاء تماماً (مثلاً لو في قيد اتسجل مرتين أو اتنسى خالص)، لكنه أول فحص مهم.</p>
+      </div>
+
+      <div class="lesson">
+        <h3>6. التسويات الجردية (باختصار عملي)</h3>
+        <p>في نهاية الفترة المحاسبية بنراجع الأرقام قبل إعداد القوائم النهائية عشان كل فترة تاخد نصيبها الحقيقي من المصروفات والإيرادات:</p>
+        <ul>
+          <li><strong>مصروف مستحق:</strong> خدمة استفدنا منها ولسه ما دفعناش فلوسها (يزيد المصروف ويزيد التزام مستحق).</li>
+          <li><strong>مصروف مقدم:</strong> دفعنا فلوس مقدماً لفترات جاية (نفصل الجزء الخاص بالفترة الحالية عن الباقي).</li>
+          <li><strong>إيراد مستحق / مقدم:</strong> نفس الفكرة لكن مع الإيرادات (اللي يخص الفترة يدخل قائمة الدخل، والباقي يترحل).</li>
+          <li><strong>الإهلاك:</strong> توزيع تكلفة الأصل الثابت (زي سيارة أو جهاز) على عمره الإنتاجي بشكل منظم.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>7. القوائم المالية الأساسية</h3>
+        <ul>
+          <li><strong>قائمة الدخل:</strong> بتقيس نتيجة النشاط خلال فترة معينة: <strong>الإيرادات − المصروفات = صافي الربح (أو صافي الخسارة)</strong>.</li>
+          <li><strong>قائمة التغير في حقوق الملكية:</strong> بتربط رصيد أول المدة برأس المال الإضافي وصافي الربح/الخسارة والمسحوبات للوصول لرصيد آخر المدة.</li>
+          <li><strong>قائمة المركز المالي (الميزانية):</strong> صورة لحظية لوضع الشركة في تاريخ معين، ولازم تحقق: <strong>إجمالي الأصول = إجمالي الالتزامات + حقوق الملكية</strong>.</li>
+        </ul>
+      </div>
     </section>
   </main>
 </body>
