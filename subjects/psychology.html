@@ -3,75 +3,250 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>علم النفس — ملخصات تانية باكالوريا</title>
+  <title>علم النفس — شرح الترمين كاملين بالعامية</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.85; padding-bottom: 60px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.9;
+      padding-bottom: 65px;
       background-color: #070b14;
-      background-image: radial-gradient(circle at 14% 16%, rgba(168, 85, 247, 0.24), transparent 44%), radial-gradient(circle at 86% 20%, rgba(16, 185, 129, 0.2), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      -webkit-user-select: none; user-select: none;
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(168, 85, 247, 0.25), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(59, 130, 246, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(249, 115, 22, 0.14), transparent 52%),
+        linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
-    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 15, 28, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-    .back-btn { text-decoration: none; background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
+    .back-btn {
+      text-decoration: none;
+      background: #7c3aed;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: bold;
+    }
     .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
-    .hero { background: linear-gradient(145deg, rgba(76, 29, 149, 0.42), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(192, 132, 252, 0.32); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
-    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
-    .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid #a855f7; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    .unit-card.b { border-right-color: #10b981; }
-    .unit-card.c { border-right-color: #f97316; }
-    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
-    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
-    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.9rem; }
-    .lesson-block li { margin-bottom: 5px; }
+    .hero {
+      background: linear-gradient(145deg, rgba(88, 28, 135, 0.45), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 1.48rem; color: #ffffff; margin-bottom: 8px; }
+    .hero p { color: #cbd5e1; font-size: 0.94rem; }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .toc a {
+      text-decoration: none;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e9d5ff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: bold;
+    }
+
+    .section-card {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-right: 5px solid #a855f7;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .section-card.b { border-right-color: #3b82f6; }
+    .section-card.o { border-right-color: #f97316; }
+    .section-card h2 {
+      font-size: 1.25rem;
+      color: #fdba74;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .lesson {
+      background: rgba(9, 13, 22, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .lesson h3 {
+      font-size: 1.05rem;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .lesson p {
+      color: #e2e8f0;
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+    }
+    .lesson ul {
+      padding-right: 22px;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .lesson li { margin-bottom: 7px; }
+
+    .example-box {
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #f3e8ff;
+    }
+    .warn-box {
+      background: rgba(234, 88, 12, 0.14);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #fed7aa;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th { background: rgba(30, 41, 59, 0.9); color: #fdba74; }
+    td { color: #e2e8f0; }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">علم النفس — تانية باكالوريا</div>
-      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
+      <div class="brand-sub">علم النفس — شرح الترمين كاملين بالعامية</div>
+      <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
+
   <main class="container">
     <section class="hero">
-      <h1>ملخص علم النفس — المظهر الداكن</h1>
-      <p>شرح تفصيلي ومبسط للإدراك، الانتباه، الذاكرة، التعلم، الدوافع، والانفعالات والصحة النفسية.</p>
+      <h1>شرح علم النفس — الترم الأول والثاني كاملين</h1>
+      <p>علم النفس هو فهم إزاي بننتبه، وبنفسّر اللي حوالينا، وبنتعلم، وبنحس، وبنتصرف تحت الضغط — من غير تعقيد أو حفظ صم.</p>
+      <div class="toc">
+        <a href="#term1">الترم الأول: العمليات المعرفية</a>
+        <a href="#term2">الترم الثاني: التعلم والدوافع والانفعالات</a>
+        <a href="#health">الشخصية والتوافق النفسي</a>
+      </div>
     </section>
-    <section class="unit-card">
-      <h2>العمليات المعرفية: الانتباه والإدراك والذاكرة</h2>
-      <div class="lesson-block">
-        <h3>كيف نستقبل المعلومات ونفهمها ونحتفظ بها؟</h3>
+
+    <!-- الترم الأول -->
+    <section class="section-card" id="term1">
+      <h2>أولاً: الترم الأول — العمليات المعرفية</h2>
+
+      <div class="lesson">
+        <h3>1. الإحساس، الانتباه، والإدراك</h3>
+        <table>
+          <tr>
+            <th>العملية</th>
+            <th>معناها بالعامية</th>
+            <th>مثال سريع</th>
+          </tr>
+          <tr>
+            <td><strong>الإحساس</strong></td>
+            <td>استقبال المثير الخام عن طريق الحواس.</td>
+            <td>وصول صوت أو ضوء لعضو الحس.</td>
+          </tr>
+          <tr>
+            <td><strong>الانتباه</strong></td>
+            <td>تركيز الوعي على مثير معين وتصفية الباقي.</td>
+            <td>التركيز في شرح المدرس وسط دوشة الفصل.</td>
+          </tr>
+          <tr>
+            <td><strong>الإدراك</strong></td>
+            <td>إعطاء معنى وتفسير للمثير بناءً على خبرتك.</td>
+            <td>فهم إن الصوت ده جرس حصة أو منبه.</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="lesson">
+        <h3>2. الذاكرة والنسيان</h3>
         <ul>
-          <li><strong>الانتباه:</strong> تركيز الشعور والذهن في مثير معين دون غيره، وهو بوابة مهمة للإدراك والتعلم.</li>
-          <li><strong>الإدراك:</strong> إعطاء معنى وتفسير للمثيرات الحسية بناءً على الخبرة السابقة والسياق.</li>
-          <li><strong>الذاكرة:</strong> تشفير المعلومات وتخزينها واسترجاعها، والفهم والربط والتركيز بيقوّوا الاسترجاع أكتر من الحفظ الميكانيكي.</li>
+          <li><strong>مراحل الذاكرة:</strong> تشفير (تحويل المعلومة لصورة قابلة للحفظ) ← تخزين ← استرجاع وقت الحاجة.</li>
+          <li><strong>أسباب النسيان:</strong> التداخل (معلومات بتلخبط بعضها)، ضعف التثبيت أو الفهم، أو عدم الاستدعاء لفترة طويلة.</li>
+        </ul>
+        <div class="example-box">
+          <strong>معلومة للمذاكرة:</strong> الفهم والربط بمعنى واضح بيخلّوا الاسترجاع أسرع بكتير من الحفظ الميكانيكي.
+        </div>
+      </div>
+    </section>
+
+    <!-- الترم الثاني -->
+    <section class="section-card b" id="term2">
+      <h2>ثانياً: الترم الثاني — التعلم، الدوافع، والانفعالات</h2>
+
+      <div class="lesson">
+        <h3>3. التعلم وأنواعه</h3>
+        <p>التعلم تغير شبه دائم في السلوك أو الخبرة نتيجة الممارسة والتدريب، مش مجرد نضج أو تعب مؤقت.</p>
+        <ul>
+          <li><strong>الشرطي الكلاسيكي:</strong> ربط مثير محايد بمثير طبيعي لحد ما يبدأ يطلع استجابة لوحده.</li>
+          <li><strong>الشرطي الإجرائي:</strong> السلوك بيتقوى بالثواب (التعزيز) وبيضعف بالعقاب أو الإهمال.</li>
+          <li><strong>بالملاحظة والفهم:</strong> التعلم من مراقبة الآخرين أو إدراك العلاقات فجأة.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>4. الدوافع والانفعالات</h3>
+        <ul>
+          <li><strong>الدوافع:</strong> قوة داخلية بتحرّك السلوك وتوجّهه لهدف (فسيولوجية زي الجوع، أو نفسية واجتماعية زي الإنجاز والانتماء).</li>
+          <li><strong>الانفعالات:</strong> حالة وجدانية شاملة بتظهر في الشعور الداخلي وتغيرات الجسم والسلوك؛ والتحكم فيها مش كبت أعمى، ده فهم وتوجيه.</li>
         </ul>
       </div>
     </section>
-    <section class="unit-card b">
-      <h2>التعلم والدوافع والانفعالات</h2>
-      <div class="lesson-block">
-        <h3>ما الذي يحرك السلوك ويستمر به؟</h3>
+
+    <!-- الشخصية والتوافق النفسي -->
+    <section class="section-card o" id="health">
+      <h2>ثالثاً: الشخصية، التوافق، والصحة النفسية</h2>
+
+      <div class="lesson">
+        <h3>5. الشخصية والضغوط والتوافق</h3>
         <ul>
-          <li><strong>التعلم:</strong> تغير شبه دائم في السلوك أو الخبرة نتيجة الممارسة أو الملاحظة أو الفهم.</li>
-          <li><strong>الدوافع:</strong> قوى داخلية (فطرية أو مكتسبة) بتحرّك السلوك وتوجّهه نحو هدف معين.</li>
-          <li><strong>الانفعالات:</strong> حالات وجدانية مصحوبة بتغيرات فسيولوجية وتعبيرات سلوكية، وضبطها وتنظيمها بيساعد على التفكير السليم.</li>
+          <li><strong>الشخصية:</strong> نمط ثابت نسبياً من التفكير والمشاعر والسلوك يميّز الفرد في المواقف المختلفة.</li>
+          <li><strong>الضغوط النفسية:</strong> بتحصل لما المطالب تزيد عن القدرة المتاحة للتعامل، وبتأثر على التركيز والنوم والمزاج.</li>
+          <li><strong>التوافق النفسي:</strong> قدرة الفرد على تلبية حاجاته والتعامل بمرونة مع الواقع ومع الآخرين.</li>
         </ul>
-      </div>
-    </section>
-    <section class="unit-card c">
-      <h2>الشخصية والتوافق النفسي</h2>
-      <div class="lesson-block">
-        <h3>التوازن والمرونة</h3>
-        <ul>
-          <li>الشخصية المتوازنة بتجمع بين وضوح الهدف، والمرونة في مواجهة الضغوط، والقدرة على التكيف الإيجابي مع الواقع.</li>
-        </ul>
+        <div class="warn-box">
+          <strong>نقطة مهمة:</strong> الحيل الدفاعية بتخفف القلق مؤقتاً، لكن الحل الحقيقي للضغط بيكون بمواجهة المشكلة وتنظيم الوقت وطلب الدعم.
+        </div>
       </div>
     </section>
   </main>
