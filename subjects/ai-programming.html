@@ -3,75 +3,288 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>البرمجة — ملخصات تانية باكالوريا</title>
+  <title>AI Programming — شرح الترم كاملاً</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.85; padding-bottom: 60px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.9;
+      padding-bottom: 65px;
       background-color: #070b14;
-      background-image: radial-gradient(circle at 14% 16%, rgba(16, 185, 129, 0.22), transparent 44%), radial-gradient(circle at 86% 20%, rgba(37, 99, 235, 0.24), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      -webkit-user-select: none; user-select: none;
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(16, 185, 129, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.24), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(37, 99, 235, 0.16), transparent 52%),
+        linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
-    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 15, 28, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-    .back-btn { text-decoration: none; background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
+    .back-btn {
+      text-decoration: none;
+      background: #059669;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: bold;
+    }
     .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
-    .hero { background: linear-gradient(145deg, rgba(6, 78, 59, 0.42), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(52, 211, 153, 0.32); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
-    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
-    .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid #10b981; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    .unit-card.b { border-right-color: #3b82f6; }
-    .unit-card.c { border-right-color: #f97316; }
-    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
-    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
-    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.9rem; }
-    .lesson-block li { margin-bottom: 5px; }
-    code { background: rgba(15, 23, 42, 0.95); padding: 2px 6px; border-radius: 6px; color: #fde68a; }
+    .hero {
+      background: linear-gradient(145deg, rgba(6, 78, 59, 0.45), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 1.48rem; color: #ffffff; margin-bottom: 8px; }
+    .hero p { color: #cbd5e1; font-size: 0.94rem; }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .toc a {
+      text-decoration: none;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #6ee7b7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: bold;
+    }
+
+    .section-card {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-right: 5px solid #10b981;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .section-card.p { border-right-color: #a855f7; }
+    .section-card.b { border-right-color: #3b82f6; }
+    .section-card h2 {
+      font-size: 1.25rem;
+      color: #fdba74;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .lesson {
+      background: rgba(9, 13, 22, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .lesson h3 {
+      font-size: 1.05rem;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .lesson p {
+      color: #e2e8f0;
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+    }
+    .lesson ul {
+      padding-right: 22px;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .lesson li { margin-bottom: 7px; }
+
+    code {
+      background: rgba(30, 41, 59, 0.95);
+      color: #fde68a;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+    pre {
+      background: #050811;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 11px;
+      padding: 12px;
+      margin-top: 10px;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      color: #e2e8f0;
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+    .example-box {
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #d1fae5;
+    }
+    .warn-box {
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #f3e8ff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th { background: rgba(30, 41, 59, 0.9); color: #fdba74; }
+    td { color: #e2e8f0; }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">البرمجة — تانية باكالوريا</div>
-      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
+      <div class="brand-sub">AI Programming — شرح الترم كاملاً</div>
+      <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
+
   <main class="container">
     <section class="hero">
-      <h1>ملخص البرمجة — المظهر الداكن</h1>
-      <p>شرح تفصيلي ومبسط للخوارزميات، المتغيرات، الشروط، الحلقات التكرارية، الدوال، وبناء صفحات الويب.</p>
-    </section>
-    <section class="unit-card">
-      <h2>التفكير الخوارزمي والمتغيرات وأنواع البيانات</h2>
-      <div class="lesson-block">
-        <h3>المدخلات ← المعالجة ← المخرجات</h3>
-        <ul>
-          <li>الخوارزمية هي خطوات واضحة ومرتبة لحل مشكلة معينة من بداية محددة لنهاية واضحة.</li>
-          <li>المتغير مكان في الذاكرة لتخزين قيمة ممكن تتغير أثناء التنفيذ، وأنواع البيانات الأساسية تشمل النصوص (String)، الأعداد (Number/Int/Float)، والقيم المنطقية (Boolean: true/false).</li>
-        </ul>
+      <h1>شرح البرمجة والذكاء الاصطناعي (AI Programming) — الترم كامل</h1>
+      <p>شرح واضح ومباشر للخوارزميات، المتغيرات، الشروط والحلقات، الدوال، الويب، ومفاهيم الذكاء الاصطناعي وتعلّم الآلة بأمثلة عملية.</p>
+      <div class="toc">
+        <a href="#basics">1. الأساسيات والمنطق</a>
+        <a href="#web">2. الدوال والويب</a>
+        <a href="#ai">3. الذكاء الاصطناعي وتعلّم الآلة</a>
       </div>
     </section>
-    <section class="unit-card b">
-      <h2>الشروط والحلقات التكرارية والدوال</h2>
-      <div class="lesson-block">
-        <h3>التحكم في مسار التنفيذ</h3>
+
+    <!-- 1. الأساسيات والمنطق -->
+    <section class="section-card" id="basics">
+      <h2>أولاً: أساسيات البرمجة والتفكير الخوارزمي</h2>
+
+      <div class="lesson">
+        <h3>1. الخوارزميات ودورة التشغيل</h3>
+        <p>البرمجة مش حفظ أكواد، هي إنك تعرف تحل مشكلة بخطوات مرتبة. أي برنامج بيمشي في دورة واضحة: <strong>مدخلات (Input) ← معالجة (Processing) ← مخرجات (Output)</strong>.</p>
         <ul>
-          <li>الجمل الشرطية (<code>if / else if / else</code>) بتخلي البرنامج يختار مسار حسب تحقق شرط معين.</li>
-          <li>الحلقات التكرارية (<code>for</code> و<code>while</code>) بتكرر تنفيذ كود من غير نسخ ولصق، ولازم شرط التوقف يتحقق عشان ما يحصلش تكرار لا نهائي.</li>
-          <li>الدوال (Functions) بتقسّم الكود لأجزاء قابلة لإعادة الاستخدام وسهلة الفهم والصيانة.</li>
+          <li><strong>الخوارزمية (Algorithm):</strong> وصف واضح ومحدد لخطوات حل مشكلة من بداية معروفة لنهاية محددة.</li>
+          <li><strong>المتغيرات (Variables):</strong> خانات في الذاكرة بنخزن فيها بيانات ممكن تتغير أثناء تشغيل البرنامج.</li>
+          <li><strong>أنواع البيانات:</strong> نصوص (<code>String</code>)، أعداد صحيحة أو عشرية (<code>Number / int / float</code>)، قيم منطقية (<code>Boolean: true / false</code>)، ومصفوفات أو قوائم.</li>
         </ul>
       </div>
-    </section>
-    <section class="unit-card c">
-      <h2>أساسيات الويب (HTML وCSS وJavaScript)</h2>
-      <div class="lesson-block">
-        <h3>بناء وتنسيق وتفاعل الصفحة</h3>
+
+      <div class="lesson">
+        <h3>2. الجمل الشرطية والحلقات التكرارية</h3>
+        <p>الجمل الشرطية بتخلي الكود ياخد قرار حسب الحالة، والحلقات التكرارية بتكرر شغل متشابه من غير كتابة يدوية مملة.</p>
         <ul>
-          <li><code>HTML</code> بيحدد هيكل وعناصر الصفحة، و<code>CSS</code> بيحدد الشكل والألوان والمسافات والتجاوب، و<code>JavaScript</code> بيضيف التفاعل والمنطق الديناميكي.</li>
+          <li><code>if / else if / else</code>: تختار مسار واحد أو أكتر حسب تحقق الشرط.</li>
+          <li><code>for</code>: مناسبة لما تكون عارف عدد مرات التكرار تقريباً أو بتلف على عناصر مصفوفة.</li>
+          <li><code>while</code>: بتكمل طالما الشرط صحيح، ولازم يتغير جواها حاجة تقفّلها عشان مفيش <strong>Infinite Loop</strong>.</li>
         </ul>
+        <pre>let score = 85;
+if (score &gt;= 90) {
+  console.log("Excellent");
+} else if (score &gt;= 50) {
+  console.log("Pass");
+} else {
+  console.log("Retry");
+}</pre>
+      </div>
+    </section>
+
+    <!-- 2. الدوال والويب -->
+    <section class="section-card b" id="web">
+      <h2>ثانياً: الدوال، المصفوفات، وأساسيات الويب</h2>
+
+      <div class="lesson">
+        <h3>3. الدوال (Functions) وإعادة الاستخدام</h3>
+        <p>الدالة بتجمع كود ليه مهمة محددة في مكان واحد؛ بتاخد مدخلات (<code>Parameters</code>) وترجع ناتج (<code>return</code>)، وده بيقلل التكرار ويسهّل الصيانة.</p>
+        <pre>function calcTotal(price, tax) {
+  return price + tax;
+}</pre>
+      </div>
+
+      <div class="lesson">
+        <h3>4. تكامل الويب (HTML + CSS + JavaScript)</h3>
+        <table>
+          <tr>
+            <th>الطبقة</th>
+            <th>دورها</th>
+            <th>مثال عملي</th>
+          </tr>
+          <tr>
+            <td><strong>HTML</strong></td>
+            <td>هيكل الصفحة وعناصرها</td>
+            <td>عناوين، فقرات، روابط، نماذج</td>
+          </tr>
+          <tr>
+            <td><strong>CSS</strong></td>
+            <td>الشكل والألوان والتخطيط</td>
+            <td>المظهر الداكن، المسافات، التجاوب مع الموبايل</td>
+          </tr>
+          <tr>
+            <td><strong>JavaScript</strong></td>
+            <td>التفاعل والمنطق والحسابات</td>
+            <td>التحقق من الدخول، العدادات، الألعاب</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. الذكاء الاصطناعي وتعلّم الآلة -->
+    <section class="section-card p" id="ai">
+      <h2>ثالثاً: الذكاء الاصطناعي وتعلّم الآلة (AI)</h2>
+
+      <div class="lesson">
+        <h3>5. الفرق بين البرمجة التقليدية وتعلّم الآلة</h3>
+        <ul>
+          <li><strong>البرمجة التقليدية:</strong> أنت بتكتب القواعد والبيانات سوا، والبرنامج يطلع النتيجة.</li>
+          <li><strong>تعلّم الآلة (Machine Learning):</strong> بتدي النموذج بيانات وأمثلة كتير وهو يتعلم الأنماط عشان يتنبأ أو يصنّف حالات جديدة.</li>
+        </ul>
+        <div class="example-box">
+          <strong>مثال عملي:</strong> فلتر رسائل السبام أو نظام اقتراح المحتوى؛ بيتحسن لما يتدرب على أمثلة أكتر وأنضف.
+        </div>
+      </div>
+
+      <div class="lesson">
+        <h3>6. البيانات، التقييم، والاستخدام المسؤول</h3>
+        <ul>
+          <li><strong>البيانات وجودتها:</strong> «البيانات اللي بتدخل هي اللي بتحدد النتيجة»؛ لو البيانات ناقصة أو متحيزة، القرار هيطلع غلط.</li>
+          <li><strong>الاختبار والتعميم:</strong> بنختبر النموذج على بيانات جديدة ما شافهاش في التدريب عشان نتأكد إنه فاهم النمط ومش حافظ وبس.</li>
+          <li><strong>المراجعة والأمان:</strong> النماذج ممكن تخطئ أو تهلوس، فدايماً لازم مراجعة بشرية، واحترام للخصوصية، وعدم الاعتماد الأعمى عليها.</li>
+        </ul>
+        <div class="warn-box">
+          <strong>نقطة امتحان مهمة:</strong> التوازن بين كتابة كود نظيف قابل للفهم وبين التحقق من مخرجات الذكاء الاصطناعي هو الأساس في AI Programming.
+        </div>
       </div>
     </section>
   </main>
