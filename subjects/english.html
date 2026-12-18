@@ -1,32 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>English — 2nd Baccalaureate Summary</title>
+  <title>اللغة الإنجليزية — شرح الترم الأول والثاني بالعامية</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       color: #f8fafc;
       min-height: 100vh;
-      line-height: 1.8;
-      padding-bottom: 60px;
+      line-height: 1.9;
+      padding-bottom: 65px;
       background-color: #070b14;
       background-image:
         radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.26), transparent 44%),
-        radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%),
+        radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 52%),
         linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
     .topbar {
       position: sticky;
       top: 0;
+      z-index: 40;
       background: rgba(10, 15, 28, 0.95);
       border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       padding: 12px 16px;
     }
     .topbar-inner {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -44,69 +46,236 @@
       font-size: 0.86rem;
       font-weight: bold;
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 22px 14px 0; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
     .hero {
-      background: rgba(15, 23, 42, 0.95);
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.96));
       border: 1px solid rgba(96, 165, 250, 0.35);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
     }
-    .hero h1 { font-size: 1.4rem; color: #ffffff; margin-bottom: 6px; }
-    .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .card {
+    .hero h1 { font-size: 1.48rem; color: #ffffff; margin-bottom: 8px; }
+    .hero p { color: #cbd5e1; font-size: 0.94rem; }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .toc a {
+      text-decoration: none;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #93c5fd;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: bold;
+    }
+
+    .section-card {
       background: rgba(15, 23, 42, 0.95);
       border: 1px solid rgba(148, 163, 184, 0.22);
-      border-left: 4px solid #3b82f6;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
+      border-right: 5px solid #3b82f6;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
     }
-    .card.g { border-left-color: #10b981; }
-    .card.o { border-left-color: #f97316; }
-    .card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .card ul { padding-left: 20px; color: #e2e8f0; font-size: 0.92rem; }
-    .card li { margin-bottom: 6px; }
+    .section-card.g { border-right-color: #10b981; }
+    .section-card.o { border-right-color: #f97316; }
+    .section-card h2 {
+      font-size: 1.25rem;
+      color: #fdba74;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .lesson {
+      background: rgba(9, 13, 22, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .lesson h3 {
+      font-size: 1.05rem;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .lesson p {
+      color: #e2e8f0;
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+    }
+    .lesson ul {
+      padding-right: 22px;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .lesson li { margin-bottom: 7px; }
+
+    .en {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #fde68a;
+      font-weight: bold;
+    }
+    .example-box {
+      background: rgba(37, 99, 235, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #dbeafe;
+    }
+    .warn-box {
+      background: rgba(234, 88, 12, 0.14);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #fed7aa;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th { background: rgba(30, 41, 59, 0.9); color: #fdba74; }
+    td { color: #e2e8f0; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">English — Detailed Summary</div>
-      <a href="../index.html" class="back-btn">Back to Home</a>
+      <div class="brand-sub">اللغة الإنجليزية — شرح الترم الأول والثاني</div>
+      <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>English Comprehensive Summary</h1>
-      <p>Clear explanations of tenses, conditional clauses, linking words, passive voice, and paragraph writing.</p>
+      <h1>شرح الإنجليزي — المنهج كامل بالعامية (ترم أول وتاني)</h1>
+      <p>فكّينا لك الجرامر والروابط والكتابة من غير حفظ أعمى: هتعرف إمتى تختار الزمن، وإزاي تفرّق بين الروابط، وإزاي تحوّل جملة لمجهول أو كلام منقول وتكتب براجراف مضبوط.</p>
+      <div class="toc">
+        <a href="#tenses">1. الأزمنة (Tenses)</a>
+        <a href="#conditionals">2. الشروط والروابط</a>
+        <a href="#writing">3. المجهول والمنقول والكتابة</a>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>Tenses & Time Markers</h2>
-      <ul>
-        <li><strong>Present Simple vs. Present Continuous:</strong> Present Simple (<em>base verb / verb + s/es</em>) is used for habits, routines, schedules, and general truths. Present Continuous (<em>am/is/are + verb-ing</em>) is used for actions happening right now or temporary situations.</li>
-        <li><strong>Past Simple vs. Past Continuous vs. Past Perfect:</strong> Past Simple is for completed past actions. Past Continuous (<em>was/were + verb-ing</em>) shows an ongoing action in the past. Past Perfect (<em>had + past participle</em>) shows an action completed before another past action or event.</li>
-        <li><strong>Present Perfect (<em>have/has + past participle</em>):</strong> links past actions to the present, experiences, or duration with <em>for</em> (period) and <em>since</em> (starting point).</li>
-      </ul>
+    <!-- 1. الأزمنة -->
+    <section class="section-card" id="tenses">
+      <h2>أولاً (الترم الأول): الأزمنة من غير لخبطة</h2>
+
+      <div class="lesson">
+        <h3>1. المضارع البسيط vs المضارع المستمر</h3>
+        <p>الفرق الأساسي بينهم هو <strong>الثبات مقابل المؤقت</strong>:</p>
+        <ul>
+          <li><strong>المضارع البسيط (<span class="en">Present Simple</span>):</strong> عادات، روتين، مواعيد ثابتة، وحقائق عامة. مع <span class="en">he/she/it</span> بنضيف <span class="en">s/es/ies</span> — زي: <span class="en">He studies every night.</span></li>
+          <li><strong>المضارع المستمر (<span class="en">Present Continuous</span>):</strong> حاجة شغالة دلوقتي أو فترة مؤقتة — تركيبه <span class="en">am/is/are + verb-ing</span>، زي: <span class="en">They are revising right now.</span></li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>2. الماضي (بسيط، مستمر، تام) والمضارع التام</h3>
+        <table>
+          <tr>
+            <th>الزمن</th>
+            <th>تركيبه</th>
+            <th>امتى تستخدمه بالعامية؟</th>
+          </tr>
+          <tr>
+            <td><strong>الماضي البسيط</strong></td>
+            <td><span class="en">V2 / ed</span></td>
+            <td>حاجة خلصت في الماضي وانتهت (مع <span class="en">yesterday, last week, ago</span>).</td>
+          </tr>
+          <tr>
+            <td><strong>الماضي المستمر</strong></td>
+            <td><span class="en">was/were + verb-ing</span></td>
+            <td>حدث كان شغال في الماضي لما حدث تاني قطعه (مع <span class="en">while / when</span>).</td>
+          </tr>
+          <tr>
+            <td><strong>الماضي التام</strong></td>
+            <td><span class="en">had + P.P.</span></td>
+            <td>الأقدم في الماضي: حصل الأول قبل حدث ماضي تاني (مع <span class="en">after, before, by the time</span>).</td>
+          </tr>
+          <tr>
+            <td><strong>المضارع التام</strong></td>
+            <td><span class="en">have/has + P.P.</span></td>
+            <td>حاجة حصلت في الماضي وليها أثر أو مكملة لحد دلوقتي (مع <span class="en">for</span> للمدة و<span class="en">since</span> للبداية).</td>
+          </tr>
+        </table>
+        <div class="example-box">
+          <strong>مثال ترتيب أحداث:</strong> <span class="en">After he had finished his notes, he slept.</span> — خلّص الورق الأول (ماضي تام)، وبعدين نام (ماضي بسيط).
+        </div>
+      </div>
     </section>
 
-    <section class="card g">
-      <h2>Conditionals & Connectors</h2>
-      <ul>
-        <li><strong>First Conditional:</strong> <em>If + Present Simple, will + base verb</em> for real or likely future possibilities.</li>
-        <li><strong>Second Conditional:</strong> <em>If + Past Simple, would + base verb</em> for unreal or unlikely present/future situations.</li>
-        <li><strong>Contrast & Result Connectors:</strong> <em>Although / Even though</em> are followed by a subject + verb; <em>Despite / In spite of</em> are followed by a noun or <em>verb-ing</em>; <em>However</em> introduces contrast; <em>Therefore / Consequently</em> introduce results.</li>
-      </ul>
+    <!-- 2. الشروط والروابط -->
+    <section class="section-card g" id="conditionals">
+      <h2>ثانياً (الترم الأول): حالات If والروابط</h2>
+
+      <div class="lesson">
+        <h3>3. الحالة الأولى والتانية لـ If</h3>
+        <ul>
+          <li><strong>الأولى (<span class="en">First Conditional</span>):</strong> احتمال حقيقي أو وارد في المستقبل — <span class="en">If + Present Simple, will + base verb</span>.</li>
+          <li><strong>التانية (<span class="en">Second Conditional</span>):</strong> موقف خيالي أو صعب يحصل دلوقتي — <span class="en">If + Past Simple, would + base verb</span>.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>4. أدوات الربط (التناقض والنتيجة)</h3>
+        <ul>
+          <li><span class="en">Although / Even though</span>: بيجي بعدها <strong>جملة كاملة</strong> (فاعل + فعل)، وبتدي تناقض.</li>
+          <li><span class="en">Despite / In spite of</span>: بيجي بعدها <strong>اسم أو verb-ing</strong> مش جملة كاملة.</li>
+          <li><span class="en">However</span>: بتفصل بين فكرتين متناقضتين وغالباً بتيجي في بداية جملة جديدة أو بعد نقطة/فاصلة منقوطة.</li>
+          <li><span class="en">Therefore / Consequently</span>: بتقول «عشان كده / النتيجة إن...».</li>
+        </ul>
+        <div class="warn-box">
+          <strong>فخ الامتحان:</strong> لو لقيت بعد النقط <span class="en">being + P.P.</span> أو اسم بس من غير فعل مصرف، اختار <span class="en">Despite</span> مش <span class="en">Although</span>.
+        </div>
+      </div>
     </section>
 
-    <section class="card o">
-      <h2>Passive Voice & Paragraph Structure</h2>
-      <ul>
-        <li><strong>Passive Voice:</strong> formed with <em>be (in the matching tense) + past participle</em> to focus on the action or receiver.</li>
-        <li><strong>Paragraph Structure:</strong> starts with a clear <em>topic sentence</em>, develops it with supporting points or examples, and closes with a <em>concluding sentence</em>.</li>
-      </ul>
+    <!-- 3. المجهول والمنقول والكتابة -->
+    <section class="section-card o" id="writing">
+      <h2>ثالثاً (الترم الثاني): المبني للمجهول، المنقول، والكتابة</h2>
+
+      <div class="lesson">
+        <h3>5. المبني للمجهول (<span class="en">Passive Voice</span>)</h3>
+        <p>بنستخدمه لما يكون المهم هو <strong>الفعل أو المفعول</strong> مش مين اللي عمله. القاعدة الثابتة: <span class="en">be (بنفس زمن الجملة) + P.P.</span>.</p>
+        <ul>
+          <li>مضارع بسيط: <span class="en">am/is/are + P.P.</span></li>
+          <li>ماضي بسيط: <span class="en">was/were + P.P.</span></li>
+          <li>مضارع تام: <span class="en">have/has been + P.P.</span></li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>6. الكلام المنقول (<span class="en">Reported Speech</span>)</h3>
+        <p>لما تنقل كلام حد قاله في الماضي، غالباً بترجع الزمن خطوة لورا (مضارع → ماضي، ماضي بسيط → ماضي تام، <span class="en">will → would</span>) وتظبط الضمائر وظروف الزمان والمكان حسب المعنى.</p>
+      </div>
+
+      <div class="lesson">
+        <h3>7. إزاي تكتب براجراف مضبوط؟</h3>
+        <ul>
+          <li><strong>جملة افتتاحية (<span class="en">Topic Sentence</span>):</strong> بتقول الفكرة الرئيسية في سطر واحد واضح.</li>
+          <li><strong>جمل داعمة (<span class="en">Supporting Sentences</span>):</strong> شرح، سبب، أو مثال يثبت الفكرة من غير حشو يخرج عن الموضوع.</li>
+          <li><strong>جملة ختامية (<span class="en">Concluding Sentence</span>):</strong> بتقفل الفكرة وتلخصها في جملة أخيرة.</li>
+        </ul>
+      </div>
     </section>
   </main>
 </body>
