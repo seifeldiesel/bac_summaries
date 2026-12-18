@@ -3,30 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الرياضيات — ملخصات تانية باكالوريا</title>
+  <title>الرياضيات — شرح الترمين كاملين بالعامية</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       color: #f8fafc;
       min-height: 100vh;
-      line-height: 1.85;
-      padding-bottom: 60px;
+      line-height: 1.9;
+      padding-bottom: 65px;
       background-color: #070b14;
       background-image:
-        radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.25), transparent 44%),
-        radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.2), transparent 46%),
+        radial-gradient(circle at 14% 16%, rgba(37, 99, 235, 0.26), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 52%),
         linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
     .topbar {
       position: sticky;
       top: 0;
+      z-index: 40;
       background: rgba(10, 15, 28, 0.95);
       border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       padding: 12px 16px;
     }
     .topbar-inner {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -44,67 +46,213 @@
       font-size: 0.86rem;
       font-weight: bold;
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 22px 14px 0; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
     .hero {
-      background: rgba(15, 23, 42, 0.95);
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.96));
       border: 1px solid rgba(96, 165, 250, 0.35);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
     }
-    .hero h1 { font-size: 1.4rem; color: #ffffff; margin-bottom: 6px; }
-    .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .card {
+    .hero h1 { font-size: 1.48rem; color: #ffffff; margin-bottom: 8px; }
+    .hero p { color: #cbd5e1; font-size: 0.94rem; }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .toc a {
+      text-decoration: none;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #93c5fd;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: bold;
+    }
+
+    .section-card {
       background: rgba(15, 23, 42, 0.95);
       border: 1px solid rgba(148, 163, 184, 0.22);
-      border-right: 4px solid #3b82f6;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
+      border-right: 5px solid #3b82f6;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
     }
-    .card.p { border-right-color: #a855f7; }
-    .card.g { border-right-color: #10b981; }
-    .card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .card ul { padding-right: 20px; color: #e2e8f0; font-size: 0.92rem; }
-    .card li { margin-bottom: 6px; }
+    .section-card.p { border-right-color: #a855f7; }
+    .section-card.g { border-right-color: #10b981; }
+    .section-card h2 {
+      font-size: 1.25rem;
+      color: #fdba74;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .lesson {
+      background: rgba(9, 13, 22, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .lesson h3 {
+      font-size: 1.05rem;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .lesson p {
+      color: #e2e8f0;
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+    }
+    .lesson ul {
+      padding-right: 22px;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .lesson li { margin-bottom: 7px; }
+
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #fde68a;
+      font-weight: bold;
+    }
+    .example-box {
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #d1fae5;
+    }
+    .warn-box {
+      background: rgba(234, 88, 12, 0.14);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #fed7aa;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th { background: rgba(30, 41, 59, 0.9); color: #fdba74; }
+    td { color: #e2e8f0; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">الرياضيات — شرح تفصيلي ومبسط</div>
+      <div class="brand-sub">الرياضيات — شرح الترمين كاملين بالعامية</div>
       <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>ملخص الرياضيات — المظهر الداكن</h1>
-      <p>شرح تفصيلي ومبسط للدوال والنهايات والاشتقاق والتكامل والاحتمالات.</p>
+      <h1>شرح الرياضيات — الترم الأول والثاني كاملين</h1>
+      <p>الرياضة بتتلم بالفهم والخطوات الثابتة مش بالحفظ: هنا ملخص عملي للدوال والنهايات والاتصال في الترم الأول، والتفاضل والتكامل والاحتمالات في الترم الثاني.</p>
+      <div class="toc">
+        <a href="#term1">الترم الأول: الدوال والنهايات</a>
+        <a href="#term2">الترم الثاني: التفاضل والتكامل</a>
+        <a href="#prob">الاحتمالات والتنبيهات</a>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>الدوال والنهايات والاتصال</h2>
-      <ul>
-        <li>المجال هو قيم المتغير المسموح تعويضها في الدالة، والمدى هو مجموعة القيم الناتجة فعلياً.</li>
-        <li>النهاية توضح سلوك الدالة عند الاقتراب من قيمة معينة أو عند اللانهاية، وتساعد في دراسة الاتصال وحالات عدم التعيين.</li>
-      </ul>
+    <!-- الترم الأول -->
+    <section class="section-card" id="term1">
+      <h2>أولاً: الترم الأول — الدوال، النهايات، والاتصال</h2>
+
+      <div class="lesson">
+        <h3>1. المجال والمدى ونوع الدالة</h3>
+        <ul>
+          <li><strong>المجال (Domain):</strong> القيم اللي ينفع تعوض بيها في <span class="math-ltr">x</span> من غير ما تكسر قاعدة (ممنوع قسمة على صفر، وممنوع جذر تربيعي لعدد سالب في الأعداد الحقيقية).</li>
+          <li><strong>المدى (Range):</strong> القيم الفعلية اللي بتطلع للدالة بعد التعويض.</li>
+          <li><strong>الاطراد:</strong> تزايدية لما <span class="math-ltr">x</span> تزيد و<span class="math-ltr">f(x)</span> تزيد؛ تناقصية لما العكس يحصل.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>2. النهايات والاتصال</h3>
+        <p>النهاية بتقولك الدالة رايحة فين لما تقترب من رقم أو من <span class="math-ltr">±∞</span>، مش لازم تكون بتساوي قيمتها عند النقطة نفسها.</p>
+        <ul>
+          <li><strong>حالات عدم التعيين (زي <span class="math-ltr">0/0</span> أو <span class="math-ltr">∞/∞</span>):</strong> بنعالجها بالتحليل، الضرب في المرافق، أو قسمة البسط والمقام على أعلى قوة لـ <span class="math-ltr">x</span>.</li>
+          <li><strong>الاتصال عند نقطة:</strong> لازم الدالة تكون معرفة عندها، والنهاية اليمنى تساوي اليسرى، وتساوي قيمة الدالة.</li>
+        </ul>
+        <div class="example-box">
+          <strong>مثال ذهني:</strong> في الكسور عند <span class="math-ltr">x → ∞</span>، قارن درجات البسط والمقام؛ لو متساويين فالنهاية نسبة المعاملات الرئيسية.
+        </div>
+      </div>
     </section>
 
-    <section class="card p">
-      <h2>التفاضل والاشتقاق</h2>
-      <ul>
-        <li>المشتقة الأولى تعبّر عن معدل التغير اللحظي وميل المماس للمنحنى، وتُستخدم في تحديد التزايد والتناقص والقيم العظمى والصغرى.</li>
-        <li>المشتقة الثانية توضح التقعر ونقاط الانقلاب.</li>
-      </ul>
+    <!-- الترم الثاني -->
+    <section class="section-card p" id="term2">
+      <h2>ثانياً: الترم الثاني — التفاضل والتكامل</h2>
+
+      <div class="lesson">
+        <h3>3. الاشتقاق (المشتقة الأولى والثانية)</h3>
+        <table>
+          <tr>
+            <th>الأداة</th>
+            <th>معناها بالعامية</th>
+            <th>استخدامها</th>
+          </tr>
+          <tr>
+            <td><strong>المشتقة الأولى</strong></td>
+            <td>معدل التغير اللحظي / ميل المماس</td>
+            <td>فترات التزايد والتناقص والقيم العظمى والصغرى.</td>
+          </tr>
+          <tr>
+            <td><strong>المشتقة الثانية</strong></td>
+            <td>تغير ميل المماس</td>
+            <td>التقعر (لأعلى/لأسفل) ونقاط الانقلاب.</td>
+          </tr>
+        </table>
+        <ul>
+          <li>قواعد أساسية لازم تبقى في دماغك: مشتقة الثابت = صفر، قاعدة القوة، الضرب، القسمة، وقاعدة السلسلة (الدالة المركبة).</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>4. التكامل</h3>
+        <ul>
+          <li><strong>التكامل غير المحدود:</strong> عكس الاشتقاق، وبنضيف ثابت التكامل <span class="math-ltr">+ C</span> لأن مشتقة الثابت صفر.</li>
+          <li><strong>التكامل المحدود:</strong> بنعوض بالحد العلوي ناقص الحد السفلي، وبيُستخدم في حساب المساحات (مع مراعاة إشارة الدالة لو تحت المحور).</li>
+        </ul>
+      </div>
     </section>
 
-    <section class="card g">
-      <h2>التكامل والاحتمالات</h2>
-      <ul>
-        <li>التكامل عملية عكسية للتفاضل ويُستخدم في حساب المساحات وتراكم الكميات.</li>
-        <li>احتمال أي حدث يقع بين 0 و1، ويساوي عدد الحالات المواتية على إجمالي الحالات المتساوية الفرصة.</li>
-      </ul>
+    <!-- الاحتمالات والتنبيهات -->
+    <section class="section-card g" id="prob">
+      <h2>ثالثاً: الاحتمالات وأخطاء شائعة</h2>
+
+      <div class="lesson">
+        <h3>5. قواعد الاحتمالات الأساسية</h3>
+        <ul>
+          <li>أي احتمال يقع بين <span class="math-ltr">0</span> و<span class="math-ltr">1</span>، ومجموع احتمالات فضاء العينة = <span class="math-ltr">1</span>.</li>
+          <li><strong>اتحاد حدثين:</strong> <span class="math-ltr">P(A ∪ B) = P(A) + P(B) - P(A ∩ B)</span> (ولو متنافيين فالتقاطع بصفر).</li>
+          <li><strong>المتمم:</strong> <span class="math-ltr">P(A') = 1 - P(A)</span>.</li>
+        </ul>
+        <div class="warn-box">
+          <strong>خد بالك:</strong> في المسائل اللفظية، فرّق بين «على الأقل» (بنجمع من القيمة دي لفوق) و«على الأكثر» (بنجمع لحد القيمة دي).
+        </div>
+      </div>
     </section>
   </main>
 </body>
