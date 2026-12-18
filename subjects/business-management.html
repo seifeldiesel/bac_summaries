@@ -3,35 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إدارة الأعمال — ملخصات تانية باكالوريا</title>
+  <title>إدارة الأعمال — شرح الترم الأول كاملاً</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       color: #f8fafc;
       min-height: 100vh;
-      line-height: 1.85;
+      line-height: 1.9;
       padding-bottom: 65px;
       background-color: #070b14;
       background-image:
-        radial-gradient(circle at 14% 16%, rgba(249, 115, 22, 0.24), transparent 44%),
-        radial-gradient(circle at 86% 20%, rgba(37, 99, 235, 0.22), transparent 46%),
+        radial-gradient(circle at 14% 16%, rgba(249, 115, 22, 0.25), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(59, 130, 246, 0.22), transparent 46%),
         radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 52%),
         linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      -webkit-user-select: none;
-      user-select: none;
     }
-
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
       background: rgba(10, 15, 28, 0.95);
-      backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       padding: 12px 16px;
     }
-
     .topbar-inner {
       max-width: 1000px;
       margin: 0 auto;
@@ -41,131 +36,222 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-
     .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-
     .back-btn {
       text-decoration: none;
-      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+      background: #ea580c;
       color: #ffffff;
       padding: 7px 14px;
       border-radius: 10px;
       font-size: 0.86rem;
       font-weight: bold;
     }
-
     .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
-
     .hero {
-      background: linear-gradient(145deg, rgba(124, 45, 18, 0.45), rgba(15, 23, 42, 0.97));
+      background: linear-gradient(145deg, rgba(124, 45, 18, 0.45), rgba(15, 23, 42, 0.96));
       border: 1px solid rgba(251, 146, 60, 0.35);
       border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 1.48rem; color: #ffffff; margin-bottom: 8px; }
+    .hero p { color: #cbd5e1; font-size: 0.94rem; }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .toc a {
+      text-decoration: none;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #fed7aa;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: bold;
     }
 
-    .hero h1 { font-size: 1.45rem; color: #ffffff; margin-bottom: 6px; }
-    .hero p { color: #cbd5e1; font-size: 0.93rem; }
-
-    .unit-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98));
+    .section-card {
+      background: rgba(15, 23, 42, 0.95);
       border: 1px solid rgba(148, 163, 184, 0.22);
-      border-right: 4px solid #f97316;
+      border-right: 5px solid #f97316;
       border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .section-card.b { border-right-color: #3b82f6; }
+    .section-card.g { border-right-color: #10b981; }
+    .section-card h2 {
+      font-size: 1.25rem;
+      color: #fdba74;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    .unit-card.f2 { border-right-color: #3b82f6; }
-    .unit-card.f3 { border-right-color: #10b981; }
-    .unit-card.f4 { border-right-color: #a855f7; }
-
-    .unit-card h2 { font-size: 1.18rem; color: #fdba74; margin-bottom: 12px; }
-
-    .lesson-block {
-      background: rgba(9, 13, 22, 0.78);
+    .lesson {
+      background: rgba(9, 13, 22, 0.82);
       border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 13px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
     }
-
-    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 8px; }
-    .lesson-block p { color: #e2e8f0; font-size: 0.92rem; margin-bottom: 8px; }
-    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.91rem; }
-    .lesson-block li { margin-bottom: 6px; }
+    .lesson h3 {
+      font-size: 1.05rem;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .lesson p {
+      color: #e2e8f0;
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+    }
+    .lesson ul {
+      padding-right: 22px;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .lesson li { margin-bottom: 7px; }
 
     .example-box {
-      background: rgba(234, 88, 12, 0.16);
-      border: 1px solid rgba(251, 146, 60, 0.3);
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(52, 211, 153, 0.32);
       border-radius: 10px;
-      padding: 9px 12px;
-      margin-top: 8px;
-      font-size: 0.88rem;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #d1fae5;
+    }
+    .warn-box {
+      background: rgba(234, 88, 12, 0.14);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
       color: #fed7aa;
     }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th { background: rgba(30, 41, 59, 0.9); color: #fdba74; }
+    td { color: #e2e8f0; }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">إدارة الأعمال — شرح تفصيلي واضح</div>
-      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
+      <div class="brand-sub">إدارة الأعمال — شرح الترم الأول كاملاً</div>
+      <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>ملخص إدارة الأعمال — المظهر الداكن</h1>
-      <p>شرح تفصيلي وبسيط لوظائف الإدارة والتخطيط والتنظيم والرقابة واتخاذ القرار، من غير تعقيد ولا حشو.</p>
-    </section>
-
-    <section class="unit-card">
-      <h2>1. يعني إيه إدارة أعمال؟ وليه مهمة؟</h2>
-      <div class="lesson-block">
-        <h3>تحويل الموارد لنتيجة حقيقية</h3>
-        <p>الإدارة باختصار هي إنك تاخد الموارد المتاحة (فلوس، وقت، ناس، معدات، معلومات) وتديرها بذكاء عشان تحقق هدف محدد بأقل تكلفة وأعلى كفاءة وفاعلية.</p>
-        <ul>
-          <li><strong>الكفاءة:</strong> تعمل الشغل صح وتستغل الموارد من غير إهدار (مثلاً تخلص المهمة بوقت أقل وتكلفة أقل).</li>
-          <li><strong>الفاعلية:</strong> تختار الهدف الصح أصلاً وتحققه (إنك تعمل الحاجة اللي بتجيب النتيجة المطلوبة مش مجرد شغل وخلاص).</li>
-        </ul>
-        <div class="example-box">مثال سريع: ممكن تشتغل بسرعة وتوفر فلوس (كفاءة)، بس لو المنتج محدش محتاجه يبقى مفيش فاعلية. الاتنين لازم يمشوا سوا.</div>
+      <h1>شرح إدارة الأعمال — الترم الأول كامل (بالتفصيل)</h1>
+      <p>شرح واضح ومباشر للمفاهيم الأساسية، الكفاءة والفاعلية، وظائف الإدارة الأربع، المستويات والمهارات الإدارية، اتخاذ القرار، والبيئة التنظيمية.</p>
+      <div class="toc">
+        <a href="#intro">1. مدخل الإدارة</a>
+        <a href="#functions">2. الوظائف الأربع</a>
+        <a href="#levels">3. المستويات والقرارات والبيئة</a>
       </div>
     </section>
 
-    <section class="unit-card f2">
-      <h2>2. الوظائف الأربع الأساسية للإدارة</h2>
-      <div class="lesson-block">
-        <h3>التخطيط والتنظيم والتوجيه والرقابة</h3>
+    <!-- 1. مدخل الإدارة -->
+    <section class="section-card" id="intro">
+      <h2>أولاً: مدخل الإدارة والكفاءة والفاعلية</h2>
+
+      <div class="lesson">
+        <h3>1. يعني إيه إدارة أعمال؟</h3>
+        <p>الإدارة هي عملية تنسيق الموارد المتاحة (بشرية، مادية، مالية، ومعلوماتية) بكفاءة وفاعلية لتحقيق أهداف المنظمة بوضوح.</p>
         <ul>
-          <li><strong>التخطيط:</strong> تحدد رايح فين وعايز تعمل إيه وتجهز خطة بديلة لو حصلت ظروف؛ إجابة سؤال: <em>إيه الهدف وإزاي هنوصله؟</em></li>
-          <li><strong>التنظيم:</strong> توزع الأدوار والمسؤوليات وتحدد مين يعمل إيه وتحت مين، عشان مفيش شغل يتكرر أو يضيع بين الناس.</li>
-          <li><strong>التوجيه (القيادة والتحفيز والتواصل):</strong> تشجع الفريق، توضح التعليمات، وتحل المشاكل اليومية عشان الناس تشتغل بروح إيجابية.</li>
-          <li><strong>الرقابة:</strong> تقارن اللي حصل فعلاً باللي كان مخطط له، وتكتشف أي انحراف أو غلط بدري وتصلّحه.</li>
+          <li><strong>الفرق بين الكفاءة والفاعلية:</strong></li>
+          <li><strong>الكفاءة (Efficiency):</strong> «إزاي نعمل الحاجة صح؟» — أقل تكلفة، أقل وقت، وأقل هدر للموارد (الوسيلة).</li>
+          <li><strong>الفاعلية (Effectiveness):</strong> «إزاي نختار الحاجة الصح؟» — الوصول للهدف المطلوب فعلاً (النتيجة).</li>
         </ul>
+        <div class="example-box">
+          <strong>مثال سريع:</strong> لو مصنع أنتج 1,000 قطعة بتكلفة أقل من الخطة لكن 30% منهم بايظين → عنده كفاءة في التكلفة لكن فاعليته ضعيفة في تحقيق الهدف.
+        </div>
       </div>
     </section>
 
-    <section class="unit-card f3">
-      <h2>3. اتخاذ القرار وحل المشكلات</h2>
-      <div class="lesson-block">
-        <h3>خطوات أخذ قرار عملي</h3>
-        <ul>
-          <li><strong>تحديد المشكلة بوضوح:</strong> تفرق بين العرض الظاهري وبين السبب الحقيقي للمشكلة.</li>
-          <li><strong>جمع المعلومات وطرح البدائل:</strong> تشوف أكتر من حل أو اختيار متاح قدامك.</li>
-          <li><strong>المقارنة والاختيار:</strong> توازن بين مميزات وعيوب ومخاطر كل بديل قبل التنفيذ.</li>
-          <li><strong>المتابعة بعد التنفيذ:</strong> تشوف هل القرار جاب النتيجة المتوقعة ولا محتاج تعديل.</li>
-        </ul>
+    <!-- 2. الوظائف الأربع -->
+    <section class="section-card g" id="functions">
+      <h2>ثانياً: الوظائف الإدارية الأربع الأساسية</h2>
+
+      <div class="lesson">
+        <h3>2. التخطيط، التنظيم، التوجيه، والرقابة</h3>
+        <table>
+          <tr>
+            <th>الوظيفة</th>
+            <th>معناها ببساطة</th>
+            <th>مثال عملي</th>
+          </tr>
+          <tr>
+            <td><strong>التخطيط (Planning)</strong></td>
+            <td>تحديد الأهداف مسبقاً ورسم خطة الوصول ليها وتقدير المخاطر.</td>
+            <td>وضع خطة مبيعات ربع سنوية وميزانية تقديرية.</td>
+          </tr>
+          <tr>
+            <td><strong>التنظيم (Organizing)</strong></td>
+            <td>توزيع المهام والمسؤوليات والصلاحيات وتحديد الهيكل والأقسام.</td>
+            <td>تحديد مين مسؤول عن المشتريات ومين عن خدمة العملاء.</td>
+          </tr>
+          <tr>
+            <td><strong>التوجيه (Leading)</strong></td>
+            <td>قيادة الناس وتحفيزهم والتواصل معهم وحل الخلافات أثناء العمل.</td>
+            <td>عقد اجتماع تحفيزي وتوضيح أولويات التسليم للفريق.</td>
+          </tr>
+          <tr>
+            <td><strong>الرقابة (Controlling)</strong></td>
+            <td>مقارنة الأداء الفعلي بالمعايير والخطط وتصحيح الانحرافات.</td>
+            <td>مراجعة تقرير التأخيرات وتعديل الجدول قبل الموعد النهائي.</td>
+          </tr>
+        </table>
+        <div class="warn-box">
+          <strong>نقطة ربط:</strong> الرقابة مش عقاب وبس؛ هي تغذية راجعة (Feedback) بترجع تاني للتخطيط عشان نحسّن الدورة اللي بعدها.
+        </div>
       </div>
     </section>
 
-    <section class="unit-card f4">
-      <h2>4. البيئة الداخلية والخارجية للمنظمة</h2>
-      <div class="lesson-block">
-        <h3>العوامل اللي بتأثر على الشغل</h3>
+    <!-- 3. المستويات والقرارات والبيئة -->
+    <section class="section-card b" id="levels">
+      <h2>ثالثاً: المستويات الإدارية، اتخاذ القرار، والبيئة</h2>
+
+      <div class="lesson">
+        <h3>3. المستويات الإدارية والمهارات المطلوبة</h3>
         <ul>
-          <li><strong>البيئة الداخلية:</strong> ثقافة المكان، نظام العمل، الموارد المتاحة، وفريق العمل؛ ودي بتكون تحت سيطرة الإدارة بدرجة كبيرة.</li>
-          <li><strong>البيئة الخارجية:</strong> المنافسون، العملاء، القوانين، والظروف الاقتصادية والتكنولوجية؛ ودي بتحتاج مرونة وسرعة استجابة وتكيف.</li>
+          <li><strong>الإدارة العليا:</strong> تركز على الرؤية طويلة المدى والسياسات العامة والقرارات الاستراتيجية (تحتاج مهارات فكرية عالية).</li>
+          <li><strong>الإدارة الوسطى:</strong> تترجم خطط الإدارة العليا لبرامج وأهداف للأقسام وتنسق بينها.</li>
+          <li><strong>الإدارة الإشرافية (الدنيا):</strong> تتابع التنفيذ اليومي المباشر للفرق والعمال (تحتاج مهارات فنية وإنسانية قوية).</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>4. خطوات اتخاذ القرار وحل المشكلات</h3>
+        <ul>
+          <li>تحديد المشكلة بدقة وفصل الأعراض عن السبب الحقيقي.</li>
+          <li>جمع المعلومات وتوليد بدائل عملية قابلة للتنفيذ.</li>
+          <li>تقييم البدائل (التكلفة، العائد، المخاطر)، اختيار الأنسب، التنفيذ، ثم متابعة النتيجة.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>5. البيئة الداخلية والخارجية للمنظمة</h3>
+        <ul>
+          <li><strong>البيئة الداخلية:</strong> عوامل داخل المنظمة يمكن التحكم فيها نسبياً (الثقافة التنظيمية، الهيكل، الموارد، المهارات).</li>
+          <li><strong>البيئة الخارجية:</strong> عوامل خارجة عن سيطرة المنظمة المباشرة وتحتاج للتكيف (المنافسون، القوانين، التضخم، التكنولوجيا، سلوك المستهلك).</li>
         </ul>
       </div>
     </section>
