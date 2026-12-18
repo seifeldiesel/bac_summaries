@@ -3,30 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الفيزياء — ملخصات تانية باكالوريا</title>
+  <title>الفيزياء — شرح الترمين كاملين بالعامية</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       color: #f8fafc;
       min-height: 100vh;
-      line-height: 1.85;
-      padding-bottom: 60px;
+      line-height: 1.9;
+      padding-bottom: 65px;
       background-color: #070b14;
       background-image:
-        radial-gradient(circle at 14% 16%, rgba(56, 189, 248, 0.22), transparent 44%),
-        radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.2), transparent 46%),
+        radial-gradient(circle at 14% 16%, rgba(56, 189, 248, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(249, 115, 22, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 52%),
         linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
     .topbar {
       position: sticky;
       top: 0;
+      z-index: 40;
       background: rgba(10, 15, 28, 0.95);
       border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       padding: 12px 16px;
     }
     .topbar-inner {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -44,66 +46,251 @@
       font-size: 0.86rem;
       font-weight: bold;
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 22px 14px 0; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
     .hero {
-      background: rgba(15, 23, 42, 0.95);
+      background: linear-gradient(145deg, rgba(12, 74, 110, 0.48), rgba(15, 23, 42, 0.96));
       border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
     }
-    .hero h1 { font-size: 1.4rem; color: #ffffff; margin-bottom: 6px; }
-    .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .card {
+    .hero h1 { font-size: 1.48rem; color: #ffffff; margin-bottom: 8px; }
+    .hero p { color: #cbd5e1; font-size: 0.94rem; }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .toc a {
+      text-decoration: none;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #7dd3fc;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: bold;
+    }
+
+    .section-card {
       background: rgba(15, 23, 42, 0.95);
       border: 1px solid rgba(148, 163, 184, 0.22);
-      border-right: 4px solid #38bdf8;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
+      border-right: 5px solid #38bdf8;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
     }
-    .card.o { border-right-color: #f97316; }
-    .card.g { border-right-color: #10b981; }
-    .card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .card ul { padding-right: 20px; color: #e2e8f0; font-size: 0.92rem; }
-    .card li { margin-bottom: 6px; }
+    .section-card.o { border-right-color: #f97316; }
+    .section-card.g { border-right-color: #10b981; }
+    .section-card h2 {
+      font-size: 1.25rem;
+      color: #fdba74;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .lesson {
+      background: rgba(9, 13, 22, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .lesson h3 {
+      font-size: 1.05rem;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .lesson p {
+      color: #e2e8f0;
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+    }
+    .lesson ul {
+      padding-right: 22px;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .lesson li { margin-bottom: 7px; }
+
+    .sym {
+      color: #fde68a;
+      font-weight: bold;
+    }
+    .en-term {
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: #7dd3fc;
+      font-weight: bold;
+    }
+    .example-box {
+      background: rgba(2, 132, 199, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #e0f2fe;
+    }
+    .warn-box {
+      background: rgba(234, 88, 12, 0.14);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #fed7aa;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th { background: rgba(30, 41, 59, 0.9); color: #fdba74; }
+    td { color: #e2e8f0; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">الفيزياء — شرح تفصيلي ومبسط</div>
+      <div class="brand-sub">الفيزياء — شرح الترمين كاملين بالعامية</div>
       <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <h1>ملخص الفيزياء — المظهر الداكن</h1>
-      <p>شرح واضح للحركة والقوى والطاقة والكهرباء والموجات مع مراعاة وحدات القياس.</p>
+      <h1>شرح الفيزياء — الترم الأول والثاني كاملين</h1>
+      <p>الفيزياء مش حفظ قوانين صم؛ هي إنك تفهم إيه اللي بيحصل في الواقع وبعدين تترجمه لرموز ووحدات صح. هنا هنفكّلك الميكانيكا، الكهرباء، المغناطيسية، والموجات بالعامية.</p>
+      <div class="toc">
+        <a href="#mechanics">الترم الأول: الحركة والقوى والطاقة</a>
+        <a href="#electricity">الترم الثاني: الكهرباء والمغناطيسية</a>
+        <a href="#waves">الموجات والوحدات</a>
+      </div>
     </section>
 
-    <section class="card">
-      <h2>الحركة والقوى والطاقة</h2>
-      <ul>
-        <li>السرعة هي معدل تغير الإزاحة بالنسبة للزمن، والعجلة هي معدل تغير السرعة.</li>
-        <li>محصلة القوى المؤثرة على جسم تُكسبه تسارعاً يتناسب طردياً مع القوة وعكسياً مع الكتلة، مع تحول الطاقة وحفظها في النظام المعزول.</li>
-      </ul>
+    <!-- الترم الأول -->
+    <section class="section-card" id="mechanics">
+      <h2>أولاً: الترم الأول — الحركة، القوى، والطاقة</h2>
+
+      <div class="lesson">
+        <h3>1. الإزاحة والسرعة والعجلة</h3>
+        <ul>
+          <li><strong>الإزاحة (ف):</strong> أقصر خط مستقيم من نقطة البداية للنهاية ومعاه الاتجاه؛ وده اللي بيفرقها عن المسافة المقطوعة.</li>
+          <li><strong>السرعة (ع):</strong> معدل تغير الإزاحة بالنسبة للزمن (ف ÷ ز).</li>
+          <li><strong>العجلة (جـ):</strong> معدل تغير السرعة؛ لو السرعة بتزيد فالعجلة موجبة، ولو بتهدّي فالعجلة سالبة (تقصير).</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>2. القوة وقانون نيوتن الثاني</h3>
+        <p>القوة هي اللي بتغيّر حالة الجسم الحركية. العلاقة الأساسية: <span class="sym">ق = ك × جـ</span> (محصلة القوى = الكتلة × العجلة).</p>
+        <ul>
+          <li>لو ثبتنا الكتلة وزوّدنا القوة، العجلة بتزيد طردياً.</li>
+          <li>لو ثبتنا القوة وزوّدنا الكتلة، العجلة بتقل عكسياً (الجسم التقيل أصعب في التسريع).</li>
+        </ul>
+        <div class="example-box">
+          <strong>مثال سريع:</strong> عربية خفيفة وعربية نقل عليهم نفس قوة الدفع؛ العربية الخفيفة تاخد عجلة أكبر لأن كتلتها أقل.
+        </div>
+      </div>
+
+      <div class="lesson">
+        <h3>3. الشغل والطاقة وحفظها</h3>
+        <ul>
+          <li><strong>طاقة الحركة (ط ح):</strong> طاقة الجسم بسبب حركته، وبتزيد أوي مع زيادة السرعة (لأنها مرتبطة بمربع السرعة).</li>
+          <li><strong>طاقة الوضع (ط و):</strong> طاقة مختزنة بسبب الموقع (زي جسم مرفوع عن الأرض) أو الشد.</li>
+          <li><strong>قانون حفظ الطاقة:</strong> الطاقة لا تفنى ولا تُستحدث من العدم، لكن بتتحول من صورة لصورة (مثلاً وضع ← حركة ← حرارة واحتكاك).</li>
+        </ul>
+      </div>
     </section>
 
-    <section class="card o">
-      <h2>الكهرباء والمغناطيسية</h2>
-      <ul>
-        <li>التيار الكهربائي حركة للشحنات، وفرق الجهد هو الدافع لحركتها، والمقاومة تعيق مرور التيار وتبدد جزءاً من الطاقة.</li>
-        <li>تغيّر المجال المغناطيسي يولّد قوة دافعة كهربائية مستحثة كما في المولدات والمحولات.</li>
-      </ul>
+    <!-- الترم الثاني -->
+    <section class="section-card o" id="electricity">
+      <h2>ثانياً: الترم الثاني — الكهرباء والمغناطيسية</h2>
+
+      <div class="lesson">
+        <h3>4. التيار، فرق الجهد، والمقاومة</h3>
+        <p>تخيّل الدائرة الكهربائية زي ماسورة مياه: <strong>فرق الجهد (جـ)</strong> هو ضغط المضخة اللي بيزق، <strong>التيار (ت)</strong> هو كمية المياه اللي بتجري، و<strong>المقاومة (م)</strong> هي ضيق الماسورة اللي بيعطل السريان.</p>
+        <ul>
+          <li><strong>قانون أوم (<span class="en-term">Ohm</span>):</strong> عند ثبوت الحرارة، التيار يتناسب طردياً مع فرق الجهد (<span class="sym">جـ = ت × م</span>).</li>
+          <li><strong>التوالي والتوازي:</strong> في التوالي التيار ثابت والمقاومة الكلية بتكبر؛ في التوازي الجهد ثابت والمقاومة الكلية بتقل وبتدي مسارات أكتر.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>5. المغناطيسية والحث الكهرومغناطيسي</h3>
+        <ul>
+          <li>مرور تيار كهربائي في سلك أو ملف بيولّد مجالاً مغناطيسياً حوله.</li>
+          <li>تغيّر الفيض المغناطيسي مع الزمن بيولّد قوة دافعة كهربائية مستحثة — وده مبدأ عمل المولدات والمحولات.</li>
+        </ul>
+        <div class="warn-box">
+          <strong>خد بالك:</strong> المغناطيس الثابت جوه ملف من غير حركة أو تغيّر في المجال مش بيولّد تيار مستحث مستمر.
+        </div>
+      </div>
     </section>
 
-    <section class="card g">
-      <h2>الموجات</h2>
-      <ul>
-        <li>الموجة تنقل الطاقة دون انتقال دائم لجزيئات الوسط، وترتبط سرعة انتشارها بالتردد والطول الموجي.</li>
-      </ul>
+    <!-- الموجات والوحدات -->
+    <section class="section-card g" id="waves">
+      <h2>ثالثاً: الموجات وجدول الوحدات المهمة</h2>
+
+      <div class="lesson">
+        <h3>6. خصائص الموجات</h3>
+        <p>الموجة بتنقل الطاقة من مكان للتاني من غير ما تنقل جزيئات الوسط نفسه لمسافة بعيدة. العلاقة العامة: <span class="sym">ع = ل × ن</span> (السرعة = الطول الموجي × التردد).</p>
+        <ul>
+          <li><strong>موجات مستعرضة:</strong> اهتزاز الوسط عمودي على اتجاه انتشار الموجة (زي موجات الضوء).</li>
+          <li><strong>موجات طولية:</strong> اهتزاز الوسط في نفس اتجاه الانتشار (تضاغطات وتخلخلات، زي الصوت).</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>7. وحدات القياس الأساسية</h3>
+        <table>
+          <tr>
+            <th>الكمية</th>
+            <th>الرمز</th>
+            <th>الوحدة الدولية</th>
+          </tr>
+          <tr>
+            <td>الطول / الإزاحة / الطول الموجي</td>
+            <td>ف / ل</td>
+            <td>المتر (م)</td>
+          </tr>
+          <tr>
+            <td>الكتلة</td>
+            <td>ك</td>
+            <td>الكيلوجرام (كجم)</td>
+          </tr>
+          <tr>
+            <td>الزمن</td>
+            <td>ز</td>
+            <td>الثانية (ث)</td>
+          </tr>
+          <tr>
+            <td>القوة</td>
+            <td>ق</td>
+            <td>النيوتن (ن)</td>
+          </tr>
+          <tr>
+            <td>فرق الجهد / التيار / المقاومة</td>
+            <td>جـ / ت / م</td>
+            <td>الفولت / الأمبير / الأوم (<span class="en-term">Ohm</span>)</td>
+          </tr>
+          <tr>
+            <td>التردد</td>
+            <td>ن</td>
+            <td>الهرتز (<span class="en-term">Hz</span>)</td>
+          </tr>
+        </table>
+      </div>
     </section>
   </main>
 </body>
