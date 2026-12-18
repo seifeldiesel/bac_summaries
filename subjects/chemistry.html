@@ -3,74 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الكيمياء — ملخصات تانية باكالوريا</title>
+  <title>الكيمياء — شرح الترم الأول والثاني كاملاً</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Segoe UI', Tahoma, Arial, sans-serif; color: #f8fafc; min-height: 100vh; line-height: 1.85; padding-bottom: 60px;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      color: #f8fafc;
+      min-height: 100vh;
+      line-height: 1.9;
+      padding-bottom: 65px;
       background-color: #070b14;
-      background-image: radial-gradient(circle at 14% 16%, rgba(16, 185, 129, 0.22), transparent 44%), radial-gradient(circle at 86% 20%, rgba(37, 99, 235, 0.24), transparent 46%), linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
-      -webkit-user-select: none; user-select: none;
+      background-image:
+        radial-gradient(circle at 14% 16%, rgba(16, 185, 129, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(37, 99, 235, 0.24), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(249, 115, 22, 0.14), transparent 52%),
+        linear-gradient(165deg, #070b14 0%, #0f172a 55%, #090d16 100%);
     }
-    .topbar { position: sticky; top: 0; z-index: 40; background: rgba(10, 15, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(148, 163, 184, 0.22); padding: 12px 16px; }
-    .topbar-inner { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 15, 28, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .brand-sub { font-size: 1.05rem; font-weight: bold; color: #ffffff; }
-    .back-btn { text-decoration: none; background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: bold; }
+    .back-btn {
+      text-decoration: none;
+      background: #059669;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: bold;
+    }
     .container { max-width: 1000px; margin: 0 auto; padding: 22px 14px 0; }
-    .hero { background: linear-gradient(145deg, rgba(6, 78, 59, 0.42), rgba(15, 23, 42, 0.96)); border: 1px solid rgba(52, 211, 153, 0.32); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
-    .hero h1 { font-size: 1.42rem; color: #ffffff; margin-bottom: 6px; }
-    .hero p { color: #cbd5e1; font-size: 0.92rem; }
-    .unit-card { background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98)); border: 1px solid rgba(148, 163, 184, 0.22); border-right: 4px solid #10b981; border-radius: 16px; padding: 18px; margin-bottom: 16px; }
-    .unit-card.b { border-right-color: #3b82f6; }
-    .unit-card.c { border-right-color: #f97316; }
-    .unit-card h2 { font-size: 1.15rem; color: #fdba74; margin-bottom: 10px; }
-    .lesson-block { background: rgba(9, 13, 22, 0.78); border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-    .lesson-block h3 { font-size: 1rem; color: #93c5fd; margin-bottom: 6px; }
-    .lesson-block p { color: #e2e8f0; font-size: 0.91rem; margin-bottom: 6px; }
-    .lesson-block ul { padding-right: 20px; color: #e2e8f0; font-size: 0.9rem; }
-    .lesson-block li { margin-bottom: 5px; }
+    .hero {
+      background: linear-gradient(145deg, rgba(6, 78, 59, 0.45), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 1.48rem; color: #ffffff; margin-bottom: 8px; }
+    .hero p { color: #cbd5e1; font-size: 0.94rem; }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .toc a {
+      text-decoration: none;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #6ee7b7;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: bold;
+    }
+
+    .section-card {
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-right: 5px solid #10b981;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .section-card.b { border-right-color: #3b82f6; }
+    .section-card.o { border-right-color: #f97316; }
+    .section-card h2 {
+      font-size: 1.25rem;
+      color: #fdba74;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .lesson {
+      background: rgba(9, 13, 22, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 13px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .lesson h3 {
+      font-size: 1.05rem;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .lesson p {
+      color: #e2e8f0;
+      font-size: 0.93rem;
+      margin-bottom: 8px;
+    }
+    .lesson ul {
+      padding-right: 22px;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+    }
+    .lesson li { margin-bottom: 7px; }
+
+    .example-box {
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #d1fae5;
+    }
+    .warn-box {
+      background: rgba(234, 88, 12, 0.14);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #fed7aa;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.89rem;
+    }
+    th, td {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th { background: rgba(30, 41, 59, 0.9); color: #fdba74; }
+    td { color: #e2e8f0; }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-sub">الكيمياء — تانية باكالوريا</div>
-      <a href="../index.html" class="back-btn">العودة إلى المنصة</a>
+      <div class="brand-sub">الكيمياء — شرح الترم الأول والثاني كاملاً</div>
+      <a href="../index.html" class="back-btn">العودة إلى الرئيسية</a>
     </div>
   </header>
+
   <main class="container">
     <section class="hero">
-      <h1>ملخص الكيمياء — المظهر الداكن</h1>
-      <p>شرح تفصيلي وبسيط للتوزيع الإلكتروني والروابط والتفاعلات الكيميائية والاتزان والحسابات.</p>
-    </section>
-    <section class="unit-card">
-      <h2>الذرة والتوزيع الإلكتروني والروابط</h2>
-      <div class="lesson-block">
-        <h3>تركيب الذرة والروابط الكيميائية</h3>
-        <ul>
-          <li>العدد الذري يحدد عدد البروتونات وفي الذرة المتعادلة يساوي عدد الإلكترونات التي تتوزع في المستويات والمدارات حسب طاقتها.</li>
-          <li>إلكترونات التكافؤ في الغلاف الخارجي بتحدد النشاط الكيميائي ونوع الرابطة (أيونية بتجاذب الأيونات الموجبة والسالبة، أو تساهمية بمشاركة الإلكترونات).</li>
-        </ul>
+      <h1>شرح الكيمياء — المنهج كامل (ترم أول وتاني)</h1>
+      <p>شرح واضح ومباشر لبنية الذرة والتوزيع الإلكتروني، الروابط الكيميائية، الحسابات الكيميائية والمول، سرعة التفاعل، والاتزان الكيميائي.</p>
+      <div class="toc">
+        <a href="#term1-atom">1. الذرة والتوزيع</a>
+        <a href="#term1-bonds">2. الروابط والحسابات</a>
+        <a href="#term2-kinetics">3. السرعة والاتزان</a>
       </div>
     </section>
-    <section class="unit-card b">
-      <h2>التفاعلات الكيميائية والحسابات</h2>
-      <div class="lesson-block">
-        <h3>وزن المعادلات والمولات</h3>
+
+    <!-- 1. الذرة والتوزيع -->
+    <section class="section-card" id="term1-atom">
+      <h2>أولاً (الترم الأول): الذرة والتوزيع الإلكتروني</h2>
+
+      <div class="lesson">
+        <h3>1. مكونات الذرة والعدد الذري والكتلي</h3>
         <ul>
-          <li>في أي تفاعل كيميائي موزونة لازم عدد ذرات كل عنصر في المتفاعلات يساوي عددها في النواتج (حفظ الكتلة).</li>
-          <li>المول هو وحدة القياس الأساسية لحساب كميات المواد وربط عدد الجسيمات بالكتلة المولية والتركيز.</li>
+          <li><strong>البروتونات:</strong> موجبة الشحنة داخل النواة، وعددها يساوي <strong>العدد الذري</strong> اللي بيحدد نوع العنصر.</li>
+          <li><strong>النيوترونات:</strong> متعادلة الشحنة داخل النواة، ومجموعها مع البروتونات يساوي <strong>العدد الكتلي</strong>.</li>
+          <li><strong>الإلكترونات:</strong> سالبة الشحنة تدور حول النواة في مستويات الطاقة، وفي الذرة المتعادلة عددها يساوي العدد الذري.</li>
         </ul>
       </div>
+
+      <div class="lesson">
+        <h3>2. التوزيع الإلكتروني وإلكترونات التكافؤ</h3>
+        <p>الإلكترونات بتشغل المستويات الأقل طاقة أولاً، والغلاف الأخير بيحدد <strong>إلكترونات التكافؤ</strong> اللي بتتحكم في سلوك العنصر الكيميائي وتفاعلاته.</p>
+        <div class="example-box">
+          <strong>مثال سريع:</strong> الصوديوم (Na = 11) توزيعه 2، 8، 1 → عنده إلكترون تكافؤ واحد يميل لفقده؛ والكلور (Cl = 17) توزيعه 2، 8، 7 → يميل لاكتساب إلكترون واحد.
+        </div>
+      </div>
     </section>
-    <section class="unit-card c">
-      <h2>سرعة التفاعل والاتزان الكيميائي</h2>
-      <div class="lesson-block">
-        <h3>العوامل المؤثرة والاتزان</h3>
+
+    <!-- 2. الروابط والحسابات -->
+    <section class="section-card b" id="term1-bonds">
+      <h2>ثانياً (الترم الأول): الروابط الكيميائية والحسابات</h2>
+
+      <div class="lesson">
+        <h3>3. أنواع الروابط باختصار</h3>
+        <table>
+          <tr>
+            <th>النوع</th>
+            <th>فكرته الأساسية</th>
+            <th>مثال مبسط</th>
+          </tr>
+          <tr>
+            <td><strong>الأيونية</strong></td>
+            <td>انتقال إلكترون أو أكتر (غالباً بين فلز ولافلز) وتجاذب كهربائي.</td>
+            <td>كلوريد الصوديوم (NaCl)</td>
+          </tr>
+          <tr>
+            <td><strong>التساهمية</strong></td>
+            <td>مشاركة زوج أو أكتر من الإلكترونات بين الذرات.</td>
+            <td>الماء (H2O) أو ثاني أكسيد الكربون</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="lesson">
+        <h3>4. الحسابات الكيميائية، المول، ووزن المعادلة</h3>
         <ul>
-          <li>سرعة التفاعل بتزيد بزيادة التركيز أو درجة الحرارة أو مساحة السطح المعرض للتفاعل أو بوجود عامل حفاز مناسب.</li>
-          <li>في التفاعلات العكسية، الاتزان بيحصل لما سرعة التفاعل الطردي تساوي سرعة التفاعل العكسي مع ثبوت التركيزات.</li>
+          <li><strong>قانون حفظ الكتلة:</strong> كتلة المواد المتفاعلة في نظام مغلق تساوي كتلة المواد الناتجة؛ وعشان كده بنوزن المعادلة.</li>
+          <li><strong>المول والكتلة المولية:</strong> المول وحدة قياس كمية المادة، وبنستخدم النسب المولية من المعادلة الموزونة لحساب الكميات والتركيزات.</li>
         </ul>
+        <div class="warn-box">
+          <strong>تنبيه في الحل:</strong> اوزن المعادلة الأول قبل أي نسبة مولية أو حساب كتلة.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. السرعة والاتزان -->
+    <section class="section-card o" id="term2-kinetics">
+      <h2>ثالثاً (الترم الثاني): سرعة التفاعل والاتزان الكيميائي</h2>
+
+      <div class="lesson">
+        <h3>5. العوامل المؤثرة في سرعة التفاعل</h3>
+        <ul>
+          <li><strong>التركيز:</strong> زيادة تركيز المتفاعلات ترفع احتمالية التصادمات الفعالة فتزيد السرعة.</li>
+          <li><strong>درجة الحرارة:</strong> رفع الحرارة يزيد طاقة الجسيمات وسرعتها، فتزيد نسبة التصادمات اللي بتنجح في كسر الروابط.</li>
+          <li><strong>مساحة السطح:</strong> طحن المواد الصلبة يزيد مساحة التلامس ويسرّع التفاعل.</li>
+          <li><strong>العوامل الحفازة:</strong> تقلل طاقة التنشيط وتسرّع الوصول للاتزان من غير ما تستهلك في الناتج النهائي.</li>
+        </ul>
+      </div>
+
+      <div class="lesson">
+        <h3>6. الاتزان الكيميائي</h3>
+        <p>في التفاعلات الانعكاسية (اللي بتمشي طردي وعكسي)، بيحصل <strong>اتزان ديناميكي</strong> لما تتساوى سرعة التفاعل الطردي مع سرعة التفاعل العكسي وتثبت تركيزات المتفاعلات والنواتج (مش شرط تتساوى قيمها).</p>
       </div>
     </section>
   </main>
